@@ -126,6 +126,7 @@ main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 .big-tour{font-size:clamp(2.7rem,13vw,4.6rem);text-transform:uppercase;margin:6px 48px 8px 0;word-break:break-word}
 .big-slot{font-size:1.2rem;font-weight:700}
 .big-slot b{font-size:2.6rem;font-stretch:72%;font-weight:800;margin-left:8px;vertical-align:-5px}
+.big-slot b.long{font-size:1.9rem;vertical-align:-3px}
 .sh-head{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px;background:var(--bar);color:var(--bar-ink);position:sticky;top:0;z-index:2}
 .sh-head h2{font-size:1.15rem;margin:0;flex:1}
 .sh-body{max-width:640px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px))}
@@ -229,6 +230,17 @@ details.form summary{font-weight:700;cursor:pointer}
 .note{font-size:.86rem;color:var(--ink-2)}
 
 /* visionneuse */
+.qbar{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--line)}
+.qbar .tx{font-size:.9rem;line-height:1.35}
+.qbar .btn{flex:none}
+ol.how{margin:0;padding-left:22px;display:grid;gap:12px}
+ol.how li{line-height:1.45}
+ol.how .btn{margin-top:6px}
+.okline{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.okline svg.i{color:var(--ok);margin-top:1px}
+.seg button{font-size:.92rem}
+.photo .note{margin:6px 2px 0}
+.photo .btn{margin-top:10px}
 .lb{position:fixed;inset:0;z-index:70;background:#000;display:flex;align-items:center;justify-content:center;overflow:auto}
 .lb img{max-width:100%;max-height:100%;object-fit:contain}
 .lb .ib{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;color:#fff;background:rgba(255,255,255,.14)}
@@ -253,6 +265,9 @@ details.form summary{font-weight:700;cursor:pointer}
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="4.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="10.5" width="7.5" height="10.5" rx="1.5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.2 4.7 4.7 0 0 0 7 18.5z"/><path d="M12 15.5v-6M9.5 12l2.5-2.5 2.5 2.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2.5h7A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></symbol>
   <symbol id="i-logo" viewBox="0 0 64 64"><rect x="0" y="0" width="64" height="64" rx="16" fill="#F2A900" stroke="none"/><path d="M14 24h28v26H14z M14 32.5h28 M14 41h28" fill="none" stroke="#0D2238" stroke-width="3.4" stroke-linejoin="round"/><circle cx="46" cy="18" r="10" fill="#fff" stroke="none"/><path d="M42 14l8 8M50 14l-8 8" stroke="#0D2238" stroke-width="3.2" stroke-linecap="round"/></symbol>
 </svg>
 
@@ -290,6 +305,7 @@ details.form summary{font-weight:700;cursor:pointer}
         </div>
       </div></div>
       <div class="wrap">
+        <div class="qbar" id="qBar" hidden><svg class="i"><use href="#i-cloud"/></svg><div class="tx" id="qTxt"></div><button class="btn sm" id="qGo">Réessayer</button></div>
         <div class="sec-t">Posées aujourd'hui <small id="nPrep"></small></div>
         <div id="prepList"></div>
       </div>
@@ -319,7 +335,8 @@ details.form summary{font-weight:700;cursor:pointer}
         <div class="seg" id="seg">
           <button data-a="cli" class="on">Clients</button>
           <button data-a="unk">Inconnus <span class="bdg" id="unkN" hidden></span></button>
-          <button data-a="plan">Plan &amp; tours</button>
+          <button data-a="plan">Plan</button>
+          <button data-a="drive">Drive</button>
         </div>
         <div id="a-cli">
           <div class="acts"><button class="btn pri" id="cliNew"><svg class="i"><use href="#i-plus"/></svg>Ajouter un client</button></div>
@@ -338,8 +355,8 @@ details.form summary{font-weight:700;cursor:pointer}
           <div class="list" id="unkList" style="margin-top:12px"></div>
         </div>
         <div id="a-plan" hidden>
-          <p class="note" style="margin:14px 2px 0">Le plan fait 10 m × 10 m, en cases de 50 cm (une case = la place d'une commande). Touche une zone pour la déplacer ou changer sa taille.</p>
-          <div class="acts"><button class="btn" id="autoBtn"><svg class="i"><use href="#i-grid"/></svg>Répartir selon le nombre de clients</button></div>
+          <p class="note" style="margin:14px 2px 0">Le plan fait 10 m × 10 m, en cases de 50 cm (une case = la place d'une commande). Les couloirs restent toujours libres. Touche une zone ou un couloir pour le déplacer ou changer sa taille.</p>
+          <div class="acts"><button class="btn" id="autoBtn"><svg class="i"><use href="#i-grid"/></svg>Répartir les zones selon le nombre de clients</button></div>
           <div class="map" id="planMap"></div>
           <div id="planEd"></div>
           <div class="sec-t">Tours <small id="nTours"></small></div>
@@ -349,6 +366,26 @@ details.form summary{font-weight:700;cursor:pointer}
             <div style="display:flex;gap:10px"><input type="color" id="ntCol" value="#00897B" aria-label="Couleur du tour"><input class="inp" id="ntName" placeholder="Nom du tour"></div>
             <button class="btn pri" id="ntAdd"><svg class="i"><use href="#i-plus"/></svg>Ajouter le tour</button>
           </div>
+        </div>
+        <div id="a-drive" hidden>
+          <div class="form" id="dState"></div>
+          <div class="form">
+            <h3>Adresse du script Google</h3>
+            <input class="inp" id="dUrl" type="url" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" aria-label="Adresse du script Google">
+            <button class="btn pri" id="dSave">Tester et enregistrer</button>
+            <div class="note" id="dMsg" role="status"></div>
+          </div>
+          <div class="form"><div class="note" id="dQueue"></div><button class="btn" id="dPush"><svg class="i"><use href="#i-cloud"/></svg>Envoyer maintenant</button></div>
+          <details class="form" id="dHow">
+            <summary>Relier ton Google Drive (une seule fois)</summary>
+            <ol class="how">
+              <li>De préférence sur un ordinateur, ouvre <b>script.google.com</b> avec le compte Google où tu veux les photos, puis <b>Nouveau projet</b>.</li>
+              <li>Efface tout le texte, colle le code, puis <b>Enregistrer</b>.<br><button class="btn sm" id="dCopy"><svg class="i"><use href="#i-copy"/></svg>Copier le code</button></li>
+              <li><b>Déployer</b> → <b>Nouveau déploiement</b> → roue ⚙ → <b>Application Web</b>. Exécuter en tant que : <b>Moi</b>. Qui a accès : <b>Tout le monde</b>. Puis <b>Déployer</b>.</li>
+              <li><b>Autoriser l'accès</b> → ton compte → <b>Paramètres avancés</b> → <b>Accéder au projet</b> → <b>Autoriser</b>.</li>
+              <li>Copie l'<b>URL de l'application Web</b>, colle-la plus haut, puis « Tester et enregistrer ».</li>
+            </ol>
+          </details>
         </div>
       </div>
     </section>
@@ -403,7 +440,7 @@ details.form summary{font-weight:700;cursor:pointer}
   <div class="sh-body wide">
     <div class="col">
       <div class="cl o1"><div class="tx"><div class="lbl">Client</div><div class="nm" id="dtName"></div><div class="cd" id="dtCode"></div><div class="meta" id="dtMeta"></div></div></div>
-      <div class="photo o3" id="dtPhotoBox" hidden><div class="lbl" style="margin-bottom:8px">Bon de livraison</div><img id="dtPhoto" alt="Photo du bon de livraison"></div>
+      <div class="photo o3" id="dtPhotoBox" hidden><div class="lbl" style="margin-bottom:8px">Bon de livraison</div><img id="dtPhoto" alt="Photo du bon de livraison" hidden><div class="note" id="dtPhotoMsg"></div><a class="btn sm" id="dtDrive" target="_blank" rel="noopener" hidden><svg class="i"><use href="#i-folder"/></svg>Ouvrir dans Google Drive</a></div>
       <div class="acts o4" id="dtActs"></div>
     </div>
     <div class="map o2" id="dtMap"></div>
@@ -472,16 +509,18 @@ details.form summary{font-weight:700;cursor:pointer}
 /* ================= Réglages ================= */
 const SB_URL = "https://ujvihkryzjrawamekwpu.supabase.co";
 const SB_KEY = "sb_publishable_s6F8C6S_gDlh68L5BfJ47Q_coFMjWKI";
-// Script Google de l'appli Preuve : sert aussi à lire les bons quand on est dans le navigateur
+// Script Google de l'appli Preuve : sert aussi à lire les bons (OCR) quand on est dans le navigateur
 const MAIL_URL = "https://script.google.com/macros/s/AKfycbzGi4LjA5yAaXE4wVzr_592ZJOtTTdcD4m6o8IGtiYW9TPbWuKcbeWpRhYygMLUIjtE6A/exec";
 const FLOOR = {w:20, h:20};          // 10 m × 10 m en cases de 50 cm
 const UNK = "À classer";
+const DEF_AISLES = [{gx:5,gy:0,gw:3,gh:20},{gx:12,gy:0,gw:3,gh:20}];   // 2 couloirs de 1,5 m
 
 /* ================= Outils ================= */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad = n => String(n).padStart(2,"0");
 const hm = iso => { if(!iso) return ""; const d=new Date(iso); return isNaN(d) ? "" : pad(d.getHours())+":"+pad(d.getMinutes()); };
+const todayIso = () => { const d=new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
 function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
@@ -515,21 +554,39 @@ const cred = () => ({p_user:me.user, p_pass:me.pass});
 const acred = () => ({a_user:me.user, a_pass:me.pass});
 
 /* ================= Données ================= */
-let me=null, S={tours:[],clients:[],orders:[]}, drvTour=lsGet("pr_drv_tour"), adminTab="cli", lastHash="", syncing=false, admPending=false;
+let me=null, S={tours:[],clients:[],orders:[],aisles:[],settings:{}}, synced=false, drvTour=lsGet("pr_drv_tour"), adminTab="cli", lastHash="", syncing=false, admPending=false;
 let cur=null, dt=null, ce=null, planSel=null, planDraft=null;
 const photoCache={};
 const activeTours = () => S.tours.filter(t=>t.active!==false);
 const tourOf = n => S.tours.find(t=>t.name===n) || {name:n||UNK, color:"#607D8B", gx:0, gy:0, gw:4, gh:2, active:true};
 const ordersOfTour = n => S.orders.filter(o=>o.tour===n);
 function ordersOfClient(c){ return S.orders.filter(o=>o.client_id ? o.client_id===c.id : norm(o.client_name)===norm(c.name)); }
-function fixOrder(o){ o.at=o.at||o.created_at; o.by=o.by||o.by_user; o.cells=Array.isArray(o.cells)?o.cells:[]; o.places=o.places||o.cells.length||1;
-  if(o.has_photo===undefined) o.has_photo=!!photoCache[o.id]; return o; }
+function fixOrder(o){
+  o.at=o.at||o.created_at; o.by=o.by||o.by_user; o.cells=Array.isArray(o.cells)?o.cells:[]; o.places=o.places||o.cells.length||1;
+  if(o.pending===undefined) o.pending=!!o.photo_pending; if(o.legacy===undefined) o.legacy=false; o.photo_id=o.photo_id||null;
+  return o;
+}
 
-/* ================= Places sur le plan ================= */
-const inZone = (t,c) => c[0]>=t.gx && c[0]<t.gx+t.gw && c[1]>=t.gy && c[1]<t.gy+t.gh;
-const isExt = (t,cells) => (cells||[]).some(c=>!inZone(t,c));
-// Même règle que le serveur : d'abord les cases libres de la zone (ligne par ligne) ;
-// si la zone est pleine, l'espace libre juste à côté (dessous, puis droite, gauche, dessus) : la zone s'agrandit.
+/* ================= Plan : zones, couloirs, places ================= */
+const inRect = (r,c) => c[0]>=r.gx && c[0]<r.gx+r.gw && c[1]>=r.gy && c[1]<r.gy+r.gh;
+const rectDist = (r,x,y) => Math.max(r.gx-x, x-(r.gx+r.gw-1), 0)+Math.max(r.gy-y, y-(r.gy+r.gh-1), 0);
+const inAisle = (x,y) => S.aisles.some(a=>inRect(a,[x,y]));
+const aisleDist = (x,y) => S.aisles.length ? Math.min(...S.aisles.map(a=>rectDist(a,x,y))) : 0;
+const zoneAt = c => activeTours().find(t=>inRect(t,c)) || null;
+// Ordre des places dans une zone : rangée par rangée (du haut vers le bas), du fond (loin du couloir) vers le couloir
+let zcache={}, zkey="";
+function zoneCells(t){
+  const ak=JSON.stringify(S.aisles.map(a=>[a.gx,a.gy,a.gw,a.gh])); if(ak!==zkey){ zcache={}; zkey=ak; }
+  const k=[t.gx,t.gy,t.gw,t.gh].join(",");
+  if(zcache[k]) return zcache[k];
+  const list=[];
+  for(let y=t.gy;y<t.gy+t.gh;y++) for(let x=t.gx;x<t.gx+t.gw;x++){ if(x<0||y<0||x>=FLOOR.w||y>=FLOOR.h||inAisle(x,y)) continue; list.push([x,y,aisleDist(x,y)]); }
+  list.sort((a,b)=>(a[1]-b[1])||(b[2]-a[2])||(a[0]-b[0]));
+  const idx={}; list.forEach((c,i)=>{ idx[c[0]+","+c[1]]=i+1; });
+  return zcache[k]={list, idx};
+}
+// Même règle que le serveur : d'abord la zone du tour ; zone pleine → la place libre la plus proche
+// (jamais dans un couloir, la zone « À classer » en dernier)
 function allocCells(tourName, places, excludeId){
   const z=S.tours.find(t=>t.name===tourName); if(!z) return [];
   const others=activeTours().filter(t=>t.name!==z.name);
@@ -538,28 +595,39 @@ function allocCells(tourName, places, excludeId){
   for(let i=0;i<Math.max(1,Math.min(places||1,8));i++){
     let best=null, bk=null;
     for(let gx=0;gx<FLOOR.w;gx++) for(let gy=0;gy<FLOOR.h;gy++){
-      if(occ.has(gx+","+gy)) continue;
-      const inside=inZone(z,[gx,gy]), other=!inside && others.some(t=>inZone(t,[gx,gy]));
-      const dist=Math.max(z.gx-gx, gx-(z.gx+z.gw-1), 0)+Math.max(z.gy-gy, gy-(z.gy+z.gh-1), 0);
-      const side=inside?0 : gy>z.gy+z.gh-1?0 : gx>z.gx+z.gw-1?1 : gx<z.gx?2 : 3;
-      const key=[inside?0:(other?2:1), dist, side, gy, gx];
+      if(occ.has(gx+","+gy) || inAisle(gx,gy)) continue;
+      const inside=inRect(z,[gx,gy]), other=inside?null:others.find(t=>inRect(t,[gx,gy]));
+      const key=[inside?0:(other && other.name===UNK?2:1), inside?0:rectDist(z,gx,gy), (!inside && other)?1:0, gy, -aisleDist(gx,gy), gx];
       if(!bk || cmpKey(key,bk)<0){ bk=key; best=[gx,gy]; }
     }
     if(!best) break; occ.add(best[0]+","+best[1]); res.push(best);
   }
   return res;
 }
-function cellLabel(t,c){ if(!c) return "—"; const r=c[1]-t.gy, k=c[0]-t.gx; return (r<0||k<0||r>25) ? "à côté" : String.fromCharCode(65+r)+(k+1); }
-function cellsLabel(t,cells){ if(!cells || !cells.length) return "—"; const a=cellLabel(t,cells[0]); return cells.length===1 ? a : a+" à "+cellLabel(t,cells[cells.length-1]); }
-const orderLabel = o => cellsLabel(tourOf(o.tour), o.cells);
+function numsText(ns){ ns=[...ns].sort((a,b)=>a-b); if(!ns.length) return "—"; if(ns.length===1) return String(ns[0]);
+  return ns.every((n,i)=>!i||n===ns[i-1]+1) ? ns[0]+" à "+ns[ns.length-1] : ns.join(", "); }
+// « 7 », « 7 à 10 », ou « Lier 12 » si la zone du tour était pleine
+function placeInfo(tourName, cells){
+  const t=tourOf(tourName);
+  if(!cells || !cells.length) return {text:"—", own:true, zone:t.name, over:false, nums:"—"};
+  const z=inRect(t,cells[0]) ? t : zoneAt(cells[0]);
+  if(!z) return {text:"à côté", own:false, zone:null, over:true, nums:""};
+  const zc=zoneCells(z), ns=cells.filter(c=>inRect(z,c)).map(c=>zc.idx[c[0]+","+c[1]]).filter(Boolean);
+  let nums=numsText(ns); if(ns.length<cells.length) nums+=" + à côté";
+  const own=z.name===t.name;
+  return {text: own?nums:z.name+" "+nums, own, zone:z.name, over:!own || ns.length<cells.length, nums};
+}
+const orderLabel = o => placeInfo(o.tour,o.cells).text;
 
 /* ================= Synchronisation ================= */
 async function sync(){
   if(!me || syncing) return; syncing=true;
   try{
     const j=await rpc("pr_sync",cred());
-    S={tours:j.tours||[], clients:j.clients||[], orders:(j.orders||[]).map(fixOrder)};
+    S={tours:j.tours||[], clients:j.clients||[], orders:(j.orders||[]).map(fixOrder), aisles:j.aisles||[], settings:j.settings||{}};
+    const first=!synced; synced=true;
     setNet(true); renderAll();
+    if(first){ pump(); migrateLegacy(); }
   }catch(e){
     if(e.server && /Accès refusé/i.test(e.message)){ logout(); toast("Session expirée : reconnecte-toi."); }
     else setNet(false);
@@ -568,41 +636,65 @@ async function sync(){
 }
 function setNet(ok){ $("st").innerHTML=`<span class="dot${ok?"":" off"}"></span>${ok?"À jour · "+hm(new Date().toISOString()):"Pas de réseau"}${me&&me.role==="admin"?' <span class="tag">ADMIN</span>':""}`; }
 
-/* ================= Plan (carte avec le X) ================= */
+/* ================= Dessin du plan (avec le X) ================= */
+let mapN=0;
 function mapSvg(o){
-  const W=FLOOR.w, H=FLOOR.h, act=activeTours(), target=o.tour?tourOf(o.tour):null, tc=o.cells||[];
-  let s=`<svg viewBox="-0.3 -0.3 ${W+.6} ${H+.6}" role="img" aria-label="Plan de la zone de préparation">`;
-  s+=`<rect x="0" y="0" width="${W}" height="${H}" rx=".4" fill="var(--floor)" stroke="var(--line)" stroke-width=".08"/>`;
+  const W=FLOOR.w, H=FLOOR.h, act=activeTours(), target=o.tour?tourOf(o.tour):null, tc=o.cells||[], pid="hz"+(++mapN);
+  const FONT="font-family:Archivo,system-ui,sans-serif";
+  let s=`<svg viewBox="-0.7 -0.7 ${W+1.4} ${H+1.4}" role="img" aria-label="Plan de la zone de préparation">`;
+  s+=`<defs><pattern id="${pid}" width=".7" height=".7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".7" height=".7" fill="var(--surface-2)"/><line x1="0" y1="0" x2="0" y2=".7" stroke="var(--line)" stroke-width=".16"/></pattern></defs>`;
+  s+=`<rect x="0" y="0" width="${W}" height="${H}" rx=".4" fill="var(--floor)" stroke="var(--ink-2)" stroke-opacity=".5" stroke-width=".1"/>`;
   for(let i=2;i<W;i+=2) s+=`<line x1="${i}" y1="0" x2="${i}" y2="${H}" stroke="var(--floor-line)" stroke-width=".04"/>`;
   for(let i=2;i<H;i+=2) s+=`<line x1="0" y1="${i}" x2="${W}" y2="${i}" stroke="var(--floor-line)" stroke-width=".04"/>`;
+  // couloirs : toujours libres
+  S.aisles.forEach((a,i)=>{
+    const sel=o.sel && o.sel.kind==="aisle" && o.sel.i===i;
+    s+=`<rect${o.click?` data-a="${i}" style="cursor:pointer"`:""} x="${a.gx}" y="${a.gy}" width="${a.gw}" height="${a.gh}" fill="url(#${pid})" stroke="${sel?"var(--ink)":"var(--line)"}" stroke-width="${sel?.16:.06}"${sel?' stroke-dasharray=".5 .3"':""}/>`;
+    const vert=a.gh>=a.gw, cx=a.gx+a.gw/2, cy=a.gy+a.gh/2, thick=vert?a.gw:a.gh, len=vert?a.gh:a.gw;
+    const label=(a.name||"Couloir "+(i+1)).toUpperCase(), fs=Math.min(.72, thick*.38), tl=label.length*fs*.62;
+    if(len>tl+3.2){
+      const e1=(len-tl)/2-.6, ar=Math.min(.32, thick*.2);
+      const seg=(p1,p2)=> vert ? `M${cx} ${p1}L${cx} ${p2}` : `M${p1} ${cy}L${p2} ${cy}`;
+      const a0=vert?a.gy:a.gx;
+      s+=`<path d="${seg(a0+.6,a0+e1)} ${seg(a0+len-e1,a0+len-.6)}" stroke="var(--ink-2)" stroke-opacity=".55" stroke-width=".08" stroke-dasharray=".3 .22" fill="none" pointer-events="none"/>`;
+      s+= vert ? `<path d="M${cx-ar} ${a.gy+.6+ar*1.3}L${cx} ${a.gy+.6}L${cx+ar} ${a.gy+.6+ar*1.3}M${cx-ar} ${a.gy+a.gh-.6-ar*1.3}L${cx} ${a.gy+a.gh-.6}L${cx+ar} ${a.gy+a.gh-.6-ar*1.3}" stroke="var(--ink-2)" stroke-opacity=".7" stroke-width=".09" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`
+               : `<path d="M${a.gx+.6+ar*1.3} ${cy-ar}L${a.gx+.6} ${cy}L${a.gx+.6+ar*1.3} ${cy+ar}M${a.gx+a.gw-.6-ar*1.3} ${cy-ar}L${a.gx+a.gw-.6} ${cy}L${a.gx+a.gw-.6-ar*1.3} ${cy+ar}" stroke="var(--ink-2)" stroke-opacity=".7" stroke-width=".09" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`;
+    }
+    s+=`<text transform="translate(${cx} ${cy})${vert?" rotate(-90)":""}" y="${(fs*.36).toFixed(2)}" text-anchor="middle" font-size="${fs.toFixed(2)}" font-weight="800" letter-spacing=".08" fill="var(--ink-2)" pointer-events="none" style="${FONT}">${esc(label)}</text>`;
+  });
+  // zones des tours
   for(const t of act){
-    const on=target && t.name===target.name, dim=target && !on, sel=o.sel===t.name;
+    const on=target && t.name===target.name, dim=target && !on, sel=o.sel && o.sel.kind==="zone" && o.sel.name===t.name;
     s+=`<rect${o.click?` data-z="${esc(t.name)}" style="cursor:pointer"`:""} x="${t.gx+.08}" y="${t.gy+.08}" width="${Math.max(.2,t.gw-.16)}" height="${Math.max(.2,t.gh-.16)}" rx=".3" fill="${t.color}" fill-opacity="${on?.2:dim?.06:.15}" stroke="${t.color}" stroke-opacity="${dim?.3:1}" stroke-width="${on||sel?.16:.07}"${sel?' stroke-dasharray=".5 .3"':""}/>`;
   }
   if(target && tc.length){
     const t=target;
-    for(let c=1;c<t.gw;c++) s+=`<line x1="${t.gx+c}" y1="${t.gy+.12}" x2="${t.gx+c}" y2="${t.gy+t.gh-.12}" stroke="${t.color}" stroke-opacity=".35" stroke-width=".03"/>`;
-    for(let r=1;r<t.gh;r++) s+=`<line x1="${t.gx+.12}" y1="${t.gy+r}" x2="${t.gx+t.gw-.12}" y2="${t.gy+r}" stroke="${t.color}" stroke-opacity=".35" stroke-width=".03"/>`;
+    for(let c=1;c<t.gw;c++) s+=`<line x1="${t.gx+c}" y1="${t.gy+.12}" x2="${t.gx+c}" y2="${t.gy+t.gh-.12}" stroke="${t.color}" stroke-opacity=".35" stroke-width=".03" pointer-events="none"/>`;
+    for(let r=1;r<t.gh;r++) s+=`<line x1="${t.gx+.12}" y1="${t.gy+r}" x2="${t.gx+t.gw-.12}" y2="${t.gy+r}" stroke="${t.color}" stroke-opacity=".35" stroke-width=".03" pointer-events="none"/>`;
   }
+  // commandes déjà posées
   for(const od of S.orders){ if(od.id===o.skip) continue; const t=tourOf(od.tour), dim=target && t.name!==target.name;
-    for(const c of od.cells||[]){ const ext=!inZone(t,c);
+    for(const c of od.cells||[]){ const ext=!inRect(t,c);
       s+=`<rect x="${c[0]+.14}" y="${c[1]+.14}" width=".72" height=".72" rx=".14" fill="${t.color}" fill-opacity="${dim?.22:.55}"${ext?` stroke="${t.color}" stroke-width=".08" stroke-dasharray=".16 .1"`:""} pointer-events="none"/>`; } }
+  // noms des zones
   for(const t of act){
     if(target && t.name===target.name && tc.length) continue;
     const fs=Math.min(.95, t.gh*.6, (t.gw-.4)/Math.max(3,t.name.length*.5)), dim=target && t.name!==target.name;
-    s+=`<text x="${t.gx+t.gw/2}" y="${t.gy+t.gh/2+fs*.36}" text-anchor="middle" font-size="${fs.toFixed(2)}" font-weight="800" fill="${t.color}" fill-opacity="${dim?.5:1}" stroke="var(--surface)" stroke-width="${(fs*.22).toFixed(2)}" stroke-opacity=".85" paint-order="stroke" pointer-events="none" style="font-family:Archivo,system-ui,sans-serif;font-stretch:72%">${esc(t.name)}</text>`;
+    s+=`<text x="${t.gx+t.gw/2}" y="${t.gy+t.gh/2+fs*.36}" text-anchor="middle" font-size="${fs.toFixed(2)}" font-weight="800" fill="${t.color}" fill-opacity="${dim?.5:1}" stroke="var(--surface)" stroke-width="${(fs*.22).toFixed(2)}" stroke-opacity=".85" paint-order="stroke" pointer-events="none" style="${FONT};font-stretch:72%">${esc(t.name)}</text>`;
   }
+  // le X : là où poser la commande
   if(target){
     tc.forEach((c,i)=>{ const x=c[0]+.5, y=c[1]+.5, d=`M${x-.34} ${y-.34}L${x+.34} ${y+.34}M${x+.34} ${y-.34}L${x-.34} ${y+.34}`;
       if(i===0) s+=`<circle class="pulse" cx="${x}" cy="${y}" r="1.2" fill="none" stroke="var(--ink)" stroke-width=".1"/>`;
       s+=`<rect x="${c[0]+.04}" y="${c[1]+.04}" width=".92" height=".92" rx=".16" fill="${target.color}" stroke="var(--ink)" stroke-width=".08"/>`;
       s+=`<path d="${d}" stroke="var(--surface)" stroke-width=".46" stroke-linecap="round"/><path d="${d}" stroke="var(--ink)" stroke-width=".24" stroke-linecap="round"/>`; });
-    if(tc.length){ const c0=tc[0], lab=cellsLabel(target,tc), fs=.8, tw=Math.max(1.7, lab.length*fs*.6+.9), th=1.2;
-      let tx=c0[0]+.5-tw/2, ty=c0[1]-th-.35; if(ty<0) ty=c0[1]+1.35; tx=Math.max(0,Math.min(W-tw,tx));
-      s+=`<g pointer-events="none"><rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx=".32" fill="var(--ink)"/><text x="${tx+tw/2}" y="${ty+th/2+fs*.36}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="var(--surface)" style="font-family:Archivo,system-ui,sans-serif;font-stretch:80%">${esc(lab)}</text></g>`; }
+    if(tc.length){ const c0=tc[0], lab=placeInfo(target.name,tc).text, fs=.8, tw=Math.max(1.7, lab.length*fs*.6+.9), th=1.2;
+      let tx=c0[0]+.5-tw/2, ty=c0[1]-th-.35; if(ty<-.6) ty=c0[1]+1.35; tx=Math.max(-.6,Math.min(W+.6-tw,tx));
+      s+=`<g pointer-events="none"><rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx=".32" fill="var(--ink)"/><text x="${tx+tw/2}" y="${ty+th/2+fs*.36}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="var(--surface)" style="${FONT};font-stretch:80%">${esc(lab)}</text></g>`; }
   }
   s+=`</svg>`;
-  if(target && tc.length) s+=`<div class="leg">Zone <b>${esc(target.name)}</b> : rangées A, B, C… de haut en bas, cases 1, 2, 3… de gauche à droite.${isExt(target,tc)?" Cases en pointillés : la zone est pleine, elle s'agrandit à côté.":""}</div>`;
+  if(target && tc.length){ const pi=placeInfo(target.name,tc);
+    s+=`<div class="leg">Zone <b>${esc(target.name)}</b> : les places se remplissent rangée par rangée, du fond vers le couloir.${pi.over?" Zone pleine : la commande va juste à côté (bord en pointillés).":""}</div>`; }
   return s;
 }
 
@@ -677,10 +769,10 @@ function toJpeg(im,max,q){ const k=Math.min(1,max/Math.max(im.naturalWidth,im.na
 const newCur = photo => ({id:uuid(), photo, reading:false, client:null, name:"", code:"", tour:UNK, conf:"unknown", alts:[], places:1});
 async function onPhoto(file){
   let im; try{ im=await loadImg(URL.createObjectURL(file)); }catch(e){ toast("Impossible de lire la photo. Réessaie."); return; }
-  const small=toJpeg(im,1200,0.62), big=toJpeg(im,2000,0.85);
-  cur=newCur(small); cur.reading=true;
-  $("waitImg").src=small; $("wait").hidden=false;
-  runOcr(big);
+  const photo=toJpeg(im,1800,0.82);          // lisible dans Google Drive, et assez net pour la lecture du nom
+  cur=newCur(photo); cur.reading=true;
+  $("waitImg").src=photo; $("wait").hidden=false;
+  runOcr(photo);
 }
 function setClient(c, r){
   r=r||{};
@@ -698,8 +790,9 @@ function renderPlace(){
   if(!cur) return;
   const t=tourOf(cur.tour), known=!!cur.client;
   cur.pred=allocCells(t.name, cur.places, null);
+  const pi=placeInfo(t.name, cur.pred);
   const top=$("plTop"); top.style.background=t.color; top.style.color=inkFor(t.color);
-  $("plTour").textContent=t.name; $("plSlot").textContent=cellsLabel(t,cur.pred);
+  $("plTour").textContent=t.name; $("plSlot").textContent=pi.text; $("plSlot").classList.toggle("long", pi.text.length>8);
   $("plThumb").hidden=!cur.photo; if(cur.photo) $("plThumb").src=cur.photo;
   $("plKnown").hidden=!known; $("plUnknown").hidden=known;
   if(known){ $("plName").textContent=cur.client.name; $("plCode").textContent=[cur.client.code, "Tour habituel : "+cur.client.tour].filter(Boolean).join(" · "); }
@@ -713,7 +806,8 @@ function renderPlace(){
   if(known && cur.conf==="check") w.push(["", "Pas sûr à 100 % : vérifie que c'est bien ce client."]);
   if(known && cur.tour!==cur.client.tour) w.push(["", esc(`Tour changé pour aujourd'hui (d'habitude : ${cur.client.tour}).`)]);
   if(!cur.pred.length) w.push(["bad", "Plus aucune place libre sur le plan."]);
-  else if(isExt(t,cur.pred)) w.push(["", "La zone est pleine : elle s'agrandit juste à côté (cases en pointillés)."]);
+  else if(pi.over) w.push(["", pi.zone && !pi.own ? esc(`La zone ${t.name} est pleine : pose la commande dans la zone ${pi.zone}, place ${pi.nums} (juste à côté).`)
+                                                  : "La zone est pleine : pose la commande juste à côté (bord en pointillés sur le plan)."]);
   const d=dupsOf();
   if(d.length){ const o=d[0];
     w.push(["bad", `${esc(`Déjà posée aujourd'hui à ${hm(o.at)} : ${o.tour} ${orderLabel(o)}.`)} <button class="link" data-see="${esc(o.id)}">Voir où elle est</button>`]); }
@@ -724,11 +818,11 @@ function renderPlace(){
     cur.alts.forEach(c=>{ const b=document.createElement("button"); b.className="chip"; b.innerHTML=`<i style="background:${esc(tourOf(c.tour).color)}"></i>${esc(c.name)}`;
       b.onclick=()=>{ setClient(c,{conf:"ok"}); renderPlace(); }; al.appendChild(b); }); }
   $("plMap").innerHTML=mapSvg({tour:t.name, cells:cur.pred});
-  $("plOk").disabled=!(known || (cur.name||"").trim());
+  $("plOk").disabled=!(known || (cur.name||"").trim()) || !cur.pred.length;
 }
-function openPlace(){ renderPlace(); if($("place").hidden) openSheet("place"); }
+function openPlace(){ renderPlace(); if($("place").hidden) openSheet("place"); sync(); }
 document.querySelectorAll("#plSize button").forEach(b=>b.onclick=()=>{ if(!cur) return; cur.places=+b.dataset.p; renderPlace(); });
-$("plNameIn").oninput=()=>{ cur.name=$("plNameIn").value; $("plOk").disabled=!cur.name.trim(); };
+$("plNameIn").oninput=()=>{ cur.name=$("plNameIn").value; $("plOk").disabled=!cur.name.trim() || !(cur.pred||[]).length; };
 $("plNameIn").onblur=()=>{ if(cur){ cur.name=titleCase($("plNameIn").value); renderPlace(); } };
 $("plChange").onclick=()=>openPick(cur && cur.client ? "" : (cur&&cur.name)||"");
 $("plTourBtn").onclick=()=>openTourPick("Changer de tour", "Seulement pour cette commande. Pour changer le tour du client pour toujours : Admin.", cur.tour, n=>{ cur.tour=n; renderPlace(); });
@@ -737,25 +831,33 @@ $("plThumb").onclick=()=>{ if(cur && cur.photo) openLb(cur.photo); };
 $("plOk").onclick=async()=>{
   if(!cur) return; const name=(cur.client?cur.client.name:titleCase(cur.name||"")).trim(); if(!name) return;
   const b=$("plOk"); b.disabled=true; b.textContent="Enregistrement…";
+  const pred=cur.pred||[];
   try{
-    const o=fixOrder(await rpc("pr_order_add",{...cred(), p_id:cur.id, p_client_id:cur.client?cur.client.id:null, p_name:name, p_code:cur.code||null, p_tour:cur.tour, p_photo:cur.photo, p_places:cur.places}));
-    if(cur.photo) photoCache[o.id]=cur.photo; o.has_photo=!!cur.photo;
+    const o=fixOrder(await rpc("pr_order_put",{...cred(), p_id:cur.id, p_client_id:cur.client?cur.client.id:null, p_name:name, p_code:cur.code||null,
+      p_tour:cur.tour, p_places:cur.places, p_cells:pred, p_with_photo:!!cur.photo}));
+    o.legacy=false; o.pending=!!cur.photo;
     S.orders=[o, ...S.orders.filter(x=>x.id!==o.id)];
-    const t=tourOf(o.tour); cur=null;
+    if(cur.photo){   // la photo part vers Google Drive en arrière-plan
+      photoCache[o.id]=cur.photo;
+      await qPut({id:o.id, day:o.day||todayIso(), at:o.at||new Date().toISOString(), client:name, code:cur.code||"", tour:o.tour, cells:o.cells, by:me.user, b64:cur.photo.split(",")[1], tries:0});
+      pump();
+    }
+    const t=tourOf(o.tour), changed=JSON.stringify(o.cells)!==JSON.stringify(pred); cur=null;
     history.back();
-    flash(t, orderLabel(o), name);
+    flash(t, orderLabel(o), name, changed);
     renderAll(true);
   }catch(e){ toast(errMsg(e),4000); b.disabled=false; }
   b.innerHTML=`${ico("i-check")}Posé ici`;
 };
-function flash(t,label,name){
+function flash(t,label,name,changed){
   const f=$("flash"); f.style.background=t.color; f.style.color=inkFor(t.color);
-  $("flT1").textContent=t.name; $("flT2").textContent="Emplacement "+label; $("flT3").textContent=name+" · posé ✔";
-  f.hidden=false; clearTimeout(f._h); f._h=setTimeout(()=>f.hidden=true,1700); f.onclick=()=>{ f.hidden=true; };
+  $("flT1").textContent=t.name; $("flT2").textContent=(changed?"Nouvelle place : ":"Emplacement ")+label;
+  $("flT3").textContent=changed ? "Un collègue vient de prendre la place prévue. Pose-la ici." : name+" · posé ✔";
+  f.hidden=false; clearTimeout(f._h); f._h=setTimeout(()=>f.hidden=true, changed?5000:1700); f.onclick=()=>{ f.hidden=true; };
 }
 function orderRow(o, opt={}){
   const t=tourOf(o.tour), b=document.createElement("button"); b.className="it";
-  b.innerHTML=`<span class="bar" style="background:${esc(t.color)}"></span><span class="tx"><span class="n">${esc(o.client_name)}</span><span class="s">${esc([t.name, o.code, o.places>1?o.places+" places":"", opt.who!==false && o.by ? "par "+o.by : ""].filter(Boolean).join(" · "))}</span></span><span class="pill ok">${esc(orderLabel(o))} · ${hm(o.at)}</span>`;
+  b.innerHTML=`<span class="bar" style="background:${esc(t.color)}"></span><span class="tx"><span class="n">${esc(o.client_name)}</span><span class="s">${esc([t.name, o.code, o.places>1?o.places+" places":"", opt.who!==false && o.by ? "par "+o.by : "", o.pending && !o.photo_id ? "photo en envoi" : ""].filter(Boolean).join(" · "))}</span></span><span class="pill ok">${esc(orderLabel(o))} · ${hm(o.at)}</span>`;
   b.onclick=()=>openDetail(o,null); return b;
 }
 function renderPrep(){
@@ -763,6 +865,98 @@ function renderPrep(){
   const box=$("prepList"); box.innerHTML="";
   if(!S.orders.length){ box.innerHTML=`<div class="list"><div class="empty">Aucune commande posée aujourd'hui.</div></div>`; return; }
   const l=document.createElement("div"); l.className="list"; S.orders.slice(0,60).forEach(o=>l.appendChild(orderRow(o))); box.appendChild(l);
+}
+
+/* ================= Photos des bons → Google Drive ================= */
+// File d'attente sur le téléphone (IndexedDB) : la photo y reste tant qu'elle n'est pas dans Drive.
+const PQ={db:null,
+  open(){ if(this.db) return Promise.resolve(this.db); return new Promise((res,rej)=>{ let r; try{ r=indexedDB.open("prep-photos",1); }catch(e){ rej(e); return; }
+    r.onupgradeneeded=()=>{ if(!r.result.objectStoreNames.contains("q")) r.result.createObjectStore("q",{keyPath:"id"}); };
+    r.onsuccess=()=>{ this.db=r.result; res(this.db); }; r.onerror=()=>rej(r.error); r.onblocked=()=>rej(new Error("blocked")); }); },
+  async run(mode,fn){ const db=await this.open(); return new Promise((res,rej)=>{ const tx=db.transaction("q",mode); const q=fn(tx.objectStore("q"));
+    tx.oncomplete=()=>res(q?q.result:undefined); tx.onerror=()=>rej(tx.error); tx.onabort=()=>rej(tx.error); }); }
+};
+const memQ=new Map(); let idbOk=!!window.indexedDB, idbWarned=false;
+function idbFail(){ idbOk=false; if(!idbWarned){ idbWarned=true; toast("Attention : ce navigateur ne garde pas les photos en attente. Laisse l'appli ouverte jusqu'à l'envoi.",6000); } }
+async function qAll(){ let a=[]; if(idbOk){ try{ a=await PQ.run("readonly",s=>s.getAll())||[]; }catch(e){ idbFail(); } } return [...a, ...[...memQ.values()].filter(m=>!a.some(x=>x.id===m.id))]; }
+async function qGet(id){ if(memQ.has(id)) return memQ.get(id); if(idbOk){ try{ return await PQ.run("readonly",s=>s.get(id)); }catch(e){ idbFail(); } } return null; }
+async function qPut(j){ if(idbOk){ try{ await PQ.run("readwrite",s=>s.put(j)); memQ.delete(j.id); return; }catch(e){ idbFail(); } } memQ.set(j.id,j); }
+async function qDel(id){ memQ.delete(id); if(idbOk){ try{ await PQ.run("readwrite",s=>s.delete(id)); }catch(e){} } }
+
+const driveUrl = () => (S.settings && S.settings.drive_url) || "";
+async function gsPost(url, body){
+  let r; try{ r=await fetch(url,{method:"POST",body:JSON.stringify({...body, user:me.user, pass:me.pass})}); }
+  catch(e){ const x=new Error("NET"); x.net=true; throw x; }
+  let j=null; try{ j=await r.json(); }catch(e){}
+  if(!j){ const x=new Error("Le script Google ne répond pas comme prévu."); x.bad=true; throw x; }
+  if(!j.ok) throw new Error(j.error||"Erreur du script Google");
+  return j;
+}
+function drive(body){ const u=driveUrl(); if(!u){ const x=new Error("Google Drive n'est pas encore relié."); x.nodrive=true; return Promise.reject(x); } return gsPost(u,body); }
+function fmtFull(d){ return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+let pumping=false, pumpAgain=false;
+async function pump(){
+  if(pumping){ pumpAgain=true; return; }
+  if(!me || !synced){ updateQueueUI(); return; }
+  pumping=true; pumpAgain=false; let changed=false;
+  try{
+    const jobs=(await qAll()).sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+    for(const j of jobs){
+      if(!driveUrl() || !navigator.onLine || !me) break;
+      if(j.next && j.next>Date.now()) continue;
+      const o=S.orders.find(x=>x.id===j.id);
+      const tour=o?o.tour:j.tour, cells=o?o.cells:j.cells, client=o?o.client_name:j.client, code=o?o.code:j.code;
+      try{
+        const pi=placeInfo(tour,cells), d=new Date(j.at||Date.now());
+        const name=`${pad(d.getHours())}h${pad(d.getMinutes())} ${client} (${tour} ${pi.own?pi.text:"→ "+pi.text})`;
+        const info=[`Client : ${client}`, code?`N° client : ${code}`:"", `Tour : ${tour}`, `Emplacement : ${pi.text}`, j.by?`Préparé par : ${j.by}`:"", `Scanné le : ${fmtFull(d)}`].filter(Boolean).join("\n");
+        const r=await drive({action:"save", id:j.id, day:j.day, name, info, b64:j.b64});
+        const st=await rpc("pr_set_photo",{...cred(), p_id:j.id, p_photo_id:r.fileId});
+        if(st!=="ok") drive({action:"trash", fileId:r.fileId}).catch(()=>{});   // commande supprimée entre-temps, ou photo déjà envoyée
+        await qDel(j.id); changed=true;
+        if(o && st==="ok"){ o.photo_id=r.fileId; o.pending=false; o.legacy=false; }
+      }catch(e){
+        j.tries=(j.tries||0)+1; j.next=Date.now()+Math.min(600000, 15000*Math.pow(2,Math.min(j.tries,6))); j.err=String(e.message||e);
+        await qPut(j);
+        if(e.net || e.nodrive) break;
+      }
+    }
+  }catch(e){}
+  pumping=false; updateQueueUI();
+  if(changed){ renderAll(true); if(!legacyDone) setTimeout(migrateLegacy,1500); }
+  if(pumpAgain) setTimeout(pump,50);
+}
+// Anciennes photos gardées dans Supabase (avant Drive) : envoyées une fois vers Drive, puis effacées de Supabase
+let legacyDone=false, legacyAt=0;
+async function migrateLegacy(){
+  if(!me || legacyDone || !driveUrl() || !navigator.onLine || Date.now()-legacyAt<20000) return;
+  legacyAt=Date.now();
+  try{
+    const rows=await rpc("pr_legacy_claim",cred());
+    if(!rows || !rows.length){ legacyDone=true; return; }
+    for(const r of rows){ const b64=String(r.photo||"").split(",")[1]; if(!b64) continue;
+      await qPut({id:r.id, day:r.day, at:r.created_at, client:r.client_name, code:r.code||"", tour:r.tour, cells:r.cells||[], by:r.by_user||"", b64, tries:0}); }
+    legacyAt=0; pump();
+  }catch(e){}
+}
+async function updateQueueUI(){
+  let n=0; try{ n=(await qAll()).length; }catch(e){}
+  const bar=$("qBar"); bar.hidden=!n;
+  if(n){ const why=!driveUrl() ? "Google Drive n'est pas encore relié : l'admin doit le relier (Admin → Drive). Les photos restent sur ce téléphone en attendant."
+        : !navigator.onLine ? "Pas de réseau : elles partiront dès qu'il revient." : "Envoi en cours…";
+    $("qTxt").innerHTML=`<b>${plural(n,"photo")} de bon${n>1?"s":""} pas encore dans Google Drive</b><br>${esc(why)}`;
+    $("qGo").hidden=!driveUrl(); }
+  $("dQueue").textContent = n ? `Sur cet appareil : ${plural(n,"photo")} en attente d'envoi vers Drive.` : "Sur cet appareil : aucune photo en attente.";
+  $("dPush").hidden=!n;
+}
+async function pushNow(){ (await qAll()).forEach(j=>{ j.next=0; qPut(j); }); setTimeout(pump,100); toast("Envoi relancé",1500); }
+$("qGo").onclick=pushNow; $("dPush").onclick=pushNow;
+async function loadPhoto(o){
+  if(photoCache[o.id]) return photoCache[o.id];
+  const j=await qGet(o.id).catch(()=>null); if(j) return "data:image/jpeg;base64,"+j.b64;
+  if(o.photo_id){ const r=await drive({action:"get", fileId:o.photo_id}); return photoCache[o.id]="data:"+(r.mime||"image/jpeg")+";base64,"+r.b64; }
+  if(o.legacy){ const p=await rpc("pr_photo",{...cred(), p_id:o.id}); if(p) return photoCache[o.id]=p; }
+  return null;
 }
 
 /* ================= Choisir un client / un tour ================= */
@@ -795,7 +989,7 @@ function openTourPick(title, note, current, cb){
 $("tpBack").onclick=()=>history.back();
 
 /* ================= Détail (chauffeur) ================= */
-function openDetail(o, c){ dt={o,c}; renderDetail(); if($("detail").hidden) openSheet("detail"); }
+function openDetail(o, c){ dt={o,c}; $("dtPhoto").dataset.for=""; renderDetail(); if($("detail").hidden) openSheet("detail"); }
 function renderDetail(){
   if(!dt) return; let {o,c}=dt;
   if(o){ o=S.orders.find(x=>x.id===o.id)||o; dt.o=o; }
@@ -803,14 +997,25 @@ function renderDetail(){
   top.style.background=t.color; top.style.color=inkFor(t.color);
   $("dtKick").textContent=o ? "Commande prête" : "Pas scannée aujourd'hui";
   $("dtTour").textContent=t.name;
-  $("dtSlot").innerHTML=o ? `Emplacement<b>${esc(orderLabel(o))}</b>` : "Le préparateur n'a pas encore scanné ce bon.";
+  const lab=o?orderLabel(o):"";
+  $("dtSlot").innerHTML=o ? `Emplacement<b${lab.length>8?' class="long"':""}>${esc(lab)}</b>` : "Le préparateur n'a pas encore scanné ce bon.";
   $("dtName").textContent=o?o.client_name:c.name;
   $("dtCode").textContent=(o?o.code:c.code)||"";
   $("dtMeta").textContent=o ? [`Posée à ${hm(o.at)}${o.by?" par "+o.by:""}`, o.places>1?o.places+" places":""].filter(Boolean).join(" · ") : `Tour habituel : ${c.tour}`;
   $("dtMap").innerHTML=mapSvg({tour:t.name, cells:o?o.cells:[], skip:o?o.id:null});
-  const pb=$("dtPhotoBox"), img=$("dtPhoto");
-  pb.hidden=!(o && o.has_photo); img.removeAttribute("src");
-  if(o && o.has_photo){ const id=o.id; loadPhoto(id).then(src=>{ if(dt && dt.o && dt.o.id===id && src) img.src=src; }).catch(()=>{ pb.hidden=true; }); }
+  // photo du bon
+  const pb=$("dtPhotoBox"), img=$("dtPhoto"), pm=$("dtPhotoMsg"), dl=$("dtDrive");
+  const has=o && (o.photo_id || o.legacy || o.pending || photoCache[o.id]);
+  pb.hidden=!has; dl.hidden=!(o && o.photo_id && me && me.role==="admin");
+  if(o && o.photo_id) dl.href="https://drive.google.com/file/d/"+encodeURIComponent(o.photo_id)+"/view";
+  if(has && !(img.dataset.for===o.id && img.getAttribute("src"))){
+    const id=o.id; img.hidden=true; img.removeAttribute("src"); img.dataset.for=""; pm.textContent="Chargement de la photo…";
+    loadPhoto(o).then(src=>{ if(!dt || !dt.o || dt.o.id!==id) return;
+        if(src){ img.src=src; img.hidden=false; img.dataset.for=id; pm.textContent=""; }
+        else pm.textContent=`Photo pas encore arrivée dans Google Drive : elle est sur le téléphone de ${o.by||"celui qui l'a prise"}.`; })
+      .catch(e=>{ if(!dt || !dt.o || dt.o.id!==id) return;
+        pm.textContent=e.nodrive?"Google Drive n'est pas encore relié : photo pas disponible.":e.net?"Pas de réseau : photo pas chargée.":"Photo impossible à charger ("+e.message+")."; });
+  }
   const a=$("dtActs"); a.innerHTML="";
   if(o){
     const mv=document.createElement("button"); mv.className="btn"; mv.innerHTML=`${ico("i-swap")}Changer de tour`;
@@ -819,14 +1024,15 @@ function renderDetail(){
       try{ const r=fixOrder(await rpc("pr_move_order",{...cred(), p_id:o.id, p_tour:n})); Object.assign(o,{tour:r.tour, slot:r.slot, cells:r.cells});
         toast(`Déplacée : ${r.tour} ${orderLabel(o)}`,4000); renderDetail(); renderAll(true); }catch(e){ toast(errMsg(e)); } });
     const del=document.createElement("button"); del.className="btn bad"; del.innerHTML=`${ico("i-trash")}Supprimer cette commande`;
-    del.onclick=async()=>{ if(!confirm(`Supprimer la commande de ${o.client_name} ?`)) return;
-      try{ await rpc("pr_delete_order",{...cred(), p_id:o.id}); S.orders=S.orders.filter(x=>x.id!==o.id); history.back(); toast("Commande supprimée"); renderAll(true); }catch(e){ toast(errMsg(e)); } };
+    del.onclick=async()=>{ if(!confirm(`Supprimer la commande de ${o.client_name} ?`+(o.photo_id?"\n\nLa photo du bon ira dans la corbeille du Google Drive.":""))) return;
+      try{ await rpc("pr_delete_order",{...cred(), p_id:o.id});
+        qDel(o.id).catch(()=>{}); if(o.photo_id) drive({action:"trash", fileId:o.photo_id}).catch(()=>{});
+        S.orders=S.orders.filter(x=>x.id!==o.id); history.back(); toast("Commande supprimée"); renderAll(true); updateQueueUI(); }catch(e){ toast(errMsg(e)); } };
     a.append(mv,del);
   }
 }
-async function loadPhoto(id){ if(photoCache[id]) return photoCache[id]; const p=await rpc("pr_photo",{...cred(), p_id:id}); if(p) photoCache[id]=p; return p; }
 $("dtClose").onclick=()=>history.back();
-$("dtPhoto").onclick=()=>{ if($("dtPhoto").src) openLb($("dtPhoto").src); };
+$("dtPhoto").onclick=()=>{ if($("dtPhoto").getAttribute("src")) openLb($("dtPhoto").src); };
 function openLb(src){ $("lbImg").src=src; openSheet("lb"); }
 $("lbClose").onclick=()=>history.back();
 
@@ -900,8 +1106,8 @@ function renderAdm(){
   const nU=unknownGroups().length; $("unkN").hidden=!nU; $("unkN").textContent=nU; $("admN").hidden=!nU; $("admN").textContent=nU;
   if(isEditing($("v-adm"))){ admPending=true; return; }
   document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.a===adminTab));
-  ["cli","unk","plan"].forEach(k=>$("a-"+k).hidden=adminTab!==k);
-  if(adminTab==="cli") renderAdmClients(); else if(adminTab==="unk") renderAdmUnknown(); else renderAdmPlan();
+  ["cli","unk","plan","drive"].forEach(k=>$("a-"+k).hidden=adminTab!==k);
+  if(adminTab==="cli") renderAdmClients(); else if(adminTab==="unk") renderAdmUnknown(); else if(adminTab==="plan") renderAdmPlan(); else renderAdmDrive();
 }
 $("v-adm").addEventListener("focusout",()=>setTimeout(()=>{ if(admPending && !isEditing($("v-adm"))){ admPending=false; renderAdm(); } },60));
 document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{ adminTab=b.dataset.a; planSel=null; planDraft=null; renderAdm(); });
@@ -980,52 +1186,84 @@ function renderAdmUnknown(){
   });
 }
 
-// Répartit les zones : côté gauche / côté droit, allée au milieu, une rangée libre entre deux zones.
-// Plus un tour a de places (clients × places de chacun), plus sa zone est grande.
+/* --- Plan : zones entre les couloirs --- */
+function blocksFrom(aisles){   // bandes libres entre les couloirs
+  const used=new Array(FLOOR.w).fill(false);
+  aisles.forEach(a=>{ for(let x=a.gx;x<a.gx+a.gw;x++) if(x>=0 && x<FLOOR.w) used[x]=true; });
+  const bl=[]; let x=0;
+  while(x<FLOOR.w){ if(used[x]){ x++; continue; } const s=x; while(x<FLOOR.w && !used[x]) x++; bl.push({x:s, w:x-s}); }
+  return bl;
+}
+function splitInt(total, weights, min){   // découpe « total » en parts proportionnelles aux poids, chacune ≥ min
+  const n=weights.length; if(!n) return [];
+  min=Math.min(min, Math.floor(total/n));
+  const free=total-min*n, W=weights.reduce((a,b)=>a+b,0)||1;
+  const raw=weights.map(w=>free*w/W), parts=raw.map(r=>Math.floor(r));
+  let left=free-parts.reduce((a,b)=>a+b,0);
+  raw.map((r,i)=>[r-Math.floor(r),i]).sort((a,b)=>(b[0]-a[0])||(a[1]-b[1])).forEach(([,i])=>{ if(left>0){ parts[i]++; left--; } });
+  return parts.map(p=>p+min);
+}
+// Plus un tour a de clients (et de places par client), plus sa zone est grande
 function autoLayout(){
-  const act=activeTours().slice().sort((a,b)=>(a.sort-b.sort)||a.name.localeCompare(b.name));
+  const aisles=S.aisles.length ? S.aisles.map(a=>({gx:a.gx,gy:a.gy,gw:a.gw,gh:a.gh})) : DEF_AISLES.map(a=>({...a}));
+  const blocks=blocksFrom(aisles);
+  const act=activeTours().slice().sort((a,b)=>(a.sort-b.sort)||a.name.localeCompare(b.name,"fr"));
   const list=[...act.filter(t=>t.name!==UNK), ...act.filter(t=>t.name===UNK)];
-  const nl=Math.ceil(list.length/2), cols=[list.slice(0,nl), list.slice(nl)], X=[0,11], W=9;
-  const weight=t=> t.name===UNK ? 3 : Math.max(2, S.clients.filter(c=>c.tour===t.name).reduce((s,c)=>s+(+c.places||1),0));
-  const out=[];
-  cols.forEach((col,ci)=>{
-    if(!col.length) return;
-    const avail=FLOOR.h-(col.length-1), ws=col.map(weight), sw=ws.reduce((a,b)=>a+b,0);
-    const raw=ws.map(w=>avail*w/sw); const hs=raw.map(r=>Math.max(1,Math.floor(r)));
-    let left=avail-hs.reduce((a,b)=>a+b,0);
-    const ord=raw.map((r,i)=>[r-Math.floor(r),i]).sort((a,b)=>(b[0]-a[0])||(a[1]-b[1]));
-    for(let k=0; left>0; k++, left--) hs[ord[k%ord.length][1]]++;
-    while(left<0){ const mi=hs.indexOf(Math.max(...hs)); if(hs[mi]<=1) break; hs[mi]--; left++; }
-    let y=0; col.forEach((t,i)=>{ out.push({name:t.name, color:t.color, gx:X[ci], gy:y, gw:W, gh:hs[i]}); y+=hs[i]+1; });
+  const out=[]; if(!blocks.length || !list.length) return {tours:out, aisles};
+  const weight=t=> t.name===UNK ? 2 : Math.max(2, S.clients.filter(c=>c.tour===t.name).reduce((s,c)=>s+(+c.places||1),0));
+  const counts=splitInt(list.length, blocks.map(b=>b.w), 0);
+  let k=0;
+  blocks.forEach((b,bi)=>{
+    const col=list.slice(k,k+counts[bi]); k+=counts[bi]; if(!col.length) return;
+    const hs=splitInt(FLOOR.h, col.map(weight), 2);
+    let y=0; col.forEach((t,i)=>{ out.push({name:t.name, color:t.color, gx:b.x, gy:y, gw:b.w, gh:hs[i]}); y+=hs[i]; });
   });
-  return out;
+  return {tours:out, aisles};
 }
 $("autoBtn").onclick=async()=>{
-  const n=S.orders.length;
-  if(!confirm("Répartir le plan selon le nombre de clients de chaque tour ?"+(n?`\n\nLes ${n} commandes déjà posées aujourd'hui restent où elles sont.`:""))) return;
-  const rows=autoLayout();
-  try{ await rpc("pr_tours_save",{...acred(), p_rows:rows}); rows.forEach(r=>{ const t=S.tours.find(x=>x.name===r.name); if(t) Object.assign(t,r); });
-    planSel=null; planDraft=null; toast("Plan réparti selon les clients"); renderAll(true); }catch(e){ toast(errMsg(e)); }
+  const n=S.orders.length, noA=!S.aisles.length;
+  if(!confirm(`Répartir les zones entre les couloirs, selon le nombre de clients de chaque tour ?${noA?"\n\nLe plan aura 2 couloirs.":""}${n?`\n\nLes ${plural(n,"commande")} déjà posée${n>1?"s":""} aujourd'hui ne bougent pas.`:""}`)) return;
+  const L=autoLayout();
+  try{ await rpc("pr_layout_save",{...acred(), p_tours:L.tours, p_aisles:L.aisles});
+    planSel=null; planDraft=null; await sync(); renderAll(true); toast("Zones réparties"); }catch(e){ toast(errMsg(e)); }
 };
 function renderAdmPlan(){
-  const saved=S.tours; if(planDraft) S.tours=S.tours.map(t=>t.name===planDraft.name?planDraft:t);
-  $("planMap").innerHTML=mapSvg({sel:planSel, click:true}); S.tours=saved;
-  $("planMap").querySelectorAll("[data-z]").forEach(g=>g.onclick=()=>{ planSel=g.getAttribute("data-z"); planDraft={...tourOf(planSel)}; renderAdmPlan(); });
+  const savedT=S.tours, savedA=S.aisles;
+  if(planDraft && planSel && planSel.kind==="zone") S.tours=S.tours.map(t=>t.name===planDraft.name?planDraft:t);
+  if(planDraft && planSel && planSel.kind==="aisle") S.aisles=S.aisles.map((a,i)=>i===planSel.i?planDraft:a);
+  $("planMap").innerHTML=mapSvg({sel:planSel, click:true});
+  S.tours=savedT; S.aisles=savedA;
+  $("planMap").querySelectorAll("[data-z]").forEach(g=>g.onclick=()=>{ planSel={kind:"zone", name:g.getAttribute("data-z")}; planDraft={...tourOf(planSel.name)}; renderAdmPlan(); });
+  $("planMap").querySelectorAll("[data-a]").forEach(g=>g.onclick=()=>{ const i=+g.getAttribute("data-a"); planSel={kind:"aisle", i}; planDraft={...S.aisles[i]}; renderAdmPlan(); });
   const ed=$("planEd");
-  if(!planSel || !planDraft){ ed.innerHTML=`<p class="note" style="margin:10px 2px 0">Touche une zone sur le plan pour la modifier.</p>`; }
-  else {
-    const d=planDraft, over=activeTours().filter(t=>t.name!==d.name && t.gx<d.gx+d.gw && d.gx<t.gx+t.gw && t.gy<d.gy+d.gh && d.gy<t.gy+t.gh).map(t=>t.name);
-    ed.innerHTML=`<div class="form"><div style="display:flex;align-items:center;gap:12px"><input type="color" id="pdCol" value="${esc(d.color)}" aria-label="Couleur"><h3 style="flex:1;font-size:1.2rem">${esc(d.name)}</h3><span class="note">${d.gw*d.gh} places</span></div>
+  if(!planSel || !planDraft){
+    ed.innerHTML=`<p class="note" style="margin:10px 2px">Touche une zone ou un couloir sur le plan pour le modifier.</p><button class="btn full" id="addAisle">${ico("i-plus")}Ajouter un couloir</button>`;
+    $("addAisle").onclick=async()=>{ const rows=[...S.aisles.map(a=>({gx:a.gx,gy:a.gy,gw:a.gw,gh:a.gh})), {gx:9,gy:0,gw:2,gh:20}];
+      try{ await rpc("pr_layout_save",{...acred(), p_tours:null, p_aisles:rows}); await sync(); planSel={kind:"aisle", i:rows.length-1}; planDraft={...S.aisles[rows.length-1]}; renderAll(true); toast("Couloir ajouté : place-le avec les boutons + et −"); }catch(e){ toast(errMsg(e)); } };
+  } else {
+    const d=planDraft, isZ=planSel.kind==="zone";
+    const overZ=activeTours().filter(t=>(!isZ || t.name!==d.name) && t.gx<d.gx+d.gw && d.gx<t.gx+t.gw && t.gy<d.gy+d.gh && d.gy<t.gy+t.gh).map(t=>t.name);
+    const overA=isZ ? S.aisles.filter(a=>a.gx<d.gx+d.gw && d.gx<a.gx+a.gw && a.gy<d.gy+d.gh && d.gy<a.gy+a.gh).length : 0;
+    const nCells=isZ ? zoneCells(d).list.length : d.gw*d.gh;
+    const warn = isZ ? [overZ.length?"Chevauche : "+overZ.join(", ")+".":"", overA?"Passe sur un couloir : ces cases ne seront pas utilisées.":""].filter(Boolean).join(" ")
+                     : overZ.length ? "Passe sur : "+overZ.join(", ")+". Ces cases ne seront plus utilisées." : "";
+    ed.innerHTML=`<div class="form"><div style="display:flex;align-items:center;gap:12px">${isZ?`<input type="color" id="pdCol" value="${esc(d.color)}" aria-label="Couleur">`:""}<h3 style="flex:1;font-size:1.2rem">${esc(isZ?d.name:(d.name||"Couloir"))}</h3><span class="note">${isZ?plural(nCells,"place"):(d.gw/2).toLocaleString("fr-BE")+" m de large"}</span></div>
       <div class="steps">${[["gx","Gauche ↔",0,FLOOR.w-d.gw],["gy","Haut ↕",0,FLOOR.h-d.gh],["gw","Largeur",1,FLOOR.w-d.gx],["gh","Hauteur",1,FLOOR.h-d.gy]].map(([k,l,mn,mx])=>
         `<div class="step"><div class="lbl">${l}</div><div class="ctl"><button data-k="${k}" data-d="-1" data-mn="${mn}" data-mx="${mx}" aria-label="${l} moins">−</button><output>${d[k]}</output><button data-k="${k}" data-d="1" data-mn="${mn}" data-mx="${mx}" aria-label="${l} plus">+</button></div><small>${(d[k]/2).toLocaleString("fr-BE")} m</small></div>`).join("")}</div>
-      ${over.length?`<div class="warn bad">${ico("i-alert")}<div>${esc("Chevauche : "+over.join(", "))}</div></div>`:""}
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn" id="pdCancel">Annuler</button><button class="btn pri" id="pdSave">Enregistrer</button></div></div>`;
+      ${warn?`<div class="warn bad">${ico("i-alert")}<div>${esc(warn)}</div></div>`:""}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn" id="pdCancel">Annuler</button><button class="btn pri" id="pdSave">Enregistrer</button></div>
+      ${isZ?"":`<button class="btn bad" id="pdDel">${ico("i-trash")}Supprimer ce couloir</button>`}</div>`;
     ed.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ const k=b.dataset.k; d[k]=Math.max(+b.dataset.mn, Math.min(+b.dataset.mx, d[k]+(+b.dataset.d))); renderAdmPlan(); });
-    $("pdCol").oninput=e=>{ d.color=e.target.value; };
-    $("pdCol").onchange=e=>{ d.color=e.target.value; e.target.blur(); renderAdmPlan(); };
+    if(isZ){ $("pdCol").oninput=e=>{ d.color=e.target.value; }; $("pdCol").onchange=e=>{ d.color=e.target.value; e.target.blur(); renderAdmPlan(); }; }
     $("pdCancel").onclick=()=>{ planSel=null; planDraft=null; renderAdmPlan(); };
-    $("pdSave").onclick=async()=>{ try{ await rpc("pr_tours_save",{...acred(), p_rows:[{name:d.name, color:d.color, gx:d.gx, gy:d.gy, gw:d.gw, gh:d.gh}]});
-        S.tours=S.tours.map(t=>t.name===d.name?{...t, ...d}:t); planSel=null; planDraft=null; toast(`Zone ${d.name} enregistrée`); renderAll(true); }catch(e){ toast(errMsg(e)); } };
+    const aislesWith=fn=>S.aisles.map((a,i)=>fn(a,i)).filter(Boolean).map(a=>({gx:a.gx,gy:a.gy,gw:a.gw,gh:a.gh}));
+    $("pdSave").onclick=async()=>{ try{
+        if(isZ) await rpc("pr_layout_save",{...acred(), p_tours:[{name:d.name, color:d.color, gx:d.gx, gy:d.gy, gw:d.gw, gh:d.gh}], p_aisles:null});
+        else await rpc("pr_layout_save",{...acred(), p_tours:null, p_aisles:aislesWith((a,i)=>i===planSel.i?d:a)});
+        const label=isZ?"Zone "+d.name:"Couloir"; planSel=null; planDraft=null; await sync(); renderAll(true); toast(`${label} enregistré`); }catch(e){ toast(errMsg(e)); } };
+    if(!isZ) $("pdDel").onclick=async()=>{ if(!confirm("Supprimer ce couloir ?")) return; try{
+        await rpc("pr_layout_save",{...acred(), p_tours:null, p_aisles:aislesWith((a,i)=>i===planSel.i?null:a)});
+        planSel=null; planDraft=null; await sync(); renderAll(true); toast("Couloir supprimé"); }catch(e){ toast(errMsg(e)); } };
   }
   const tl=$("tourList"); tl.innerHTML=""; $("nTours").textContent=plural(activeTours().filter(t=>t.name!==UNK).length,"tour");
   S.tours.slice().sort((a,b)=>(a.active===false)-(b.active===false) || a.sort-b.sort).forEach(t=>{
@@ -1043,7 +1281,44 @@ function renderAdmPlan(){
 $("ntAdd").onclick=async()=>{
   const n=$("ntName").value.trim(); if(!n){ toast("Écris le nom du tour."); $("ntName").focus(); return; }
   try{ await rpc("pr_tour_add",{...acred(), p_name:n, p_color:$("ntCol").value}); $("ntName").value=""; if(document.activeElement) document.activeElement.blur();
-    await sync(); renderAll(true); toast(`Tour ${n} ajouté. Touche « Répartir selon le nombre de clients » pour lui faire de la place.`,5000); }catch(e){ toast(errMsg(e)); }
+    await sync(); renderAll(true); toast(`Tour ${n} ajouté. Touche « Répartir les zones » pour lui faire de la place.`,5000); }catch(e){ toast(errMsg(e)); }
+};
+
+/* --- Drive --- */
+let gsCode=null;
+function loadGsCode(){ if(gsCode) return; fetch("drive-script.gs",{cache:"no-store"}).then(r=>r.ok?r.text():null).then(t=>{ if(t && /function doPost/.test(t)) gsCode=t; }).catch(()=>{}); }
+function renderAdmDrive(){
+  loadGsCode();
+  const u=driveUrl(), f=S.settings.drive_folder;
+  $("dState").innerHTML = u
+    ? `<div class="okline">${ico("i-check")}<div>Google Drive relié. Chaque photo de bon va dans le dossier <b>« Bons de livraison - Préparation »</b>, rangée dans un dossier par jour (aujourd'hui : <b>${esc(todayIso())}</b>).</div></div>${f?`<a class="btn" href="${esc(f)}" target="_blank" rel="noopener">${ico("i-folder")}Ouvrir le dossier dans Drive</a>`:""}`
+    : `<div class="warn" style="margin-top:0">${ico("i-alert")}<div>Google Drive pas encore relié. En attendant, les photos restent sur les téléphones qui les ont prises ; elles partiront toutes seules dès que Drive sera relié.</div></div>`;
+  if(document.activeElement!==$("dUrl")) $("dUrl").value=u;
+  if(!u) $("dHow").open=true;
+  updateQueueUI();
+}
+$("dSave").onclick=async()=>{
+  const u=$("dUrl").value.trim(), msg=t=>{ $("dMsg").textContent=t; }, b=$("dSave");
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){ msg("Colle l'adresse complète : elle commence par https://script.google.com/macros/s/ et finit par /exec."); return; }
+  b.disabled=true; msg("Test en cours…");
+  try{
+    const r=await gsPost(u,{action:"ping"});
+    await rpc("pr_setting_set",{...acred(), p_key:"drive_url", p_value:u});
+    if(r.folder) await rpc("pr_setting_set",{...acred(), p_key:"drive_folder", p_value:r.folder});
+    S.settings={...S.settings, drive_url:u, drive_folder:r.folder||S.settings.drive_folder};
+    msg(""); toast("Google Drive relié ✔"); legacyDone=false; legacyAt=0; if(document.activeElement) document.activeElement.blur();
+    renderAll(true); pump(); migrateLegacy();
+  }catch(e){
+    msg(!navigator.onLine ? "Pas de réseau." : /Accès refusé/.test(e.message) ? "Le script refuse ton compte : vérifie que le code collé est le bon."
+      : "Le script ne répond pas. Vérifie : déploiement en « Application Web », Qui a accès : « Tout le monde », et l'URL de l'application Web (pas celle de l'éditeur).");
+  }
+  b.disabled=false;
+};
+$("dCopy").onclick=async()=>{
+  if(!gsCode){ loadGsCode(); toast("Code pas encore chargé : réessaie dans 2 secondes."); return; }
+  try{ await navigator.clipboard.writeText(gsCode); toast("Code copié ✔ Colle-le dans le projet Apps Script."); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=gsCode; ta.setAttribute("readonly",""); ta.style.cssText="position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok=document.execCommand("copy"); }catch(_){} ta.remove(); toast(ok?"Code copié ✔":"Copie impossible ici : utilise le fichier envoyé dans la conversation."); }
 };
 
 /* ================= Écrans par-dessus + bouton retour ================= */
@@ -1058,11 +1333,12 @@ window.addEventListener("popstate",()=>{
 
 /* ================= Navigation ================= */
 function renderAll(force){
-  const h=JSON.stringify([S.tours, S.clients, S.orders.map(o=>[o.id,o.tour,o.cells,o.client_id,o.client_name])]);
+  const h=JSON.stringify([S.tours, S.aisles, S.settings, S.clients, S.orders.map(o=>[o.id,o.tour,o.cells,o.client_id,o.client_name,o.photo_id,o.pending,o.legacy])]);
   if(!force && h===lastHash) return; lastHash=h;
   renderPrep(); renderDrv(); renderAdm();
   if(!$("detail").hidden) renderDetail();
   if(!$("place").hidden && cur) renderPlace();
+  updateQueueUI();
 }
 function setView(v){
   if(v==="adm" && (!me || me.role!=="admin")) v="prep";
@@ -1072,7 +1348,7 @@ function setView(v){
   window.scrollTo({top:0});
 }
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
-$("btnRef").onclick=()=>{ sync(); toast("Actualisé",1200); };
+$("btnRef").onclick=()=>{ sync(); pump(); toast("Actualisé",1200); };
 $("btnOut").onclick=()=>{ if(confirm("Se déconnecter ?")) logout(); };
 
 /* ================= Connexion ================= */
@@ -1090,13 +1366,14 @@ $("lp").addEventListener("keydown",e=>{ if(e.key==="Enter") $("btnLogin").click(
 function startApp(){
   $("login").hidden=true; $("app").hidden=false;
   $("av").textContent=(me.user||"?").trim().charAt(0); $("nm").textContent=me.user;
-  $("tabAdm").hidden=me.role!=="admin"; setNet(true);
+  $("tabAdm").hidden=me.role!=="admin"; setNet(true); synced=false; legacyDone=false; legacyAt=0;
   setView(lsGet("pr_view")||"prep"); lastHash=""; renderAll(true); sync();
 }
-function logout(){ me=null; lsDel("pr_session"); S={tours:[],clients:[],orders:[]}; $("app").hidden=true; $("login").hidden=false; $("lp").value=""; }
+function logout(){ me=null; synced=false; lsDel("pr_session"); S={tours:[],clients:[],orders:[],aisles:[],settings:{}}; $("app").hidden=true; $("login").hidden=false; $("lp").value=""; }
 setInterval(()=>{ if(me && !document.hidden) sync(); },10000);
-document.addEventListener("visibilitychange",()=>{ if(!document.hidden && me) sync(); });
-window.addEventListener("online",()=>{ if(me) sync(); });
+setInterval(()=>{ if(me){ pump(); migrateLegacy(); } },30000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden && me){ sync(); pump(); } });
+window.addEventListener("online",()=>{ if(me){ sync(); setTimeout(pump,1500); } });
 
 me=lsGet("pr_session");
 if(me && me.user && me.pass) startApp(); else { me=null; $("login").hidden=false; }
