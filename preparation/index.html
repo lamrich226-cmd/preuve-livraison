@@ -129,7 +129,8 @@ main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 .sh-head h2{font-size:1.15rem;margin:0;flex:1}
 .sh-body{max-width:640px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px))}
 .cl{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
-.cl img{width:60px;height:60px;border-radius:10px;object-fit:cover;flex:none;background:var(--surface-2);cursor:zoom-in}
+.seebon{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-weight:800;font-size:1rem;color:var(--ink);cursor:pointer}
+.cl img{width:84px;height:84px;border-radius:10px;object-fit:cover;flex:none;background:var(--surface-2);cursor:zoom-in}
 .lbl{font-size:.74rem;font-weight:800;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
 .cl .nm{font-size:1.3rem;font-weight:800;line-height:1.15;word-break:break-word}
 .cl .cd{font-size:.86rem;color:var(--ink-2)}
@@ -441,6 +442,7 @@ ol.how .btn{margin-top:6px}
         </div>
         <button class="btn" id="plChange">Changer</button>
       </div>
+      <button class="seebon o2" id="plSee" hidden><svg class="i"><use href="#i-img"/></svg>Voir le bon scanné en grand</button>
       <div id="plWarns" class="o2"></div>
       <div class="alts o3" id="plAlts"></div>
       <div class="box o5">
@@ -537,12 +539,12 @@ const SB_KEY = "sb_publishable_s6F8C6S_gDlh68L5BfJ47Q_coFMjWKI";
 // Script Google de l'appli Preuve : sert aussi à lire les bons (OCR) quand on est dans le navigateur
 const MAIL_URL = "https://script.google.com/macros/s/AKfycbzGi4LjA5yAaXE4wVzr_592ZJOtTTdcD4m6o8IGtiYW9TPbWuKcbeWpRhYygMLUIjtE6A/exec";
 const FLOOR = {w:20, h:20};          // 10 m × 10 m en cases de 50 cm
-const UNK = "À classer";
+const UNK = "Autres";
 // Plan de base (dessin) : 4 rangées de zones, 3 couloirs, un passage en bas et le tapis roulant en bas à droite
 const DEF_AISLES = [
-  {name:"Couloir 1", kind:"aisle", gx:3,  gy:0,  gw:2, gh:16},
-  {name:"Couloir 2", kind:"aisle", gx:8,  gy:0,  gw:3, gh:16},
-  {name:"Couloir 3", kind:"aisle", gx:13, gy:0,  gw:3, gh:16},
+  {name:"Couloir 1", kind:"aisle", gx:3,  gy:0,  gw:3, gh:16},
+  {name:"Couloir 2", kind:"aisle", gx:9,  gy:0,  gw:2, gh:16},
+  {name:"Couloir 3", kind:"aisle", gx:14, gy:0,  gw:3, gh:16},
   {name:"Passage",   kind:"aisle", gx:0,  gy:16, gw:20, gh:4},
   {name:"Tapis roulant", kind:"machine", gx:14, gy:18, gw:6, gh:2}];
 const SIZE_FACTOR = {1:0.5, 2:1, 3:2};            // taille de zone : petite, normale, grande
@@ -623,7 +625,7 @@ function zoneCells(t){
   return zcache[k]={list, idx};
 }
 // Même règle que le serveur : d'abord la zone du tour ; zone pleine → la place libre la plus proche
-// (jamais dans un couloir, la zone « À classer » en dernier)
+// (jamais dans un couloir, la zone « Autres » en dernier)
 function allocCells(tourName, places, excludeId){
   const z=S.tours.find(t=>t.name===tourName); if(!z) return [];
   const others=activeTours().filter(t=>t.name!==z.name);
@@ -691,10 +693,16 @@ function mapSvg(o){
     const sel=o.sel && o.sel.kind==="aisle" && o.sel.i===i, mach=a.kind==="machine";
     const vert=a.gh>a.gw, cx=a.gx+a.gw/2, cy=a.gy+a.gh/2, thick=vert?a.gw:a.gh, len=vert?a.gh:a.gw;
     const label=(a.name||(mach?"Machine":"Couloir "+(i+1))).toUpperCase();
-    s+=`<rect${o.click?` data-a="${i}" style="cursor:pointer"`:""} x="${a.gx}" y="${a.gy}" width="${a.gw}" height="${a.gh}" rx="${mach?.25:0}" fill="${mach?"var(--machine)":`url(#${pid})`}" fill-opacity="${mach?.22:1}" stroke="${sel?"var(--ink)":mach?"var(--machine)":"var(--line)"}" stroke-width="${sel?.16:mach?.1:.06}"${sel?' stroke-dasharray=".5 .3"':""}/>`;
-    if(mach){   // rouleaux du tapis
-      for(let k=1;k<len*2;k++){ const p=(vert?a.gy:a.gx)+k/2; s+= vert ? `<line x1="${a.gx+.25}" y1="${p}" x2="${a.gx+a.gw-.25}" y2="${p}" stroke="var(--machine)" stroke-opacity=".35" stroke-width=".05" pointer-events="none"/>`
-                                                              : `<line x1="${p}" y1="${a.gy+.25}" x2="${p}" y2="${a.gy+a.gh-.25}" stroke="var(--machine)" stroke-opacity=".35" stroke-width=".05" pointer-events="none"/>`; }
+    s+=`<rect${o.click?` data-a="${i}" style="cursor:pointer"`:""} x="${a.gx}" y="${a.gy}" width="${a.gw}" height="${a.gh}" rx="${mach?.3:0}" fill="${mach?"var(--machine)":`url(#${pid})`}" stroke="${sel?"var(--ink)":mach?"var(--machine)":"var(--line)"}" stroke-width="${sel?.16:mach?.1:.06}"${sel?' stroke-dasharray=".5 .3"':""}/>`;
+    if(mach){   // dessin d'un tapis roulant : rails verts, bande sombre, rouleaux, tambours aux deux bouts
+      const m=.2, tx0=a.gx+m, ty0=a.gy+m, tw=a.gw-2*m, th=a.gh-2*m;
+      s+=`<rect x="${tx0}" y="${ty0}" width="${tw}" height="${th}" rx="${Math.min(tw,th)/2}" fill="#35424D" pointer-events="none"/>`;
+      for(let k=1;k<len*2;k++){ const p=(vert?a.gy:a.gx)+k/2; if(p<(vert?ty0:tx0)+Math.min(tw,th)/2 || p>(vert?ty0+th:tx0+tw)-Math.min(tw,th)/2) continue;
+        s+= vert ? `<line x1="${tx0+.12}" y1="${p}" x2="${tx0+tw-.12}" y2="${p}" stroke="#fff" stroke-opacity=".28" stroke-width=".07" pointer-events="none"/>`
+                 : `<line x1="${p}" y1="${ty0+.12}" x2="${p}" y2="${ty0+th-.12}" stroke="#fff" stroke-opacity=".28" stroke-width=".07" pointer-events="none"/>`; }
+      const r=Math.min(tw,th)/2-.12;
+      [0,1].forEach(e=>{ const ex= vert ? cx : (e?a.gx+a.gw-m-r-.12:a.gx+m+r+.12), ey= vert ? (e?a.gy+a.gh-m-r-.12:a.gy+m+r+.12) : cy;
+        s+=`<circle cx="${ex}" cy="${ey}" r="${r}" fill="#5A6A77" stroke="#fff" stroke-opacity=".6" stroke-width=".06" pointer-events="none"/><circle cx="${ex}" cy="${ey}" r="${r*.35}" fill="#fff" fill-opacity=".7" pointer-events="none"/>`; });
     }
     const ls=mach?.03:.08, fs=Math.max(.3, Math.min(mach?.62:.72, thick*.38, ((len-.9)/label.length-ls)/.64)), tl=label.length*(fs*.64+ls);
     if(!mach && len>tl+3.2){
@@ -704,8 +712,8 @@ function mapSvg(o){
       s+= vert ? `<path d="M${cx-ar} ${a.gy+.6+ar*1.3}L${cx} ${a.gy+.6}L${cx+ar} ${a.gy+.6+ar*1.3}M${cx-ar} ${a.gy+a.gh-.6-ar*1.3}L${cx} ${a.gy+a.gh-.6}L${cx+ar} ${a.gy+a.gh-.6-ar*1.3}" stroke="var(--ink-2)" stroke-opacity=".65" stroke-width=".09" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`
                : `<path d="M${a.gx+.6+ar*1.3} ${cy-ar}L${a.gx+.6} ${cy}L${a.gx+.6+ar*1.3} ${cy+ar}M${a.gx+a.gw-.6-ar*1.3} ${cy-ar}L${a.gx+a.gw-.6} ${cy}L${a.gx+a.gw-.6-ar*1.3} ${cy+ar}" stroke="var(--ink-2)" stroke-opacity=".65" stroke-width=".09" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`;
     }
-    const ty = (!vert && !mach && a.gh>=3) ? a.gy+Math.min(1.2,a.gh/2) : cy;    // passage : nom en haut, près des couloirs
-    s+=`<text transform="translate(${cx} ${ty})${vert?" rotate(-90)":""}" y="${(fs*.36).toFixed(2)}" text-anchor="middle" font-size="${fs.toFixed(2)}" font-weight="800" letter-spacing="${ls}" fill="${mach?"var(--machine)":"var(--ink-2)"}" pointer-events="none" style="${FONT}">${esc(label)}</text>`;
+    const ty = (!vert && mach) ? a.gy-.42 : (!vert && a.gh>=3) ? a.gy+Math.min(1.2,a.gh/2) : cy;    // passage : nom en haut, près des couloirs
+    s+=`<text transform="translate(${cx} ${ty})${vert?" rotate(-90)":""}" y="${(fs*.36).toFixed(2)}" text-anchor="middle" font-size="${fs.toFixed(2)}" font-weight="800" letter-spacing="${ls}" fill="${mach?"var(--machine)":"var(--ink-2)"}"${mach?` stroke="var(--surface)" stroke-width="${(fs*.2).toFixed(2)}" paint-order="stroke"`:""} pointer-events="none" style="${FONT}">${esc(label)}</text>`;
   });
   // zones des tours
   for(const t of act){
@@ -840,15 +848,15 @@ function renderPlace(){
   const pi=placeInfo(t.name, cur.pred);
   const top=$("plTop"); top.style.background=t.color; top.style.color=inkFor(t.color);
   $("plTour").textContent=t.name; $("plSlot").textContent=pi.text; $("plSlot").classList.toggle("long", pi.text.length>8);
-  $("plThumb").hidden=!cur.photo; if(cur.photo) $("plThumb").src=cur.photo;
+  $("plThumb").hidden=!cur.photo; if(cur.photo) $("plThumb").src=cur.photo; $("plSee").hidden=!cur.photo;
   $("plKnown").hidden=!known; $("plUnknown").hidden=known;
   if(known){ $("plName").textContent=cur.client.name; $("plCode").textContent=[cur.client.code, "Tour habituel : "+cur.client.tour].filter(Boolean).join(" · "); }
   else if(document.activeElement!==$("plNameIn")) $("plNameIn").value=cur.name||"";
   $("plChange").textContent = known ? "Changer" : "Liste";
   document.querySelectorAll("#plSize button").forEach(b=>b.classList.toggle("on", +b.dataset.p===cur.places));
   const w=[];   // [classe, html déjà sûr]
-  if(!known && cur.tour===UNK) w.push(["bad", cur.failed ? "Bon illisible. Écris le nom du client, ou choisis-le dans la liste. En attendant, pose la commande dans « À classer »."
-                                              : "Client inconnu. Pose la commande dans la zone « À classer » : l'admin lui choisira son tour."]);
+  if(!known && cur.tour===UNK) w.push(["bad", cur.failed ? "Bon illisible. Écris le nom du client, ou choisis-le dans la liste. En attendant, pose la commande dans « Autres »."
+                                              : "Client inconnu. Pose la commande dans la zone « Autres » : l'admin lui choisira son tour."]);
   else if(!known) w.push(["", "Client inconnu : tour choisi à la main pour aujourd'hui."]);
   if(known && cur.conf==="check") w.push(["", "Pas sûr à 100 % : vérifie que c'est bien ce client."]);
   if(known && cur.tour!==cur.client.tour) w.push(["", esc(`Tour changé pour aujourd'hui (d'habitude : ${cur.client.tour}).`)]);
@@ -874,7 +882,7 @@ $("plNameIn").onblur=()=>{ if(cur){ cur.name=titleCase($("plNameIn").value); ren
 $("plChange").onclick=()=>openPick(cur && cur.client ? "" : (cur&&cur.name)||"");
 $("plTourBtn").onclick=()=>openTourPick("Changer de tour", "Seulement pour cette commande. Pour changer le tour du client pour toujours : Admin.", cur.tour, n=>{ cur.tour=n; renderPlace(); });
 $("plClose").onclick=()=>history.back();
-$("plThumb").onclick=()=>{ if(cur && cur.photo) openLb(cur.photo); };
+$("plThumb").onclick=$("plSee").onclick=()=>{ if(cur && cur.photo) openLb(cur.photo); };
 $("plOk").onclick=async()=>{
   if(!cur) return; const name=(cur.client?cur.client.name:titleCase(cur.name||"")).trim(); if(!name) return;
   const b=$("plOk"); b.disabled=true; b.textContent="Enregistrement…";
@@ -904,7 +912,7 @@ function flash(t,label,name,changed){
 }
 function orderRow(o, opt={}){
   const t=tourOf(o.tour), b=document.createElement("button"); b.className="it";
-  b.innerHTML=`<span class="bar" style="background:${esc(t.color)}"></span><span class="tx"><span class="n">${esc(o.client_name)}</span><span class="s">${esc([t.name, o.code, o.places>1?o.places+" places":"", opt.who!==false && o.by ? "par "+o.by : "", o.pending && !o.photo_id ? "photo en envoi" : ""].filter(Boolean).join(" · "))}</span></span><span class="pill ok">${esc(orderLabel(o))} · ${hm(o.at)}</span>`;
+  b.innerHTML=`<span class="bar" style="background:${esc(t.color)}"></span><span class="tx"><span class="n">${esc(o.client_name)}</span><span class="s">${esc([t.name, o.code, o.places>1?o.places+" places":"", opt.who!==false && o.by ? "par "+o.by : "", o.pending && !o.photo_id ? "photo en envoi" : (o.photo_id||o.legacy||o.pending) ? "bon en photo" : ""].filter(Boolean).join(" · "))}</span></span><span class="pill ok">${esc(orderLabel(o))} · ${hm(o.at)}</span>`;
   b.onclick=()=>openDetail(o,null); return b;
 }
 function renderPrep(){
@@ -1237,7 +1245,7 @@ function renderAdmUnknown(){
       try{ const n=await rpc("pr_assign_unknown",{...acred(), p_name:g.name, p_code:g.code||"", p_tour:tour}); sel.blur();
         await sync();
         if(n){ const mv=S.orders.filter(o=>norm(o.client_name)===norm(g.name) && o.tour===tour); mv.forEach(driveRefile); const moved=mv.map(orderLabel);
-          toast(`${g.name} enregistré dans ${tour}. À déplacer de « À classer » vers ${tour} ${moved.join(", ")}.`,7000); }
+          toast(`${g.name} enregistré dans ${tour}. À déplacer de « Autres » vers ${tour} ${moved.join(", ")}.`,7000); }
         else toast(`${g.name} enregistré dans ${tour}.`); }catch(e){ toast(errMsg(e)); } };
     const ctl=document.createElement("div"); ctl.style.cssText="display:flex;gap:8px;width:100%;padding-left:16px"; sel.style.maxWidth="none"; sel.style.flex="1"; ctl.append(sel,ok);
     row.append(ctl); box.appendChild(row);
@@ -1364,7 +1372,7 @@ function renderTourList(){
       bot.appendChild(sg); }
     if(t.name!==UNK){ const b=document.createElement("button"); b.className="btn sm"+(on?" bad":""); b.textContent=on?"Désactiver":"Réactiver";
       b.onclick=async()=>{
-        if(on && !confirm(`Désactiver le tour ${t.name} ?`+(nc?`\n\nSes ${plural(nc,"client")} passeront dans « À classer ».`:""))) return;
+        if(on && !confirm(`Désactiver le tour ${t.name} ?`+(nc?`\n\nSes ${plural(nc,"client")} passeront dans « Autres ».`:""))) return;
         try{ await rpc("pr_tour_set_active",{...acred(), p_name:t.name, p_active:!on}); toast(on?`${t.name} désactivé`:`${t.name} réactivé. Pense à « Répartir les zones ».`,4000); await sync(); renderAll(true); }catch(e){ toast(errMsg(e),4000); } };
       bot.appendChild(b); }
     if(bot.childNodes.length) row.appendChild(bot);
