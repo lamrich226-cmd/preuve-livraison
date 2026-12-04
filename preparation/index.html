@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D2238">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Préparation">
+<title>Préparation commandes</title>
+<style>
+@font-face{font-family:"Archivo";src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --bar:#0D2238; --bar-ink:#FFFFFF; --bar-soft:rgba(255,255,255,.7); --bar-line:rgba(255,255,255,.2);
+  --bg:#EDF1F5; --surface:#FFFFFF; --surface-2:#F4F7FA; --ink:#0D2238; --ink-2:#51657A; --line:#D7DFE7;
+  --accent:#F2A900; --accent-ink:#241A00; --accent-soft:#FDF1D2;
+  --ok:#14804A; --ok-soft:#E1F3E8; --bad:#C0362C; --bad-soft:#FBE7E5;
+  --floor:#F7F9FB; --floor-line:#E2E8EE;
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:16px; --shadow:0 1px 2px rgba(13,34,56,.06),0 4px 14px rgba(13,34,56,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#08131E; --surface:#112131; --surface-2:#172A3C; --ink:#E7EEF5; --ink-2:#93A7BA; --line:#22374B;
+  --accent:#FFB81C; --accent-soft:#3A2E0E; --ok:#3DC67E; --ok-soft:#123526; --bad:#FF6B5E; --bad-soft:#3A1B1A;
+  --floor:#0E1C2A; --floor-line:#1A2D3F; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark;
+}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16.5px;line-height:1.45;-webkit-tap-highlight-color:transparent;min-height:100vh}
+body.noscroll{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.h{font-stretch:72%;font-weight:800;letter-spacing:-.005em;line-height:1.02}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+
+/* barre du haut */
+.appbar{position:sticky;top:0;z-index:8;background:var(--bar);color:var(--bar-ink);display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px 14px;min-height:58px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;flex:none;text-transform:uppercase}
+.who{flex:1;min-width:0}
+.who .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.who .st{font-size:.78rem;color:var(--bar-soft);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#3DC67E;flex:none}
+.dot.off{background:#FF6B5E}
+.tag{font-size:.68rem;font-weight:800;border:1px solid var(--bar-line);border-radius:6px;padding:0 6px}
+.ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;color:inherit}
+.ib:active{background:var(--bar-line)}
+
+/* en-tête bleu des onglets */
+.hero{background:var(--bar);color:var(--bar-ink);padding:2px 0 24px}
+.hero h1{font-size:2.1rem;margin:8px 0 4px}
+.hero p{margin:0 0 16px;color:var(--bar-soft)}
+
+/* boutons */
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:80px;border-radius:18px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1.3rem;cursor:pointer;box-shadow:0 8px 22px rgba(242,169,0,.28)}
+.bigbtn svg.i{width:32px;height:32px}
+.bigbtn:active{transform:scale(.985)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.btn2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:14px;border:1.5px solid var(--bar-line);color:var(--bar-ink);font-weight:700;cursor:pointer}
+.btn2:active{background:var(--bar-line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 18px;border-radius:14px;font-weight:700;background:var(--surface);border:1.5px solid var(--line);text-align:center}
+.btn:active{background:var(--surface-2)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn.bad{color:var(--bad)}
+.btn.full{width:100%}
+.btn.sm{min-height:40px;padding:0 12px;font-size:.88rem;border-radius:11px}
+.btn:disabled{opacity:.5;cursor:default}
+.link{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* listes */
+main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+.sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 2px 10px;font-weight:800;font-size:1.05rem}
+.sec-t small{color:var(--ink-2);font-weight:600;font-size:.85rem}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.it{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:11px 14px;min-height:66px}
+.it + .it{border-top:1px solid var(--line)}
+.it:active{background:var(--surface-2)}
+.bar{width:6px;align-self:stretch;border-radius:4px;flex:none;min-height:40px}
+.tx{flex:1;min-width:0}
+.it .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.it .s{font-size:.84rem;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pill{flex:none;font-size:.82rem;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.empty{padding:24px 16px;text-align:center;color:var(--ink-2)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 2px;scrollbar-width:none;max-width:640px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 15px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:.92rem;white-space:nowrap}
+.chip i{width:11px;height:11px;border-radius:50%;flex:none}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);color:var(--ink);border-radius:16px;padding:0 8px 0 16px;min-height:62px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.search.flat{box-shadow:var(--shadow);border:1px solid var(--line);min-height:54px}
+.search input{flex:1;border:0;background:none;outline:none;font-size:1.18rem;font-weight:600;min-width:0;height:60px}
+.search.flat input{height:52px;font-size:1.05rem}
+.search .ib{color:var(--ink-2)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tcard{display:flex;flex-direction:column;gap:7px;text-align:start;padding:12px 14px 13px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.tcard::before{content:"";position:absolute;inset:0 auto 0 0;width:7px;background:var(--c)}
+.tcard b{font-size:1.06rem;line-height:1.15}
+.tcard span{font-size:.84rem;color:var(--ink-2)}
+.prog{height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;background:var(--ok)}
+.sum{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);margin-top:14px}
+.sum .big{font-size:2rem}
+.sum .tx .prog{margin-top:6px}
+
+/* onglets du bas */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;justify-content:center;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{flex:1;max-width:220px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 9px;font-size:.8rem;font-weight:700;color:var(--ink-2);position:relative}
+.tabs button.on{color:var(--ink)}
+.tabs button.on::before{content:"";position:absolute;top:0;left:26%;right:26%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
+.bdg{position:absolute;top:5px;left:calc(50% + 7px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--bad);color:#fff;font-size:.7rem;font-weight:800;display:grid;place-items:center}
+
+/* écrans par-dessus */
+.sheet{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sh-top{padding:calc(10px + env(safe-area-inset-top,0px)) 16px 24px;position:relative}
+.sh-top .in{max-width:1000px;margin:0 auto;position:relative}
+.sh-top .x{position:absolute;top:-2px;right:-8px;background:rgba(0,0,0,.14)}
+.kick{font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-top:8px}
+.big-tour{font-size:clamp(2.7rem,13vw,4.6rem);text-transform:uppercase;margin:6px 48px 8px 0;word-break:break-word}
+.big-slot{font-size:1.2rem;font-weight:700}
+.big-slot b{font-size:2.6rem;font-stretch:72%;font-weight:800;margin-left:8px;vertical-align:-5px}
+.sh-head{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px;background:var(--bar);color:var(--bar-ink);position:sticky;top:0;z-index:2}
+.sh-head h2{font-size:1.15rem;margin:0;flex:1}
+.sh-body{max-width:640px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+.cl{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
+.cl img{width:60px;height:60px;border-radius:10px;object-fit:cover;flex:none;background:var(--surface-2);cursor:zoom-in}
+.lbl{font-size:.74rem;font-weight:800;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+.cl .nm{font-size:1.3rem;font-weight:800;line-height:1.15;word-break:break-word}
+.cl .cd{font-size:.86rem;color:var(--ink-2)}
+.cl .inp{margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow);margin-top:12px}
+.warn{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--accent-soft);font-weight:600;display:flex;gap:10px;align-items:flex-start}
+.warn.bad{background:var(--bad-soft)}
+.warn svg.i{margin-top:1px}
+.alts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.alts:empty{display:none}
+.alts span{font-weight:700;color:var(--ink-2);font-size:.9rem}
+.map{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px;box-shadow:var(--shadow)}
+.map svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.map .leg{font-size:.8rem;color:var(--ink-2);margin:8px 4px 2px}
+.pulse{animation:pl 1.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{from{opacity:.9;transform:scale(.5)}to{opacity:0;transform:scale(1.7)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.5}}
+.acts{display:grid;gap:10px;margin-top:16px}
+.acts .btn{min-height:58px;font-size:1.05rem}
+.acts .btn.pri{min-height:72px;font-size:1.3rem}
+.photo{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
+.photo img{width:100%;border-radius:10px;display:block;background:var(--surface-2);min-height:140px;cursor:zoom-in}
+.meta{margin-top:6px;font-size:.88rem;color:var(--ink-2)}
+/* téléphone : une seule colonne, dans l'ordre utile ; tablette : infos à gauche, plan à droite */
+.sh-body.wide{display:flex;flex-direction:column}
+.sh-body.wide > .col{display:contents}
+.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}
+.foot{position:sticky;bottom:0;z-index:3;padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,rgba(0,0,0,0),var(--bg) 30%)}
+.foot .btn{display:flex;width:100%;max-width:640px;margin:0 auto;min-height:70px;font-size:1.3rem;box-shadow:0 8px 22px rgba(242,169,0,.3)}
+@media (min-width:860px){
+  .sh-body.wide{max-width:1000px;display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:start}
+  .sh-body.wide > .col{display:block}
+  .sh-body.wide .map{margin-top:0}
+  .foot .btn{max-width:968px}
+}
+
+/* attente lecture */
+.wait{position:fixed;inset:0;z-index:40;background:rgba(8,19,30,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.wait img{max-width:min(70vw,320px);max-height:40vh;border-radius:14px;opacity:.8}
+.wait .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.spin{width:48px;height:48px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:var(--accent);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* confirmation plein écran */
+.flash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:24px;animation:fi .18s ease-out}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.flash .ck{width:96px;height:96px;border-radius:50%;border:5px solid currentColor;display:grid;place-items:center;margin-bottom:14px}
+.flash .ck svg.i{width:54px;height:54px;stroke-width:2.6}
+.flash .t1{font-size:clamp(2.6rem,12vw,4.4rem);text-transform:uppercase}
+.flash .t2{font-size:1.6rem;font-weight:800}
+.flash .t3{font-size:1.05rem;opacity:.85;margin-top:6px}
+
+.toast{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:80;max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s}
+.toast.show{transform:none;opacity:1}
+
+/* connexion */
+.login{min-height:100vh;background:var(--bar);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.login .lbox{max-width:420px;width:100%;margin:0 auto}
+.login h1{font-size:2.5rem;margin:18px 0 6px}
+.login p{color:var(--bar-soft);margin:0 0 18px}
+.fld{display:block;margin-top:14px}
+.fld > span{display:block;font-size:.86rem;font-weight:700;margin-bottom:6px}
+.inp{width:100%;height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:0 14px;font-size:1.05rem}
+textarea.inp{height:auto;min-height:120px;padding:12px 14px;line-height:1.4}
+select.inp{padding:0 10px}
+.login .inp{border-color:transparent}
+.login .btn{margin-top:20px;min-height:58px;font-size:1.1rem}
+.err{color:#FF8A80;font-weight:700;min-height:1.4em;margin-top:12px}
+
+/* admin */
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-top:16px}
+.seg button{flex:1;min-height:46px;border-radius:10px;font-weight:700;color:var(--ink-2);position:relative}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.seg .bdg{top:-7px;left:auto;right:-3px}
+.seg.in{margin-top:6px}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);display:grid;gap:10px;margin-top:12px}
+.form h3{margin:0;font-size:1rem}
+.form .fld{margin-top:0}
+.arow{display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:62px}
+.arow + .arow{border-top:1px solid var(--line)}
+.arow .tx{cursor:pointer}
+.arow .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arow .s{font-size:.82rem;color:var(--ink-2)}
+.arow select{height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface-2);max-width:44%;padding:0 6px;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.tile{min-height:80px;border-radius:14px;font-weight:800;font-size:1.15rem;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center}
+.tile.cur{outline:4px solid var(--ink);outline-offset:2px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.step .lbl{margin-bottom:4px}
+.step .ctl{display:flex;align-items:center;gap:6px}
+.step button{width:46px;height:46px;border-radius:12px;background:var(--surface-2);border:1.5px solid var(--line);font-size:1.35rem;font-weight:800}
+.step output{flex:1;text-align:center;font-weight:800;font-size:1.05rem}
+.step small{display:block;text-align:center;color:var(--ink-2);font-size:.75rem}
+input[type=color]{width:60px;height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:3px;flex:none}
+details.form summary{font-weight:700;cursor:pointer}
+.note{font-size:.86rem;color:var(--ink-2)}
+
+/* visionneuse */
+.lb{position:fixed;inset:0;z-index:70;background:#000;display:flex;align-items:center;justify-content:center;overflow:auto}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .ib{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;color:#fff;background:rgba(255,255,255,.14)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8 8"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11.5v9.5H2.5z"/><path d="M14 9.5h4l3 3.5v3h-7"/><circle cx="6.5" cy="17.5" r="1.9"/><circle cx="17" cy="17.5" r="1.9"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></symbol>
+  <symbol id="i-ref" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M5 8h14l-3.5-3.5M19 16H5l3.5 3.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8l9 15.7H3z"/><path d="M12 10v4.2M12 17.2v.3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="4.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="10.5" width="7.5" height="10.5" rx="1.5"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 64 64"><rect x="0" y="0" width="64" height="64" rx="16" fill="#F2A900" stroke="none"/><path d="M14 24h28v26H14z M14 32.5h28 M14 41h28" fill="none" stroke="#0D2238" stroke-width="3.4" stroke-linejoin="round"/><circle cx="46" cy="18" r="10" fill="#fff" stroke="none"/><path d="M42 14l8 8M50 14l-8 8" stroke="#0D2238" stroke-width="3.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ===== Connexion ===== -->
+<div id="login" class="login" hidden>
+  <div class="lbox">
+    <svg width="64" height="64"><use href="#i-logo"/></svg>
+    <h1 class="h">Préparation des commandes</h1>
+    <p>Connecte-toi avec le même compte que l'appli « Preuve de livraison ».</p>
+    <label class="fld"><span>Nom</span><input class="inp" id="lu" autocomplete="username" autocapitalize="off"></label>
+    <label class="fld"><span>Mot de passe</span><input class="inp" id="lp" type="password" autocomplete="current-password"></label>
+    <button class="btn pri full" id="btnLogin">Se connecter</button>
+    <div class="err" id="lerr" role="alert"></div>
+  </div>
+</div>
+
+<!-- ===== Appli ===== -->
+<div id="app" hidden>
+  <header class="appbar">
+    <div class="av" id="av"></div>
+    <div class="who"><div class="nm" id="nm"></div><div class="st" id="st"></div></div>
+    <button class="ib" id="btnRef" aria-label="Actualiser"><svg class="i"><use href="#i-ref"/></svg></button>
+    <button class="ib" id="btnOut" aria-label="Se déconnecter"><svg class="i"><use href="#i-out"/></svg></button>
+  </header>
+  <main>
+    <!-- Préparateur -->
+    <section id="v-prep">
+      <div class="hero"><div class="wrap">
+        <h1 class="h">Préparer</h1>
+        <p>Prends le bon de livraison en photo : l'appli te montre où poser la commande.</p>
+        <label class="bigbtn"><svg class="i"><use href="#i-cam"/></svg>Scanner un bon<input type="file" accept="image/*" capture="environment" class="vh" id="inCam"></label>
+        <div class="row2">
+          <label class="btn2"><svg class="i"><use href="#i-img"/></svg>Galerie<input type="file" accept="image/*" class="vh" id="inGal"></label>
+          <button class="btn2" id="btnType"><svg class="i"><use href="#i-pen"/></svg>Écrire le nom</button>
+        </div>
+      </div></div>
+      <div class="wrap">
+        <div class="sec-t">Posées aujourd'hui <small id="nPrep"></small></div>
+        <div id="prepList"></div>
+      </div>
+    </section>
+
+    <!-- Chauffeur -->
+    <section id="v-drv" hidden>
+      <div class="hero"><div class="wrap">
+        <h1 class="h">Trouver une commande</h1>
+        <p>Tape 2 ou 3 lettres du nom, ou des chiffres du numéro client.</p>
+        <div class="search"><svg class="i"><use href="#i-search"/></svg>
+          <input id="q" type="search" inputmode="search" placeholder="Nom ou numéro du client" autocomplete="off" aria-label="Nom ou numéro du client">
+          <button class="ib" id="qClr" aria-label="Effacer" hidden><svg class="i"><use href="#i-x"/></svg></button>
+        </div>
+      </div></div>
+      <div class="chips" id="tourChips"></div>
+      <div class="wrap" id="drvBody"></div>
+    </section>
+
+    <!-- Admin -->
+    <section id="v-adm" hidden>
+      <div class="hero"><div class="wrap">
+        <h1 class="h">Admin</h1>
+        <p>Les clients, leur tour, et le plan de la zone de préparation.</p>
+      </div></div>
+      <div class="wrap">
+        <div class="seg" id="seg">
+          <button data-a="cli" class="on">Clients</button>
+          <button data-a="unk">Inconnus <span class="bdg" id="unkN" hidden></span></button>
+          <button data-a="plan">Plan &amp; tours</button>
+        </div>
+        <div id="a-cli">
+          <div class="acts"><button class="btn pri" id="cliNew"><svg class="i"><use href="#i-plus"/></svg>Ajouter un client</button></div>
+          <details class="form">
+            <summary>Coller une liste de clients</summary>
+            <p class="note" style="margin:0">Une ligne par client : <b>Nom ; N° client ; Tour ; Places</b>. Le numéro et les places sont facultatifs.</p>
+            <textarea class="inp" id="impTxt" placeholder="Sodexo RTL ; BE000397 ; Brussel&#10;Bakkerij Peeters ; Antwerpen ; 2"></textarea>
+            <button class="btn" id="impBtn">Importer</button>
+          </details>
+          <div class="sec-t">Clients <small id="nCli"></small></div>
+          <div class="search flat"><svg class="i"><use href="#i-search"/></svg><input id="acq" type="search" placeholder="Chercher un client" aria-label="Chercher un client"></div>
+          <div class="list" id="cliList" style="margin-top:10px"></div>
+        </div>
+        <div id="a-unk" hidden>
+          <p class="note" style="margin:14px 2px 0">Clients scannés aujourd'hui mais pas encore dans la liste. Choisis leur tour : la prochaine fois, ce sera automatique.</p>
+          <div class="list" id="unkList" style="margin-top:12px"></div>
+        </div>
+        <div id="a-plan" hidden>
+          <p class="note" style="margin:14px 2px 0">Le plan fait 10 m × 10 m, en cases de 50 cm (une case = la place d'une commande). Touche une zone pour la déplacer ou changer sa taille.</p>
+          <div class="acts"><button class="btn" id="autoBtn"><svg class="i"><use href="#i-grid"/></svg>Répartir selon le nombre de clients</button></div>
+          <div class="map" id="planMap"></div>
+          <div id="planEd"></div>
+          <div class="sec-t">Tours <small id="nTours"></small></div>
+          <div class="list" id="tourList"></div>
+          <div class="form">
+            <h3>Ajouter un tour</h3>
+            <div style="display:flex;gap:10px"><input type="color" id="ntCol" value="#00897B" aria-label="Couleur du tour"><input class="inp" id="ntName" placeholder="Nom du tour"></div>
+            <button class="btn pri" id="ntAdd"><svg class="i"><use href="#i-plus"/></svg>Ajouter le tour</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <nav class="tabs" id="tabs">
+    <button data-v="prep"><svg class="i"><use href="#i-box"/></svg>Préparer</button>
+    <button data-v="drv"><svg class="i"><use href="#i-truck"/></svg>Chauffeur</button>
+    <button data-v="adm" id="tabAdm" hidden><svg class="i"><use href="#i-gear"/></svg>Admin<span class="bdg" id="admN" hidden></span></button>
+  </nav>
+</div>
+
+<!-- ===== Où poser la commande ===== -->
+<div class="sheet" id="place" hidden>
+  <div class="sh-top" id="plTop"><div class="in">
+    <button class="ib x" id="plClose" aria-label="Annuler"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="kick">Pose la commande ici</div>
+    <div class="big-tour h" id="plTour"></div>
+    <div class="big-slot">Emplacement<b id="plSlot"></b></div>
+  </div></div>
+  <div class="sh-body wide">
+    <div class="col">
+      <div class="cl o1">
+        <img id="plThumb" alt="Photo du bon" hidden>
+        <div class="tx">
+          <div class="lbl">Client</div>
+          <div id="plKnown"><div class="nm" id="plName"></div><div class="cd" id="plCode"></div></div>
+          <div id="plUnknown" hidden><input class="inp" id="plNameIn" placeholder="Nom du client" aria-label="Nom du client"></div>
+        </div>
+        <button class="btn" id="plChange">Changer</button>
+      </div>
+      <div id="plWarns" class="o2"></div>
+      <div class="alts o3" id="plAlts"></div>
+      <div class="box o5">
+        <div class="lbl">Place prise par la commande</div>
+        <div class="seg in" id="plSize"><button data-p="1">1 place</button><button data-p="2">2</button><button data-p="3">3</button><button data-p="4">4</button></div>
+      </div>
+      <div class="acts o6"><button class="btn" id="plTourBtn"><svg class="i"><use href="#i-swap"/></svg>Changer de tour</button></div>
+    </div>
+    <div class="map o4" id="plMap"></div>
+  </div>
+  <div class="foot"><button class="btn pri" id="plOk"><svg class="i"><use href="#i-check"/></svg>Posé ici</button></div>
+</div>
+
+<!-- ===== Détail d'une commande ===== -->
+<div class="sheet" id="detail" hidden>
+  <div class="sh-top" id="dtTop"><div class="in">
+    <button class="ib x" id="dtClose" aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="kick" id="dtKick"></div>
+    <div class="big-tour h" id="dtTour"></div>
+    <div class="big-slot" id="dtSlot"></div>
+  </div></div>
+  <div class="sh-body wide">
+    <div class="col">
+      <div class="cl o1"><div class="tx"><div class="lbl">Client</div><div class="nm" id="dtName"></div><div class="cd" id="dtCode"></div><div class="meta" id="dtMeta"></div></div></div>
+      <div class="photo o3" id="dtPhotoBox" hidden><div class="lbl" style="margin-bottom:8px">Bon de livraison</div><img id="dtPhoto" alt="Photo du bon de livraison"></div>
+      <div class="acts o4" id="dtActs"></div>
+    </div>
+    <div class="map o2" id="dtMap"></div>
+  </div>
+</div>
+
+<!-- ===== Choisir un client ===== -->
+<div class="sheet" id="pick" hidden>
+  <div class="sh-head">
+    <button class="ib" id="pkBack" aria-label="Retour"><svg class="i"><use href="#i-back"/></svg></button>
+    <h2>Choisir le client</h2>
+  </div>
+  <div class="sh-body">
+    <div class="search flat"><svg class="i"><use href="#i-search"/></svg><input id="pq" type="search" placeholder="Nom ou numéro" autocomplete="off" aria-label="Nom ou numéro"></div>
+    <button class="btn full" id="pkNew" style="margin-top:10px" hidden></button>
+    <div class="list" id="pkList" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<!-- ===== Choisir un tour ===== -->
+<div class="sheet" id="tpick" hidden>
+  <div class="sh-head">
+    <button class="ib" id="tpBack" aria-label="Retour"><svg class="i"><use href="#i-back"/></svg></button>
+    <h2 id="tpTitle">Choisir le tour</h2>
+  </div>
+  <div class="sh-body"><p class="note" id="tpNote" style="margin:0 2px 12px"></p><div class="tiles" id="tpTiles"></div></div>
+</div>
+
+<!-- ===== Fiche client (admin) ===== -->
+<div class="sheet" id="cedit" hidden>
+  <div class="sh-head">
+    <button class="ib" id="ceBack" aria-label="Retour"><svg class="i"><use href="#i-back"/></svg></button>
+    <h2 id="ceTitle">Client</h2>
+  </div>
+  <div class="sh-body">
+    <div class="form" style="margin-top:0">
+      <label class="fld"><span>Nom (comme sur le bon)</span><input class="inp" id="ceName"></label>
+      <label class="fld"><span>N° client (BE…), facultatif</span><input class="inp" id="ceCode" autocapitalize="characters"></label>
+      <label class="fld"><span>Tour</span><select class="inp" id="ceTour"></select></label>
+      <div class="fld"><span>Place prise par sa commande</span><div class="seg in" id="ceSize"><button data-p="1">1 place</button><button data-p="2">2</button><button data-p="3">3</button><button data-p="4">4</button></div></div>
+      <button class="btn pri" id="ceSave">Enregistrer</button>
+      <button class="btn bad" id="ceDel"><svg class="i"><use href="#i-trash"/></svg>Supprimer ce client</button>
+    </div>
+  </div>
+</div>
+
+<div class="lb" id="lb" hidden><img id="lbImg" alt=""><button class="ib" id="lbClose" aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button></div>
+
+<div class="wait" id="wait" hidden>
+  <img id="waitImg" alt="">
+  <div class="spin"></div>
+  <div class="h" style="font-size:1.6rem">Lecture du bon…</div>
+  <button class="btn" id="waitType"><svg class="i"><use href="#i-pen"/></svg>Trop long ? Écris le nom</button>
+</div>
+
+<div class="flash" id="flash" hidden>
+  <div class="ck"><svg class="i"><use href="#i-check"/></svg></div>
+  <div class="t1 h" id="flT1"></div>
+  <div class="t2" id="flT2"></div>
+  <div class="t3" id="flT3"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================= Réglages ================= */
+const SB_URL = "https://ujvihkryzjrawamekwpu.supabase.co";
+const SB_KEY = "sb_publishable_s6F8C6S_gDlh68L5BfJ47Q_coFMjWKI";
+// Script Google de l'appli Preuve : sert aussi à lire les bons quand on est dans le navigateur
+const MAIL_URL = "https://script.google.com/macros/s/AKfycbzGi4LjA5yAaXE4wVzr_592ZJOtTTdcD4m6o8IGtiYW9TPbWuKcbeWpRhYygMLUIjtE6A/exec";
+const FLOOR = {w:20, h:20};          // 10 m × 10 m en cases de 50 cm
+const UNK = "À classer";
+
+/* ================= Outils ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const hm = iso => { if(!iso) return ""; const d=new Date(iso); return isNaN(d) ? "" : pad(d.getHours())+":"+pad(d.getMinutes()); };
+function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function toast(m,ms=2800){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),ms); }
+const ico = (id,size) => `<svg class="i"${size?` style="width:${size}px;height:${size}px"`:""}><use href="#${id}"/></svg>`;
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));
+function norm(s){ return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(); }
+const STOP = new Set(["de","la","le","les","du","des","van","der","den","het","en","et","bv","nv","sa","srl","sprl","bvba","vzw","asbl"]);
+function toks(s){ return norm(s).split(" ").filter(w=>w.length>1 && !/\d/.test(w) && !STOP.has(w)); }
+function lev(a,b){ const m=a.length,n=b.length; if(!m) return n; if(!n) return m; let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; }
+function tokEq(a,b){ if(a===b) return true; const L=Math.max(a.length,b.length); if(Math.min(a.length,b.length)<4) return false; return lev(a,b) <= (L>=8?2:1); }
+function titleCase(x){ x=String(x||"").trim(); if(x===x.toUpperCase() && /[A-Z]/.test(x)) x=x.toLowerCase().replace(/(^|[\s.\-'])([a-zà-ÿ])/g,(m,p1,p2)=>p1+p2.toUpperCase()); return x; }
+function inkFor(hex){ const c=(hex||"#888888").replace("#",""); const r=parseInt(c.substr(0,2),16), g=parseInt(c.substr(2,2),16), b=parseInt(c.substr(4,2),16);
+  return (0.299*r+0.587*g+0.114*b)/255 > 0.62 ? "#15191F" : "#FFFFFF"; }
+const cmpKey = (a,b) => { for(let i=0;i<a.length;i++) if(a[i]!==b[i]) return a[i]-b[i]; return 0; };
+const errMsg = e => e && e.net ? "Pas de réseau. Réessaie." : "Erreur : "+(e && e.message || e);
+const plural = (n,w) => `${n} ${w}${n>1?"s":""}`;
+
+/* ================= Serveur (Supabase) ================= */
+async function rpc(fn, body){
+  const h={"apikey":SB_KEY,"Content-Type":"application/json"};
+  if(!SB_KEY.startsWith("sb_")) h.Authorization="Bearer "+SB_KEY;
+  let r; try{ r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:"POST",headers:h,body:JSON.stringify(body)}); }
+  catch(e){ const x=new Error("NET"); x.net=true; throw x; }
+  const txt=await r.text(); let j=null; try{ j=txt?JSON.parse(txt):null; }catch(e){}
+  if(!r.ok){ const x=new Error((j&&j.message)||("HTTP "+r.status)); x.server=true; throw x; }
+  return j;
+}
+const cred = () => ({p_user:me.user, p_pass:me.pass});
+const acred = () => ({a_user:me.user, a_pass:me.pass});
+
+/* ================= Données ================= */
+let me=null, S={tours:[],clients:[],orders:[]}, drvTour=lsGet("pr_drv_tour"), adminTab="cli", lastHash="", syncing=false, admPending=false;
+let cur=null, dt=null, ce=null, planSel=null, planDraft=null;
+const photoCache={};
+const activeTours = () => S.tours.filter(t=>t.active!==false);
+const tourOf = n => S.tours.find(t=>t.name===n) || {name:n||UNK, color:"#607D8B", gx:0, gy:0, gw:4, gh:2, active:true};
+const ordersOfTour = n => S.orders.filter(o=>o.tour===n);
+function ordersOfClient(c){ return S.orders.filter(o=>o.client_id ? o.client_id===c.id : norm(o.client_name)===norm(c.name)); }
+function fixOrder(o){ o.at=o.at||o.created_at; o.by=o.by||o.by_user; o.cells=Array.isArray(o.cells)?o.cells:[]; o.places=o.places||o.cells.length||1;
+  if(o.has_photo===undefined) o.has_photo=!!photoCache[o.id]; return o; }
+
+/* ================= Places sur le plan ================= */
+const inZone = (t,c) => c[0]>=t.gx && c[0]<t.gx+t.gw && c[1]>=t.gy && c[1]<t.gy+t.gh;
+const isExt = (t,cells) => (cells||[]).some(c=>!inZone(t,c));
+// Même règle que le serveur : d'abord les cases libres de la zone (ligne par ligne) ;
+// si la zone est pleine, l'espace libre juste à côté (dessous, puis droite, gauche, dessus) : la zone s'agrandit.
+function allocCells(tourName, places, excludeId){
+  const z=S.tours.find(t=>t.name===tourName); if(!z) return [];
+  const others=activeTours().filter(t=>t.name!==z.name);
+  const occ=new Set(); S.orders.forEach(o=>{ if(o.id!==excludeId) (o.cells||[]).forEach(c=>occ.add(c[0]+","+c[1])); });
+  const res=[];
+  for(let i=0;i<Math.max(1,Math.min(places||1,8));i++){
+    let best=null, bk=null;
+    for(let gx=0;gx<FLOOR.w;gx++) for(let gy=0;gy<FLOOR.h;gy++){
+      if(occ.has(gx+","+gy)) continue;
+      const inside=inZone(z,[gx,gy]), other=!inside && others.some(t=>inZone(t,[gx,gy]));
+      const dist=Math.max(z.gx-gx, gx-(z.gx+z.gw-1), 0)+Math.max(z.gy-gy, gy-(z.gy+z.gh-1), 0);
+      const side=inside?0 : gy>z.gy+z.gh-1?0 : gx>z.gx+z.gw-1?1 : gx<z.gx?2 : 3;
+      const key=[inside?0:(other?2:1), dist, side, gy, gx];
+      if(!bk || cmpKey(key,bk)<0){ bk=key; best=[gx,gy]; }
+    }
+    if(!best) break; occ.add(best[0]+","+best[1]); res.push(best);
+  }
+  return res;
+}
+function cellLabel(t,c){ if(!c) return "—"; const r=c[1]-t.gy, k=c[0]-t.gx; return (r<0||k<0||r>25) ? "à côté" : String.fromCharCode(65+r)+(k+1); }
+function cellsLabel(t,cells){ if(!cells || !cells.length) return "—"; const a=cellLabel(t,cells[0]); return cells.length===1 ? a : a+" à "+cellLabel(t,cells[cells.length-1]); }
+const orderLabel = o => cellsLabel(tourOf(o.tour), o.cells);
+
+/* ================= Synchronisation ================= */
+async function sync(){
+  if(!me || syncing) return; syncing=true;
+  try{
+    const j=await rpc("pr_sync",cred());
+    S={tours:j.tours||[], clients:j.clients||[], orders:(j.orders||[]).map(fixOrder)};
+    setNet(true); renderAll();
+  }catch(e){
+    if(e.server && /Accès refusé/i.test(e.message)){ logout(); toast("Session expirée : reconnecte-toi."); }
+    else setNet(false);
+  }
+  syncing=false;
+}
+function setNet(ok){ $("st").innerHTML=`<span class="dot${ok?"":" off"}"></span>${ok?"À jour · "+hm(new Date().toISOString()):"Pas de réseau"}${me&&me.role==="admin"?' <span class="tag">ADMIN</span>':""}`; }
+
+/* ================= Plan (carte avec le X) ================= */
+function mapSvg(o){
+  const W=FLOOR.w, H=FLOOR.h, act=activeTours(), target=o.tour?tourOf(o.tour):null, tc=o.cells||[];
+  let s=`<svg viewBox="-0.3 -0.3 ${W+.6} ${H+.6}" role="img" aria-label="Plan de la zone de préparation">`;
+  s+=`<rect x="0" y="0" width="${W}" height="${H}" rx=".4" fill="var(--floor)" stroke="var(--line)" stroke-width=".08"/>`;
+  for(let i=2;i<W;i+=2) s+=`<line x1="${i}" y1="0" x2="${i}" y2="${H}" stroke="var(--floor-line)" stroke-width=".04"/>`;
+  for(let i=2;i<H;i+=2) s+=`<line x1="0" y1="${i}" x2="${W}" y2="${i}" stroke="var(--floor-line)" stroke-width=".04"/>`;
+  for(const t of act){
+    const on=target && t.name===target.name, dim=target && !on, sel=o.sel===t.name;
+    s+=`<rect${o.click?` data-z="${esc(t.name)}" style="cursor:pointer"`:""} x="${t.gx+.08}" y="${t.gy+.08}" width="${Math.max(.2,t.gw-.16)}" height="${Math.max(.2,t.gh-.16)}" rx=".3" fill="${t.color}" fill-opacity="${on?.2:dim?.06:.15}" stroke="${t.color}" stroke-opacity="${dim?.3:1}" stroke-width="${on||sel?.16:.07}"${sel?' stroke-dasharray=".5 .3"':""}/>`;
+  }
+  if(target && tc.length){
+    const t=target;
+    for(let c=1;c<t.gw;c++) s+=`<line x1="${t.gx+c}" y1="${t.gy+.12}" x2="${t.gx+c}" y2="${t.gy+t.gh-.12}" stroke="${t.color}" stroke-opacity=".35" stroke-width=".03"/>`;
+    for(let r=1;r<t.gh;r++) s+=`<line x1="${t.gx+.12}" y1="${t.gy+r}" x2="${t.gx+t.gw-.12}" y2="${t.gy+r}" stroke="${t.color}" stroke-opacity=".35" stroke-width=".03"/>`;
+  }
+  for(const od of S.orders){ if(od.id===o.skip) continue; const t=tourOf(od.tour), dim=target && t.name!==target.name;
+    for(const c of od.cells||[]){ const ext=!inZone(t,c);
+      s+=`<rect x="${c[0]+.14}" y="${c[1]+.14}" width=".72" height=".72" rx=".14" fill="${t.color}" fill-opacity="${dim?.22:.55}"${ext?` stroke="${t.color}" stroke-width=".08" stroke-dasharray=".16 .1"`:""} pointer-events="none"/>`; } }
+  for(const t of act){
+    if(target && t.name===target.name && tc.length) continue;
+    const fs=Math.min(.95, t.gh*.6, (t.gw-.4)/Math.max(3,t.name.length*.5)), dim=target && t.name!==target.name;
+    s+=`<text x="${t.gx+t.gw/2}" y="${t.gy+t.gh/2+fs*.36}" text-anchor="middle" font-size="${fs.toFixed(2)}" font-weight="800" fill="${t.color}" fill-opacity="${dim?.5:1}" stroke="var(--surface)" stroke-width="${(fs*.22).toFixed(2)}" stroke-opacity=".85" paint-order="stroke" pointer-events="none" style="font-family:Archivo,system-ui,sans-serif;font-stretch:72%">${esc(t.name)}</text>`;
+  }
+  if(target){
+    tc.forEach((c,i)=>{ const x=c[0]+.5, y=c[1]+.5, d=`M${x-.34} ${y-.34}L${x+.34} ${y+.34}M${x+.34} ${y-.34}L${x-.34} ${y+.34}`;
+      if(i===0) s+=`<circle class="pulse" cx="${x}" cy="${y}" r="1.2" fill="none" stroke="var(--ink)" stroke-width=".1"/>`;
+      s+=`<rect x="${c[0]+.04}" y="${c[1]+.04}" width=".92" height=".92" rx=".16" fill="${target.color}" stroke="var(--ink)" stroke-width=".08"/>`;
+      s+=`<path d="${d}" stroke="var(--surface)" stroke-width=".46" stroke-linecap="round"/><path d="${d}" stroke="var(--ink)" stroke-width=".24" stroke-linecap="round"/>`; });
+    if(tc.length){ const c0=tc[0], lab=cellsLabel(target,tc), fs=.8, tw=Math.max(1.7, lab.length*fs*.6+.9), th=1.2;
+      let tx=c0[0]+.5-tw/2, ty=c0[1]-th-.35; if(ty<0) ty=c0[1]+1.35; tx=Math.max(0,Math.min(W-tw,tx));
+      s+=`<g pointer-events="none"><rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx=".32" fill="var(--ink)"/><text x="${tx+tw/2}" y="${ty+th/2+fs*.36}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="var(--surface)" style="font-family:Archivo,system-ui,sans-serif;font-stretch:80%">${esc(lab)}</text></g>`; }
+  }
+  s+=`</svg>`;
+  if(target && tc.length) s+=`<div class="leg">Zone <b>${esc(target.name)}</b> : rangées A, B, C… de haut en bas, cases 1, 2, 3… de gauche à droite.${isExt(target,tc)?" Cases en pointillés : la zone est pleine, elle s'agrandit à côté.":""}</div>`;
+  return s;
+}
+
+/* ================= Lecture du bon (OCR) ================= */
+const CLIENT_KEYS=/^(client|klant|naam|nom|destinataire|livr[ée] à|leveradres|afleveradres|leveren aan|deliver to|ship to)(?=[\s:.\-]|$)\s*[:.\-]?\s*(.*)$/i;
+const HEADER_WORDS=/leveringsnota|levdatum|klant|bonnr|\bblz\b|omschrijving|\bcode\b|pr\.?\s?(in|ex)\b|waarde|factuur|bestel|datum|totaal|btw|\bbest\b|\bover\b|\blev\b|hoev|verpakking|verdeellijst|lotnummer|artikelcode|lactose|gluten|\btel\b|e-?mail|bakkerij|mechelen|via gps|kanaaldijk|schoten/i;
+const ADDRESS=/\b\d{4}\s+[A-Za-zÀ-ÿ]|straat|laan|plein|\blei\b|\bweg\b|\brue\b|avenue|^B-\d{4}/i;
+const CUST_CODE=/\s*\bBE\s?[0-9O]{5,7}\b.*$/i;
+function cleanName(x){ x=x.replace(CUST_CODE,"").replace(/\(\s*\d+\s*\)\s*$/,"").replace(/^verdeelgroep\s*\d*\s*[-–:]\s*/i,"").trim(); return titleCase(x); }
+function normItems(items){ return (items||[]).map((x,i)=>typeof x==="string"?{t:x,top:i*10,h:0}:x).map(x=>({t:String(x.t||"").trim(),top:+x.top||0,h:+x.h||0})).filter(x=>x.t); }
+function guessName(items){
+  items=[...items].sort((a,b)=>a.top-b.top); items.forEach(it=>{ it.c=cleanName(it.t); });
+  const wordy=x=>{ const w=x.split(/\s+/).filter(Boolean); const L=w.map(v=>v.replace(/[^A-Za-zÀ-ÿ]/g,"").length); return Math.max(0,...L)>=4 && L.reduce((a,b)=>a+b,0)/w.length>=2.6; };
+  const ok=it=>it.c.length>=3 && (it.c.match(/[A-Za-zÀ-ÿ]/g)||[]).length>=3 && wordy(it.c) && !HEADER_WORDS.test(it.c) && !ADDRESS.test(it.c) && !/\d{3,}/.test(it.c);
+  for(const it of items) if(/verdeelgroep/i.test(it.t) && ok(it)) return it.c;
+  for(const it of items) if(/\bBE\s?[0-9O]{5,7}\b/i.test(it.t) && !/\d\.\d{3}\.\d{3}/.test(it.t) && ok(it)) return it.c;
+  for(const it of items){ const m=it.t.match(CLIENT_KEYS); if(m && m[2] && m[2].trim().length>1 && !HEADER_WORDS.test(m[2]) && !/^\d+$/.test(m[2].trim())) return cleanName(m[2]); }
+  const cands=items.filter(ok); if(!cands.length) return "";
+  const minT=items[0].top, span=Math.max(1,items[items.length-1].top-minT); let best=null, bs=-1;
+  cands.forEach(it=>{ let sc=it.h||1; if((it.top-minT)/span<0.4) sc*=1.4; if(sc>bs){ bs=sc; best=it; } });
+  return best ? best.c : "";
+}
+// Compare le texte du bon avec la liste des clients : numéro client d'abord, puis le nom (même avec quelques fautes de lecture)
+function clientScore(c, items, fullToks, codes){
+  let s = c.code && codes.includes(c.code.replace(/\s/g,"").toUpperCase()) ? 1.2 : 0;
+  const ct=toks(c.name); if(!ct.length) return s;
+  for(const it of items){ const lt=toks(it.t); if(!lt.length) continue;
+    const hit=ct.filter(a=>lt.some(b=>tokEq(a,b))).length;
+    s=Math.max(s, 2*hit/(ct.length+lt.length)*Math.sqrt(hit/ct.length) + (hit===ct.length?0.15:0)); }
+  const hit=ct.filter(a=>fullToks.some(b=>tokEq(a,b))).length;
+  return Math.max(s, 0.85*hit/ct.length);
+}
+function analyze(raw){
+  const items=normItems(raw), full=items.map(x=>x.t).join("\n");
+  const codes=[...full.toUpperCase().matchAll(/\bBE\s?([0-9O]{5,7})\b/g)].map(m=>"BE"+m[1].replace(/O/g,"0"));
+  const ft=toks(full);
+  const sc=S.clients.map(c=>({c,s:clientScore(c,items,ft,codes)})).sort((a,b)=>b.s-a.s);
+  const best=sc[0], second=sc[1], guess=guessName(items), code=codes[0]||"";
+  const alts=(min,ex)=>sc.filter(x=>x.s>=min && x.c!==ex).slice(0,3).map(x=>x.c);
+  if(best && best.s>=0.75 && (!second || best.s-second.s>=0.15 || best.s>=1.2)) return {client:best.c, conf:"ok", alts:alts(0.45,best.c), guess, code};
+  if(best && best.s>=0.45) return {client:best.c, conf:"check", alts:alts(0.3,best.c), guess, code};
+  return {client:null, conf:"unknown", alts:alts(0.3,null), guess, code};
+}
+let ocrToken=0, ocrTimer=null;
+function runOcr(dataUrl){
+  const tk=++ocrToken; clearTimeout(ocrTimer);
+  ocrTimer=setTimeout(()=>{ if(tk===ocrToken) window.onOcrError(); },30000);
+  const b64=dataUrl.split(",")[1];
+  if(window.Android && window.Android.ocrImage){ window.Android.ocrImage(b64); return; }   // appli Android : lecture du téléphone (ML Kit)
+  if(!navigator.onLine){ window.onOcrError(); return; }
+  fetch(MAIL_URL,{method:"POST",body:JSON.stringify({action:"ocr", user:me.user, pass:me.pass, b64})})
+    .then(r=>r.json()).then(j=>{ if(tk!==ocrToken) return; if(j.ok && j.lines) window.onOcrResult(j.lines); else window.onOcrError(); })
+    .catch(()=>{ if(tk===ocrToken) window.onOcrError(); });
+}
+window.onOcrResult=function(items){
+  if(!cur || !cur.reading) return;
+  clearTimeout(ocrTimer); ocrToken++; cur.reading=false;
+  const r=analyze(items); setClient(r.client, r);
+  $("wait").hidden=true; openPlace();
+};
+window.onOcrError=function(){
+  clearTimeout(ocrTimer); ocrToken++;
+  if(!cur || !cur.reading) return; cur.reading=false;
+  setClient(null,{conf:"unknown", guess:"", code:"", alts:[], failed:true});
+  $("wait").hidden=true; openPlace();
+};
+
+/* ================= Préparateur ================= */
+function loadImg(src){ return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=src; }); }
+function toJpeg(im,max,q){ const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)); const c=document.createElement("canvas");
+  c.width=Math.round(im.naturalWidth*k); c.height=Math.round(im.naturalHeight*k); c.getContext("2d").drawImage(im,0,0,c.width,c.height); return c.toDataURL("image/jpeg",q); }
+const newCur = photo => ({id:uuid(), photo, reading:false, client:null, name:"", code:"", tour:UNK, conf:"unknown", alts:[], places:1});
+async function onPhoto(file){
+  let im; try{ im=await loadImg(URL.createObjectURL(file)); }catch(e){ toast("Impossible de lire la photo. Réessaie."); return; }
+  const small=toJpeg(im,1200,0.62), big=toJpeg(im,2000,0.85);
+  cur=newCur(small); cur.reading=true;
+  $("waitImg").src=small; $("wait").hidden=false;
+  runOcr(big);
+}
+function setClient(c, r){
+  r=r||{};
+  cur.client=c||null; cur.conf=r.conf || (c?"ok":"unknown"); cur.alts=r.alts||[]; cur.failed=!!r.failed;
+  if(c){ cur.name=c.name; cur.code=c.code||r.code||""; cur.tour=c.tour||UNK; cur.places=c.places||1; }
+  else { if(r.guess!==undefined) cur.name=r.guess; cur.code=r.code||cur.code||""; cur.tour=UNK; }
+}
+$("inCam").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(f) onPhoto(f); };
+$("inGal").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(f) onPhoto(f); };
+$("btnType").onclick=()=>{ cur=newCur(null); openPlace(); openPick(""); };
+$("waitType").onclick=()=>{ if(!cur) return; cur.reading=false; ocrToken++; clearTimeout(ocrTimer); $("wait").hidden=true; setClient(null,{conf:"unknown",guess:"",alts:[]}); openPlace(); openPick(""); };
+
+function dupsOf(){ if(!cur) return []; return S.orders.filter(o=> (cur.client && o.client_id===cur.client.id) || (cur.name && norm(o.client_name)===norm(cur.name))); }
+function renderPlace(){
+  if(!cur) return;
+  const t=tourOf(cur.tour), known=!!cur.client;
+  cur.pred=allocCells(t.name, cur.places, null);
+  const top=$("plTop"); top.style.background=t.color; top.style.color=inkFor(t.color);
+  $("plTour").textContent=t.name; $("plSlot").textContent=cellsLabel(t,cur.pred);
+  $("plThumb").hidden=!cur.photo; if(cur.photo) $("plThumb").src=cur.photo;
+  $("plKnown").hidden=!known; $("plUnknown").hidden=known;
+  if(known){ $("plName").textContent=cur.client.name; $("plCode").textContent=[cur.client.code, "Tour habituel : "+cur.client.tour].filter(Boolean).join(" · "); }
+  else if(document.activeElement!==$("plNameIn")) $("plNameIn").value=cur.name||"";
+  $("plChange").textContent = known ? "Changer" : "Liste";
+  document.querySelectorAll("#plSize button").forEach(b=>b.classList.toggle("on", +b.dataset.p===cur.places));
+  const w=[];   // [classe, html déjà sûr]
+  if(!known && cur.tour===UNK) w.push(["bad", cur.failed ? "Bon illisible. Écris le nom du client, ou choisis-le dans la liste. En attendant, pose la commande dans « À classer »."
+                                              : "Client inconnu. Pose la commande dans la zone « À classer » : l'admin lui choisira son tour."]);
+  else if(!known) w.push(["", "Client inconnu : tour choisi à la main pour aujourd'hui."]);
+  if(known && cur.conf==="check") w.push(["", "Pas sûr à 100 % : vérifie que c'est bien ce client."]);
+  if(known && cur.tour!==cur.client.tour) w.push(["", esc(`Tour changé pour aujourd'hui (d'habitude : ${cur.client.tour}).`)]);
+  if(!cur.pred.length) w.push(["bad", "Plus aucune place libre sur le plan."]);
+  else if(isExt(t,cur.pred)) w.push(["", "La zone est pleine : elle s'agrandit juste à côté (cases en pointillés)."]);
+  const d=dupsOf();
+  if(d.length){ const o=d[0];
+    w.push(["bad", `${esc(`Déjà posée aujourd'hui à ${hm(o.at)} : ${o.tour} ${orderLabel(o)}.`)} <button class="link" data-see="${esc(o.id)}">Voir où elle est</button>`]); }
+  $("plWarns").innerHTML=w.map(([k,m])=>`<div class="warn ${k}">${ico("i-alert")}<div>${m}</div></div>`).join("");
+  $("plWarns").querySelectorAll("[data-see]").forEach(b=>b.onclick=()=>{ const o=S.orders.find(x=>x.id===b.dataset.see); if(o) openDetail(o,null); });
+  const al=$("plAlts"); al.innerHTML="";
+  if(cur.alts.length){ al.innerHTML=`<span>C'est plutôt :</span>`;
+    cur.alts.forEach(c=>{ const b=document.createElement("button"); b.className="chip"; b.innerHTML=`<i style="background:${esc(tourOf(c.tour).color)}"></i>${esc(c.name)}`;
+      b.onclick=()=>{ setClient(c,{conf:"ok"}); renderPlace(); }; al.appendChild(b); }); }
+  $("plMap").innerHTML=mapSvg({tour:t.name, cells:cur.pred});
+  $("plOk").disabled=!(known || (cur.name||"").trim());
+}
+function openPlace(){ renderPlace(); if($("place").hidden) openSheet("place"); }
+document.querySelectorAll("#plSize button").forEach(b=>b.onclick=()=>{ if(!cur) return; cur.places=+b.dataset.p; renderPlace(); });
+$("plNameIn").oninput=()=>{ cur.name=$("plNameIn").value; $("plOk").disabled=!cur.name.trim(); };
+$("plNameIn").onblur=()=>{ if(cur){ cur.name=titleCase($("plNameIn").value); renderPlace(); } };
+$("plChange").onclick=()=>openPick(cur && cur.client ? "" : (cur&&cur.name)||"");
+$("plTourBtn").onclick=()=>openTourPick("Changer de tour", "Seulement pour cette commande. Pour changer le tour du client pour toujours : Admin.", cur.tour, n=>{ cur.tour=n; renderPlace(); });
+$("plClose").onclick=()=>history.back();
+$("plThumb").onclick=()=>{ if(cur && cur.photo) openLb(cur.photo); };
+$("plOk").onclick=async()=>{
+  if(!cur) return; const name=(cur.client?cur.client.name:titleCase(cur.name||"")).trim(); if(!name) return;
+  const b=$("plOk"); b.disabled=true; b.textContent="Enregistrement…";
+  try{
+    const o=fixOrder(await rpc("pr_order_add",{...cred(), p_id:cur.id, p_client_id:cur.client?cur.client.id:null, p_name:name, p_code:cur.code||null, p_tour:cur.tour, p_photo:cur.photo, p_places:cur.places}));
+    if(cur.photo) photoCache[o.id]=cur.photo; o.has_photo=!!cur.photo;
+    S.orders=[o, ...S.orders.filter(x=>x.id!==o.id)];
+    const t=tourOf(o.tour); cur=null;
+    history.back();
+    flash(t, orderLabel(o), name);
+    renderAll(true);
+  }catch(e){ toast(errMsg(e),4000); b.disabled=false; }
+  b.innerHTML=`${ico("i-check")}Posé ici`;
+};
+function flash(t,label,name){
+  const f=$("flash"); f.style.background=t.color; f.style.color=inkFor(t.color);
+  $("flT1").textContent=t.name; $("flT2").textContent="Emplacement "+label; $("flT3").textContent=name+" · posé ✔";
+  f.hidden=false; clearTimeout(f._h); f._h=setTimeout(()=>f.hidden=true,1700); f.onclick=()=>{ f.hidden=true; };
+}
+function orderRow(o, opt={}){
+  const t=tourOf(o.tour), b=document.createElement("button"); b.className="it";
+  b.innerHTML=`<span class="bar" style="background:${esc(t.color)}"></span><span class="tx"><span class="n">${esc(o.client_name)}</span><span class="s">${esc([t.name, o.code, o.places>1?o.places+" places":"", opt.who!==false && o.by ? "par "+o.by : ""].filter(Boolean).join(" · "))}</span></span><span class="pill ok">${esc(orderLabel(o))} · ${hm(o.at)}</span>`;
+  b.onclick=()=>openDetail(o,null); return b;
+}
+function renderPrep(){
+  $("nPrep").textContent=S.orders.length ? plural(S.orders.length,"commande") : "";
+  const box=$("prepList"); box.innerHTML="";
+  if(!S.orders.length){ box.innerHTML=`<div class="list"><div class="empty">Aucune commande posée aujourd'hui.</div></div>`; return; }
+  const l=document.createElement("div"); l.className="list"; S.orders.slice(0,60).forEach(o=>l.appendChild(orderRow(o))); box.appendChild(l);
+}
+
+/* ================= Choisir un client / un tour ================= */
+function matchQ(name, code, q){
+  const nq=norm(q), dig=q.replace(/\D/g,"");
+  if(nq && !/^\d+$/.test(nq)){ const n=norm(name); if(n.includes(nq) || n.split(" ").some(w=>w.startsWith(nq))) return true; }
+  if(dig.length>=2 && code && code.replace(/\D/g,"").includes(dig)) return true;
+  return false;
+}
+function openPick(q){ $("pq").value=q||""; renderPick(); openSheet("pick"); setTimeout(()=>$("pq").focus(),80); }
+function renderPick(){
+  const q=$("pq").value.trim(), box=$("pkList"); box.innerHTML="";
+  const list=(q?S.clients.filter(c=>matchQ(c.name,c.code,q)):S.clients).slice(0,80);
+  list.forEach(c=>{ const t=tourOf(c.tour), b=document.createElement("button"); b.className="it";
+    b.innerHTML=`<span class="bar" style="background:${esc(t.color)}"></span><span class="tx"><span class="n">${esc(c.name)}</span><span class="s">${esc([c.code, "Tour "+t.name].filter(Boolean).join(" · "))}</span></span>`;
+    b.onclick=()=>{ setClient(c,{conf:"ok"}); history.back(); }; box.appendChild(b); });
+  if(!list.length) box.innerHTML=`<div class="empty">${q?"Aucun client trouvé.":"Pas encore de clients : l'admin peut les ajouter."}</div>`;
+  const nb=$("pkNew"); nb.hidden=!q || /^\d+$/.test(q); nb.textContent=`Nouveau client : « ${titleCase(q)} »`;
+}
+$("pq").oninput=renderPick;
+$("pkNew").onclick=()=>{ const q=titleCase($("pq").value); setClient(null,{conf:"unknown", guess:q, alts:[]}); history.back(); };
+$("pkBack").onclick=()=>history.back();
+let tpCb=null;
+function openTourPick(title, note, current, cb){
+  tpCb=cb; $("tpTitle").textContent=title; $("tpNote").textContent=note||""; const box=$("tpTiles"); box.innerHTML="";
+  activeTours().forEach(t=>{ const b=document.createElement("button"); b.className="tile h"+(t.name===current?" cur":""); b.style.background=t.color; b.style.color=inkFor(t.color); b.textContent=t.name;
+    b.onclick=()=>{ const f=tpCb; tpCb=null; history.back(); if(f) f(t.name); }; box.appendChild(b); });
+  openSheet("tpick");
+}
+$("tpBack").onclick=()=>history.back();
+
+/* ================= Détail (chauffeur) ================= */
+function openDetail(o, c){ dt={o,c}; renderDetail(); if($("detail").hidden) openSheet("detail"); }
+function renderDetail(){
+  if(!dt) return; let {o,c}=dt;
+  if(o){ o=S.orders.find(x=>x.id===o.id)||o; dt.o=o; }
+  const t=tourOf(o?o.tour:c.tour), top=$("dtTop");
+  top.style.background=t.color; top.style.color=inkFor(t.color);
+  $("dtKick").textContent=o ? "Commande prête" : "Pas scannée aujourd'hui";
+  $("dtTour").textContent=t.name;
+  $("dtSlot").innerHTML=o ? `Emplacement<b>${esc(orderLabel(o))}</b>` : "Le préparateur n'a pas encore scanné ce bon.";
+  $("dtName").textContent=o?o.client_name:c.name;
+  $("dtCode").textContent=(o?o.code:c.code)||"";
+  $("dtMeta").textContent=o ? [`Posée à ${hm(o.at)}${o.by?" par "+o.by:""}`, o.places>1?o.places+" places":""].filter(Boolean).join(" · ") : `Tour habituel : ${c.tour}`;
+  $("dtMap").innerHTML=mapSvg({tour:t.name, cells:o?o.cells:[], skip:o?o.id:null});
+  const pb=$("dtPhotoBox"), img=$("dtPhoto");
+  pb.hidden=!(o && o.has_photo); img.removeAttribute("src");
+  if(o && o.has_photo){ const id=o.id; loadPhoto(id).then(src=>{ if(dt && dt.o && dt.o.id===id && src) img.src=src; }).catch(()=>{ pb.hidden=true; }); }
+  const a=$("dtActs"); a.innerHTML="";
+  if(o){
+    const mv=document.createElement("button"); mv.className="btn"; mv.innerHTML=`${ico("i-swap")}Changer de tour`;
+    mv.onclick=()=>openTourPick("Déplacer la commande", "Elle recevra une nouvelle place dans ce tour. Pense à la déplacer pour de vrai.", o.tour, async n=>{
+      if(n===o.tour) return;
+      try{ const r=fixOrder(await rpc("pr_move_order",{...cred(), p_id:o.id, p_tour:n})); Object.assign(o,{tour:r.tour, slot:r.slot, cells:r.cells});
+        toast(`Déplacée : ${r.tour} ${orderLabel(o)}`,4000); renderDetail(); renderAll(true); }catch(e){ toast(errMsg(e)); } });
+    const del=document.createElement("button"); del.className="btn bad"; del.innerHTML=`${ico("i-trash")}Supprimer cette commande`;
+    del.onclick=async()=>{ if(!confirm(`Supprimer la commande de ${o.client_name} ?`)) return;
+      try{ await rpc("pr_delete_order",{...cred(), p_id:o.id}); S.orders=S.orders.filter(x=>x.id!==o.id); history.back(); toast("Commande supprimée"); renderAll(true); }catch(e){ toast(errMsg(e)); } };
+    a.append(mv,del);
+  }
+}
+async function loadPhoto(id){ if(photoCache[id]) return photoCache[id]; const p=await rpc("pr_photo",{...cred(), p_id:id}); if(p) photoCache[id]=p; return p; }
+$("dtClose").onclick=()=>history.back();
+$("dtPhoto").onclick=()=>{ if($("dtPhoto").src) openLb($("dtPhoto").src); };
+function openLb(src){ $("lbImg").src=src; openSheet("lb"); }
+$("lbClose").onclick=()=>history.back();
+
+/* ================= Chauffeur ================= */
+function clientRows(c){
+  const os=ordersOfClient(c);
+  if(os.length) return os.map(o=>orderRow(o,{who:false}));
+  const t=tourOf(c.tour), b=document.createElement("button"); b.className="it";
+  b.innerHTML=`<span class="bar" style="background:${esc(t.color)};opacity:.35"></span><span class="tx"><span class="n">${esc(c.name)}</span><span class="s">${esc([t.name, c.code].filter(Boolean).join(" · "))}</span></span><span class="pill">Pas scannée</span>`;
+  b.onclick=()=>openDetail(null,c); return [b];
+}
+function renderDrv(){
+  const chips=$("tourChips"); chips.innerHTML="";
+  if(drvTour && !activeTours().some(t=>t.name===drvTour)) drvTour=null;
+  const mk=(name,label,color)=>{ const b=document.createElement("button"); b.className="chip"+(drvTour===name?" on":"");
+    b.innerHTML=(color?`<i style="background:${esc(color)}"></i>`:"")+esc(label);
+    b.onclick=()=>{ drvTour=name; lsSet("pr_drv_tour",name); renderDrv(); }; chips.appendChild(b); };
+  mk(null,"Tous",null); activeTours().forEach(t=>mk(t.name,t.name,t.color));
+  const q=$("q").value.trim(), box=$("drvBody"); box.innerHTML=""; $("qClr").hidden=!q;
+  const list=document.createElement("div"); list.className="list";
+  if(q){
+    const rows=[], seen=new Set();
+    S.clients.filter(c=>matchQ(c.name,c.code,q)).forEach(c=>{ ordersOfClient(c).forEach(o=>seen.add(o.id)); rows.push(...clientRows(c)); });
+    S.orders.filter(o=>!seen.has(o.id) && matchQ(o.client_name,o.code,q)).forEach(o=>rows.push(orderRow(o,{who:false})));
+    box.insertAdjacentHTML("beforeend",`<div class="sec-t">Résultats <small>${rows.length}</small></div>`);
+    if(rows.length) rows.forEach(r=>list.appendChild(r)); else list.innerHTML=`<div class="empty">Aucun client trouvé pour « ${esc(q)} ».</div>`;
+    box.appendChild(list); return;
+  }
+  if(drvTour){
+    const t=tourOf(drvTour), cl=S.clients.filter(c=>c.tour===drvTour);
+    const ready=cl.filter(c=>ordersOfClient(c).length), wait=cl.filter(c=>!ordersOfClient(c).length);
+    const extra=ordersOfTour(drvTour).filter(o=>!cl.some(c=>o.client_id ? o.client_id===c.id : norm(c.name)===norm(o.client_name)));
+    const nReady=ready.length+extra.length, nAll=cl.length+extra.length, pct=nAll?Math.round(100*nReady/nAll):0;
+    box.insertAdjacentHTML("beforeend",`<div class="sum"><div class="big h" style="color:${esc(t.color)}">${nReady}/${nAll}</div><div class="tx"><b>${esc(t.name)} : ${plural(nReady,"commande")} prête${nReady>1?"s":""}</b><div class="prog"><i style="width:${pct}%"></i></div></div></div>`);
+    if(wait.length){ box.insertAdjacentHTML("beforeend",`<div class="sec-t">Pas encore scannées <small>${wait.length}</small></div>`);
+      const l=document.createElement("div"); l.className="list"; wait.forEach(c=>clientRows(c).forEach(r=>l.appendChild(r))); box.appendChild(l); }
+    box.insertAdjacentHTML("beforeend",`<div class="sec-t">Prêtes <small>${nReady}</small></div>`);
+    const rows=[]; ready.forEach(c=>rows.push(...clientRows(c))); extra.forEach(o=>rows.push(orderRow(o,{who:false})));
+    if(rows.length) rows.forEach(r=>list.appendChild(r)); else list.innerHTML=`<div class="empty">Rien de scanné pour ce tour aujourd'hui.</div>`;
+    box.appendChild(list); return;
+  }
+  box.insertAdjacentHTML("beforeend",`<div class="sec-t">Tours aujourd'hui</div>`);
+  const g=document.createElement("div"); g.className="tgrid";
+  activeTours().forEach(t=>{ const n=ordersOfTour(t.name).length, nc=S.clients.filter(c=>c.tour===t.name).length;
+    if(t.name===UNK && !n) return;
+    const b=document.createElement("button"); b.className="tcard"; b.style.setProperty("--c",t.color);
+    b.innerHTML=`<b>${esc(t.name)}</b><span>${n} prête${n>1?"s":""}${nc?" / "+plural(nc,"client"):""}</span><div class="prog"><i style="width:${nc?Math.min(100,Math.round(100*n/nc)):(n?100:0)}%"></i></div>`;
+    b.onclick=()=>{ drvTour=t.name; lsSet("pr_drv_tour",t.name); renderDrv(); window.scrollTo({top:0}); }; g.appendChild(b); });
+  box.appendChild(g);
+  box.insertAdjacentHTML("beforeend",`<div class="sec-t">Tous les bons du jour <small>${S.orders.length}</small></div>`);
+  if(S.orders.length) S.orders.forEach(o=>list.appendChild(orderRow(o))); else list.innerHTML=`<div class="empty">Aucun bon scanné aujourd'hui.</div>`;
+  box.appendChild(list);
+}
+$("q").oninput=renderDrv;
+$("qClr").onclick=()=>{ $("q").value=""; renderDrv(); $("q").focus(); };
+
+/* ================= Admin ================= */
+const isEditing = root => { const a=document.activeElement; return !!(a && root.contains(a) && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)); };
+function tourOptions(sel, val, placeholder){
+  sel.innerHTML=(placeholder?`<option value="">Choisir le tour…</option>`:"")+activeTours().map(t=>`<option${t.name===val?" selected":""}>${esc(t.name)}</option>`).join("");
+  if(!placeholder) sel.value=activeTours().some(t=>t.name===val)?val:UNK;
+}
+function unknownGroups(){
+  const m=new Map();
+  for(const o of S.orders){ if(o.client_id) continue; if(S.clients.some(c=>norm(c.name)===norm(o.client_name))) continue;
+    const k=norm(o.client_name); if(!m.has(k)) m.set(k,{name:o.client_name, code:o.code, orders:[]}); m.get(k).orders.push(o); }
+  return [...m.values()];
+}
+function renderAdm(){
+  if(!me || me.role!=="admin") return;
+  const nU=unknownGroups().length; $("unkN").hidden=!nU; $("unkN").textContent=nU; $("admN").hidden=!nU; $("admN").textContent=nU;
+  if(isEditing($("v-adm"))){ admPending=true; return; }
+  document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.a===adminTab));
+  ["cli","unk","plan"].forEach(k=>$("a-"+k).hidden=adminTab!==k);
+  if(adminTab==="cli") renderAdmClients(); else if(adminTab==="unk") renderAdmUnknown(); else renderAdmPlan();
+}
+$("v-adm").addEventListener("focusout",()=>setTimeout(()=>{ if(admPending && !isEditing($("v-adm"))){ admPending=false; renderAdm(); } },60));
+document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{ adminTab=b.dataset.a; planSel=null; planDraft=null; renderAdm(); });
+
+function renderAdmClients(){
+  const q=$("acq").value.trim(), box=$("cliList"); box.innerHTML="";
+  const list=S.clients.filter(c=>!q || matchQ(c.name,c.code,q));
+  $("nCli").textContent=S.clients.length;
+  if(!list.length){ box.innerHTML=`<div class="empty">${q?"Aucun client trouvé.":"Aucun client. Ajoute-les avec le bouton ci-dessus."}</div>`; return; }
+  list.forEach(c=>{
+    const t=tourOf(c.tour), row=document.createElement("div"); row.className="arow";
+    row.innerHTML=`<span class="bar" style="background:${esc(t.color)}"></span><div class="tx"><div class="n">${esc(c.name)}</div><div class="s">${esc([c.code||"Sans n° client", (c.places||1)>1?c.places+" places":""].filter(Boolean).join(" · "))}</div></div>`;
+    const sel=document.createElement("select"); tourOptions(sel,c.tour); sel.setAttribute("aria-label","Tour de "+c.name);
+    sel.onchange=async()=>{ try{ await rpc("pr_client_upsert",{...acred(), p_id:c.id, p_name:c.name, p_code:c.code||"", p_tour:sel.value, p_places:c.places||1}); c.tour=sel.value; toast(`${c.name} → ${sel.value}`); sel.blur(); renderAll(true); }catch(e){ toast(errMsg(e)); sel.value=c.tour; } };
+    row.querySelector(".tx").onclick=()=>openClientEdit(c);
+    row.append(sel); box.appendChild(row);
+  });
+}
+$("acq").oninput=renderAdmClients;
+$("cliNew").onclick=()=>openClientEdit(null);
+function openClientEdit(c){
+  ce=c ? {...c, places:c.places||1} : {id:null, name:"", code:"", tour:UNK, places:1};
+  $("ceTitle").textContent=c?"Modifier le client":"Nouveau client";
+  $("ceName").value=ce.name; $("ceCode").value=ce.code||""; tourOptions($("ceTour"), ce.tour);
+  renderCeSize(); $("ceDel").hidden=!c; openSheet("cedit");
+  if(!c) setTimeout(()=>$("ceName").focus(),80);
+}
+function renderCeSize(){ document.querySelectorAll("#ceSize button").forEach(b=>b.classList.toggle("on",+b.dataset.p===ce.places)); }
+document.querySelectorAll("#ceSize button").forEach(b=>b.onclick=()=>{ if(!ce) return; ce.places=+b.dataset.p; renderCeSize(); });
+$("ceBack").onclick=()=>history.back();
+$("ceSave").onclick=async()=>{
+  if(!ce) return; const n=$("ceName").value.trim(); if(!n){ toast("Écris le nom du client."); $("ceName").focus(); return; }
+  if(S.clients.some(c=>c.id!==ce.id && norm(c.name)===norm(n))){ toast("Un client porte déjà ce nom."); return; }
+  const code=$("ceCode").value.replace(/\s/g,"").toUpperCase(), tour=$("ceTour").value||UNK;
+  try{ const id=await rpc("pr_client_upsert",{...acred(), p_id:ce.id, p_name:n, p_code:code, p_tour:tour, p_places:ce.places});
+    const obj={id, name:n, code:code||null, tour, places:ce.places};
+    const i=S.clients.findIndex(c=>c.id===id); if(i>=0) S.clients[i]=obj; else S.clients.push(obj);
+    S.clients.sort((a,b)=>a.name.localeCompare(b.name,"fr"));
+    const wasNew=!ce.id; history.back(); toast(wasNew?`${n} ajouté`:"Client modifié"); renderAll(true);
+  }catch(e){ toast(errMsg(e)); }
+};
+$("ceDel").onclick=async()=>{
+  if(!ce || !ce.id || !confirm(`Supprimer le client ${ce.name} ?`)) return; const id=ce.id;
+  try{ await rpc("pr_client_delete",{...acred(), p_id:id}); S.clients=S.clients.filter(c=>c.id!==id); history.back(); toast("Client supprimé"); renderAll(true); }catch(e){ toast(errMsg(e)); }
+};
+$("impBtn").onclick=async()=>{
+  const rows=[], tn=t=>activeTours().find(x=>norm(x.name)===norm(t));
+  $("impTxt").value.split(/\r?\n/).forEach(line=>{ if(!line.trim()) return;
+    let parts=line.split(/[;\t|]/); if(parts.length===1) parts=line.split(","); parts=parts.map(s=>s.trim()).filter(Boolean); if(!parts.length) return;
+    const r={name:parts[0], code:"", tour:UNK, places:1};
+    parts.slice(1).forEach(p=>{ if(/^BE\s?\d{5,7}$/i.test(p)) r.code=p.replace(/\s/g,"").toUpperCase(); else if(/^[1-8]$/.test(p)) r.places=+p; else if(tn(p)) r.tour=tn(p).name; });
+    rows.push(r); });
+  if(!rows.length){ toast("Colle d'abord une liste."); return; }
+  try{ const n=await rpc("pr_clients_import",{...acred(), p_rows:rows}); $("impTxt").value=""; if(document.activeElement) document.activeElement.blur();
+    toast(`${plural(n,"client")} ajouté${n>1?"s":""}${rows.length-n?" ("+(rows.length-n)+" déjà dans la liste)":""}`,4000); sync(); }catch(e){ toast(errMsg(e)); }
+};
+
+function renderAdmUnknown(){
+  const box=$("unkList"); box.innerHTML=""; const gs=unknownGroups();
+  if(!gs.length){ box.innerHTML=`<div class="empty">Aucun client inconnu aujourd'hui.</div>`; return; }
+  gs.forEach(g=>{
+    const row=document.createElement("div"); row.className="arow"; row.style.flexWrap="wrap";
+    const where=g.orders.map(o=>`${o.tour} ${orderLabel(o)}`).join(", ");
+    row.innerHTML=`<span class="bar" style="background:${esc(tourOf(UNK).color)}"></span><div class="tx" style="cursor:default"><div class="n">${esc(g.name)}</div><div class="s">${esc([g.code, "Posée : "+where].filter(Boolean).join(" · "))}</div></div>`;
+    const sel=document.createElement("select"); tourOptions(sel,"",true); sel.setAttribute("aria-label","Tour de "+g.name);
+    const ok=document.createElement("button"); ok.className="btn pri sm"; ok.textContent="Enregistrer";
+    ok.onclick=async()=>{ if(!sel.value){ toast("Choisis d'abord le tour."); return; }
+      const tour=sel.value;
+      try{ const n=await rpc("pr_assign_unknown",{...acred(), p_name:g.name, p_code:g.code||"", p_tour:tour}); sel.blur();
+        await sync();
+        if(n){ const moved=S.orders.filter(o=>norm(o.client_name)===norm(g.name) && o.tour===tour).map(orderLabel);
+          toast(`${g.name} enregistré dans ${tour}. À déplacer de « À classer » vers ${tour} ${moved.join(", ")}.`,7000); }
+        else toast(`${g.name} enregistré dans ${tour}.`); }catch(e){ toast(errMsg(e)); } };
+    const ctl=document.createElement("div"); ctl.style.cssText="display:flex;gap:8px;width:100%;padding-left:16px"; sel.style.maxWidth="none"; sel.style.flex="1"; ctl.append(sel,ok);
+    row.append(ctl); box.appendChild(row);
+  });
+}
+
+// Répartit les zones : côté gauche / côté droit, allée au milieu, une rangée libre entre deux zones.
+// Plus un tour a de places (clients × places de chacun), plus sa zone est grande.
+function autoLayout(){
+  const act=activeTours().slice().sort((a,b)=>(a.sort-b.sort)||a.name.localeCompare(b.name));
+  const list=[...act.filter(t=>t.name!==UNK), ...act.filter(t=>t.name===UNK)];
+  const nl=Math.ceil(list.length/2), cols=[list.slice(0,nl), list.slice(nl)], X=[0,11], W=9;
+  const weight=t=> t.name===UNK ? 3 : Math.max(2, S.clients.filter(c=>c.tour===t.name).reduce((s,c)=>s+(+c.places||1),0));
+  const out=[];
+  cols.forEach((col,ci)=>{
+    if(!col.length) return;
+    const avail=FLOOR.h-(col.length-1), ws=col.map(weight), sw=ws.reduce((a,b)=>a+b,0);
+    const raw=ws.map(w=>avail*w/sw); const hs=raw.map(r=>Math.max(1,Math.floor(r)));
+    let left=avail-hs.reduce((a,b)=>a+b,0);
+    const ord=raw.map((r,i)=>[r-Math.floor(r),i]).sort((a,b)=>(b[0]-a[0])||(a[1]-b[1]));
+    for(let k=0; left>0; k++, left--) hs[ord[k%ord.length][1]]++;
+    while(left<0){ const mi=hs.indexOf(Math.max(...hs)); if(hs[mi]<=1) break; hs[mi]--; left++; }
+    let y=0; col.forEach((t,i)=>{ out.push({name:t.name, color:t.color, gx:X[ci], gy:y, gw:W, gh:hs[i]}); y+=hs[i]+1; });
+  });
+  return out;
+}
+$("autoBtn").onclick=async()=>{
+  const n=S.orders.length;
+  if(!confirm("Répartir le plan selon le nombre de clients de chaque tour ?"+(n?`\n\nLes ${n} commandes déjà posées aujourd'hui restent où elles sont.`:""))) return;
+  const rows=autoLayout();
+  try{ await rpc("pr_tours_save",{...acred(), p_rows:rows}); rows.forEach(r=>{ const t=S.tours.find(x=>x.name===r.name); if(t) Object.assign(t,r); });
+    planSel=null; planDraft=null; toast("Plan réparti selon les clients"); renderAll(true); }catch(e){ toast(errMsg(e)); }
+};
+function renderAdmPlan(){
+  const saved=S.tours; if(planDraft) S.tours=S.tours.map(t=>t.name===planDraft.name?planDraft:t);
+  $("planMap").innerHTML=mapSvg({sel:planSel, click:true}); S.tours=saved;
+  $("planMap").querySelectorAll("[data-z]").forEach(g=>g.onclick=()=>{ planSel=g.getAttribute("data-z"); planDraft={...tourOf(planSel)}; renderAdmPlan(); });
+  const ed=$("planEd");
+  if(!planSel || !planDraft){ ed.innerHTML=`<p class="note" style="margin:10px 2px 0">Touche une zone sur le plan pour la modifier.</p>`; }
+  else {
+    const d=planDraft, over=activeTours().filter(t=>t.name!==d.name && t.gx<d.gx+d.gw && d.gx<t.gx+t.gw && t.gy<d.gy+d.gh && d.gy<t.gy+t.gh).map(t=>t.name);
+    ed.innerHTML=`<div class="form"><div style="display:flex;align-items:center;gap:12px"><input type="color" id="pdCol" value="${esc(d.color)}" aria-label="Couleur"><h3 style="flex:1;font-size:1.2rem">${esc(d.name)}</h3><span class="note">${d.gw*d.gh} places</span></div>
+      <div class="steps">${[["gx","Gauche ↔",0,FLOOR.w-d.gw],["gy","Haut ↕",0,FLOOR.h-d.gh],["gw","Largeur",1,FLOOR.w-d.gx],["gh","Hauteur",1,FLOOR.h-d.gy]].map(([k,l,mn,mx])=>
+        `<div class="step"><div class="lbl">${l}</div><div class="ctl"><button data-k="${k}" data-d="-1" data-mn="${mn}" data-mx="${mx}" aria-label="${l} moins">−</button><output>${d[k]}</output><button data-k="${k}" data-d="1" data-mn="${mn}" data-mx="${mx}" aria-label="${l} plus">+</button></div><small>${(d[k]/2).toLocaleString("fr-BE")} m</small></div>`).join("")}</div>
+      ${over.length?`<div class="warn bad">${ico("i-alert")}<div>${esc("Chevauche : "+over.join(", "))}</div></div>`:""}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn" id="pdCancel">Annuler</button><button class="btn pri" id="pdSave">Enregistrer</button></div></div>`;
+    ed.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ const k=b.dataset.k; d[k]=Math.max(+b.dataset.mn, Math.min(+b.dataset.mx, d[k]+(+b.dataset.d))); renderAdmPlan(); });
+    $("pdCol").oninput=e=>{ d.color=e.target.value; };
+    $("pdCol").onchange=e=>{ d.color=e.target.value; e.target.blur(); renderAdmPlan(); };
+    $("pdCancel").onclick=()=>{ planSel=null; planDraft=null; renderAdmPlan(); };
+    $("pdSave").onclick=async()=>{ try{ await rpc("pr_tours_save",{...acred(), p_rows:[{name:d.name, color:d.color, gx:d.gx, gy:d.gy, gw:d.gw, gh:d.gh}]});
+        S.tours=S.tours.map(t=>t.name===d.name?{...t, ...d}:t); planSel=null; planDraft=null; toast(`Zone ${d.name} enregistrée`); renderAll(true); }catch(e){ toast(errMsg(e)); } };
+  }
+  const tl=$("tourList"); tl.innerHTML=""; $("nTours").textContent=plural(activeTours().filter(t=>t.name!==UNK).length,"tour");
+  S.tours.slice().sort((a,b)=>(a.active===false)-(b.active===false) || a.sort-b.sort).forEach(t=>{
+    const nc=S.clients.filter(c=>c.tour===t.name).length, no=ordersOfTour(t.name).length, on=t.active!==false;
+    const row=document.createElement("div"); row.className="arow";
+    row.innerHTML=`<span class="bar" style="background:${esc(t.color)};opacity:${on?1:.3}"></span><div class="tx" style="cursor:default"><div class="n">${esc(t.name)}${on?"":" (désactivé)"}</div><div class="s">${esc(plural(nc,"client")+" · "+plural(no,"commande")+" aujourd'hui")}</div></div>`;
+    if(t.name!==UNK){ const b=document.createElement("button"); b.className="btn sm"+(on?" bad":""); b.textContent=on?"Désactiver":"Réactiver";
+      b.onclick=async()=>{
+        if(on && !confirm(`Désactiver le tour ${t.name} ?`+(nc?`\n\nSes ${plural(nc,"client")} passeront dans « À classer ».`:""))) return;
+        try{ await rpc("pr_tour_set_active",{...acred(), p_name:t.name, p_active:!on}); toast(on?`${t.name} désactivé`:`${t.name} réactivé. Pense à « Répartir » le plan.`,4000); await sync(); renderAll(true); }catch(e){ toast(errMsg(e),4000); } };
+      row.append(b); }
+    tl.appendChild(row);
+  });
+}
+$("ntAdd").onclick=async()=>{
+  const n=$("ntName").value.trim(); if(!n){ toast("Écris le nom du tour."); $("ntName").focus(); return; }
+  try{ await rpc("pr_tour_add",{...acred(), p_name:n, p_color:$("ntCol").value}); $("ntName").value=""; if(document.activeElement) document.activeElement.blur();
+    await sync(); renderAll(true); toast(`Tour ${n} ajouté. Touche « Répartir selon le nombre de clients » pour lui faire de la place.`,5000); }catch(e){ toast(errMsg(e)); }
+};
+
+/* ================= Écrans par-dessus + bouton retour ================= */
+const stack=[];
+function openSheet(id){ $(id).hidden=false; if(id!=="lb") $(id).scrollTop=0; stack.push(id); history.pushState({sheet:id},""); document.body.classList.add("noscroll"); }
+window.addEventListener("popstate",()=>{
+  const id=stack.pop();
+  if(id){ $(id).hidden=true; if(id==="lb") $("lbImg").removeAttribute("src"); if(id==="detail") dt=null; if(id==="place") cur=null; if(id==="cedit") ce=null; }
+  if(id==="pick" && !$("place").hidden) renderPlace();
+  if(!stack.length) document.body.classList.remove("noscroll");
+});
+
+/* ================= Navigation ================= */
+function renderAll(force){
+  const h=JSON.stringify([S.tours, S.clients, S.orders.map(o=>[o.id,o.tour,o.cells,o.client_id,o.client_name])]);
+  if(!force && h===lastHash) return; lastHash=h;
+  renderPrep(); renderDrv(); renderAdm();
+  if(!$("detail").hidden) renderDetail();
+  if(!$("place").hidden && cur) renderPlace();
+}
+function setView(v){
+  if(v==="adm" && (!me || me.role!=="admin")) v="prep";
+  lsSet("pr_view",v);
+  ["prep","drv","adm"].forEach(k=>$("v-"+k).hidden=k!==v);
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
+$("btnRef").onclick=()=>{ sync(); toast("Actualisé",1200); };
+$("btnOut").onclick=()=>{ if(confirm("Se déconnecter ?")) logout(); };
+
+/* ================= Connexion ================= */
+$("btnLogin").onclick=async()=>{
+  const u=$("lu").value.trim(), p=$("lp").value;
+  if(!u || !p){ $("lerr").textContent="Entre ton nom et ton mot de passe."; return; }
+  $("btnLogin").disabled=true; $("lerr").textContent="";
+  try{ const role=await rpc("pl_login",{p_user:u, p_pass:p});
+    if(!role) $("lerr").textContent="Nom ou mot de passe incorrect.";
+    else { me={user:u, pass:p, role}; lsSet("pr_session",me); startApp(); }
+  }catch(e){ $("lerr").textContent=e.net?"Pas de réseau. Réessaie.":"Erreur du serveur : "+e.message; }
+  $("btnLogin").disabled=false;
+};
+$("lp").addEventListener("keydown",e=>{ if(e.key==="Enter") $("btnLogin").click(); });
+function startApp(){
+  $("login").hidden=true; $("app").hidden=false;
+  $("av").textContent=(me.user||"?").trim().charAt(0); $("nm").textContent=me.user;
+  $("tabAdm").hidden=me.role!=="admin"; setNet(true);
+  setView(lsGet("pr_view")||"prep"); lastHash=""; renderAll(true); sync();
+}
+function logout(){ me=null; lsDel("pr_session"); S={tours:[],clients:[],orders:[]}; $("app").hidden=true; $("login").hidden=false; $("lp").value=""; }
+setInterval(()=>{ if(me && !document.hidden) sync(); },10000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden && me) sync(); });
+window.addEventListener("online",()=>{ if(me) sync(); });
+
+me=lsGet("pr_session");
+if(me && me.user && me.pass) startApp(); else { me=null; $("login").hidden=false; }
+if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
