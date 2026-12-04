@@ -3,31 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0D2238">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Préparation">
 <title>Préparation commandes</title>
 <style>
 @font-face{font-family:"Archivo";src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{
-  --bar:#0D2238; --bar-ink:#FFFFFF; --bar-soft:rgba(255,255,255,.7); --bar-line:rgba(255,255,255,.2);
-  --bg:#EDF1F5; --surface:#FFFFFF; --surface-2:#F4F7FA; --ink:#0D2238; --ink-2:#51657A; --line:#D7DFE7;
-  --accent:#F2A900; --accent-ink:#241A00; --accent-soft:#FDF1D2;
-  --ok:#14804A; --ok-soft:#E1F3E8; --bad:#C0362C; --bad-soft:#FBE7E5;
-  --floor:#F7F9FB; --floor-line:#E2E8EE;
+  --bar:#FFFFFF; --bar-ink:#0D2238; --bar-soft:#5A6B7D; --bar-line:#DCE3EA;
+  --bg:#F3F6F9; --surface:#FFFFFF; --surface-2:#F5F8FB; --ink:#14283C; --ink-2:#5A6B7D; --line:#DCE3EA;
+  --accent:#F2A900; --accent-ink:#241A00; --accent-soft:#FFF4D6;
+  --ok:#14804A; --ok-soft:#E3F4EA; --bad:#C0362C; --bad-soft:#FCEAE8;
+  --floor:#FAFBFC; --floor-line:#E7ECF1; --hero:#FFFFFF;
+  --machine:#1E9E6A;
   --font:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --r:16px; --shadow:0 1px 2px rgba(13,34,56,.06),0 4px 14px rgba(13,34,56,.06);
+  --r:16px; --shadow:0 1px 2px rgba(20,40,60,.05),0 4px 14px rgba(20,40,60,.06);
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#08131E; --surface:#112131; --surface-2:#172A3C; --ink:#E7EEF5; --ink-2:#93A7BA; --line:#22374B;
-  --accent:#FFB81C; --accent-soft:#3A2E0E; --ok:#3DC67E; --ok-soft:#123526; --bad:#FF6B5E; --bad-soft:#3A1B1A;
-  --floor:#0E1C2A; --floor-line:#1A2D3F; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark;
-}}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16.5px;line-height:1.45;-webkit-tap-highlight-color:transparent;min-height:100vh}
@@ -42,29 +38,29 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 
 /* barre du haut */
-.appbar{position:sticky;top:0;z-index:8;background:var(--bar);color:var(--bar-ink);display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px 14px;min-height:58px}
+.appbar{position:sticky;top:0;z-index:8;background:var(--bar);color:var(--bar-ink);border-bottom:1px solid var(--bar-line);display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px 14px;min-height:58px}
 .av{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;flex:none;text-transform:uppercase}
 .who{flex:1;min-width:0}
 .who .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
 .who .st{font-size:.78rem;color:var(--bar-soft);display:flex;align-items:center;gap:6px}
 .dot{width:8px;height:8px;border-radius:50%;background:#3DC67E;flex:none}
 .dot.off{background:#FF6B5E}
-.tag{font-size:.68rem;font-weight:800;border:1px solid var(--bar-line);border-radius:6px;padding:0 6px}
+.tag{font-size:.68rem;font-weight:800;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--ink-2)}
 .ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;color:inherit}
-.ib:active{background:var(--bar-line)}
+.ib:active{background:var(--surface-2)}
 
 /* en-tête bleu des onglets */
-.hero{background:var(--bar);color:var(--bar-ink);padding:2px 0 24px}
+.hero{background:var(--hero);color:var(--bar-ink);padding:2px 0 22px;border-bottom:1px solid var(--line)}
 .hero h1{font-size:2.1rem;margin:8px 0 4px}
 .hero p{margin:0 0 16px;color:var(--bar-soft)}
 
 /* boutons */
-.bigbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:80px;border-radius:18px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1.3rem;cursor:pointer;box-shadow:0 8px 22px rgba(242,169,0,.28)}
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:80px;border-radius:18px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1.3rem;cursor:pointer;box-shadow:0 6px 16px rgba(242,169,0,.25)}
 .bigbtn svg.i{width:32px;height:32px}
 .bigbtn:active{transform:scale(.985)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.btn2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:14px;border:1.5px solid var(--bar-line);color:var(--bar-ink);font-weight:700;cursor:pointer}
-.btn2:active{background:var(--bar-line)}
+.btn2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.btn2:active{background:var(--surface-2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 18px;border-radius:14px;font-weight:700;background:var(--surface);border:1.5px solid var(--line);text-align:center}
 .btn:active{background:var(--surface-2)}
 .btn.pri{background:var(--accent);color:var(--accent-ink);border-color:transparent}
@@ -94,7 +90,7 @@ main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 .chip{flex:none;display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 15px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:.92rem;white-space:nowrap}
 .chip i{width:11px;height:11px;border-radius:50%;flex:none}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.search{display:flex;align-items:center;gap:10px;background:var(--surface);color:var(--ink);border-radius:16px;padding:0 8px 0 16px;min-height:62px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);color:var(--ink);border-radius:16px;padding:0 8px 0 16px;min-height:62px;border:1.5px solid var(--line);box-shadow:0 2px 8px rgba(20,40,60,.05)}
 .search.flat{box-shadow:var(--shadow);border:1px solid var(--line);min-height:54px}
 .search input{flex:1;border:0;background:none;outline:none;font-size:1.18rem;font-weight:600;min-width:0;height:60px}
 .search.flat input{height:52px;font-size:1.05rem}
@@ -111,6 +107,8 @@ main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 .sum .tx .prog{margin-top:6px}
 
 /* onglets du bas */
+.notabs .tabs{display:none}
+.notabs main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;justify-content:center;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs button{flex:1;max-width:220px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 9px;font-size:.8rem;font-weight:700;color:var(--ink-2);position:relative}
 .tabs button.on{color:var(--ink)}
@@ -127,7 +125,7 @@ main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 .big-slot{font-size:1.2rem;font-weight:700}
 .big-slot b{font-size:2.6rem;font-stretch:72%;font-weight:800;margin-left:8px;vertical-align:-5px}
 .big-slot b.long{font-size:1.9rem;vertical-align:-3px}
-.sh-head{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px;background:var(--bar);color:var(--bar-ink);position:sticky;top:0;z-index:2}
+.sh-head{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px;background:var(--bar);color:var(--bar-ink);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
 .sh-head h2{font-size:1.15rem;margin:0;flex:1}
 .sh-body{max-width:640px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px))}
 .cl{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
@@ -169,10 +167,10 @@ main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 }
 
 /* attente lecture */
-.wait{position:fixed;inset:0;z-index:40;background:rgba(8,19,30,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
-.wait img{max-width:min(70vw,320px);max-height:40vh;border-radius:14px;opacity:.8}
-.wait .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
-.spin{width:48px;height:48px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:var(--accent);animation:sp .8s linear infinite}
+.wait{position:fixed;inset:0;z-index:40;background:rgba(243,246,249,.97);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.wait img{max-width:min(70vw,320px);max-height:40vh;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.wait .btn{background:var(--surface)}
+.spin{width:48px;height:48px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--accent);animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 
 /* confirmation plein écran */
@@ -188,18 +186,18 @@ main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 .toast.show{transform:none;opacity:1}
 
 /* connexion */
-.login{min-height:100vh;background:var(--bar);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px))}
-.login .lbox{max-width:420px;width:100%;margin:0 auto}
-.login h1{font-size:2.5rem;margin:18px 0 6px}
+.login{min-height:100vh;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;justify-content:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.login .lbox{max-width:420px;width:100%;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 22px 22px;box-shadow:var(--shadow)}
+.login h1{font-size:2.3rem;margin:16px 0 6px}
 .login p{color:var(--bar-soft);margin:0 0 18px}
 .fld{display:block;margin-top:14px}
 .fld > span{display:block;font-size:.86rem;font-weight:700;margin-bottom:6px}
 .inp{width:100%;height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:0 14px;font-size:1.05rem}
 textarea.inp{height:auto;min-height:120px;padding:12px 14px;line-height:1.4}
 select.inp{padding:0 10px}
-.login .inp{border-color:transparent}
+.login .inp{border-color:var(--line);background:var(--surface-2)}
 .login .btn{margin-top:20px;min-height:58px;font-size:1.1rem}
-.err{color:#FF8A80;font-weight:700;min-height:1.4em;margin-top:12px}
+.err{color:var(--bad);font-weight:700;min-height:1.4em;margin-top:12px}
 
 /* admin */
 .seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-top:16px}
@@ -230,6 +228,20 @@ details.form summary{font-weight:700;cursor:pointer}
 .note{font-size:.86rem;color:var(--ink-2)}
 
 /* visionneuse */
+.trow{padding:10px 12px}
+.trow + .trow{border-top:1px solid var(--line)}
+.trow .top{display:flex;align-items:center;gap:10px}
+.trow .top .tx{min-width:0}
+.trow .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trow .s{font-size:.82rem;color:var(--ink-2)}
+.trow .bot{display:flex;align-items:center;gap:8px;margin-top:8px;padding-left:16px}
+.trow .bot .seg{flex:1;margin:0;padding:3px}
+.trow .bot .seg button{min-height:38px;font-size:.84rem}
+.updn{display:flex;gap:4px}
+.updn button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:1.1rem;font-weight:800;color:var(--ink-2)}
+.updn button:disabled{opacity:.35}
+.arow .seg{margin:0;padding:3px;flex:none}
+.arow .seg button{min-height:36px;font-size:.82rem;padding:0 10px}
 .qbar{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--line)}
 .qbar .tx{font-size:.9rem;line-height:1.35}
 .qbar .btn{flex:none}
@@ -336,7 +348,7 @@ ol.how .btn{margin-top:6px}
           <button data-a="cli" class="on">Clients</button>
           <button data-a="unk">Inconnus <span class="bdg" id="unkN" hidden></span></button>
           <button data-a="plan">Plan</button>
-          <button data-a="drive">Drive</button>
+          <button data-a="set">Réglages</button>
         </div>
         <div id="a-cli">
           <div class="acts"><button class="btn pri" id="cliNew"><svg class="i"><use href="#i-plus"/></svg>Ajouter un client</button></div>
@@ -355,11 +367,12 @@ ol.how .btn{margin-top:6px}
           <div class="list" id="unkList" style="margin-top:12px"></div>
         </div>
         <div id="a-plan" hidden>
-          <p class="note" style="margin:14px 2px 0">Le plan fait 10 m × 10 m, en cases de 50 cm (une case = la place d'une commande). Les couloirs restent toujours libres. Touche une zone ou un couloir pour le déplacer ou changer sa taille.</p>
+          <p class="note" style="margin:14px 2px 0">Le plan fait 10 m × 10 m, en cases de 50 cm (une case = la place d'une commande). Les couloirs, le passage et le tapis roulant restent toujours libres. Touche une zone ou un couloir pour le déplacer ou changer sa taille.</p>
           <div class="acts"><button class="btn" id="autoBtn"><svg class="i"><use href="#i-grid"/></svg>Répartir les zones selon le nombre de clients</button></div>
           <div class="map" id="planMap"></div>
           <div id="planEd"></div>
           <div class="sec-t">Tours <small id="nTours"></small></div>
+          <p class="note" style="margin:-4px 2px 10px">L'ordre (flèches) place les zones sur le plan : de haut en bas, rangée par rangée, de gauche à droite. La taille règle la place de la zone. Touche ensuite « Répartir les zones ».</p>
           <div class="list" id="tourList"></div>
           <div class="form">
             <h3>Ajouter un tour</h3>
@@ -367,8 +380,19 @@ ol.how .btn{margin-top:6px}
             <button class="btn pri" id="ntAdd"><svg class="i"><use href="#i-plus"/></svg>Ajouter le tour</button>
           </div>
         </div>
-        <div id="a-drive" hidden>
-          <div class="form" id="dState"></div>
+        <div id="a-set" hidden>
+          <div class="sec-t">Équipe <small id="nAcc"></small></div>
+          <p class="note" style="margin:-4px 2px 10px">Les <b>préparateurs</b> scannent et posent les commandes. Les <b>chauffeurs</b> peuvent seulement chercher et voir les bons (lecture seule).</p>
+          <div class="list" id="accList"></div>
+          <div class="form">
+            <h3>Ajouter un compte</h3>
+            <input class="inp" id="naUser" placeholder="Nom" autocapitalize="off" autocomplete="off">
+            <input class="inp" id="naPass" placeholder="Mot de passe" autocomplete="off">
+            <div class="seg in" id="naRole"><button data-r="preparer" class="on">Préparateur</button><button data-r="driver">Chauffeur</button></div>
+            <button class="btn pri" id="naAdd"><svg class="i"><use href="#i-plus"/></svg>Ajouter</button>
+          </div>
+          <div class="sec-t">Google Drive</div>
+          <div class="form" id="dState" style="margin-top:0"></div>
           <div class="form">
             <h3>Adresse du script Google</h3>
             <input class="inp" id="dUrl" type="url" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" aria-label="Adresse du script Google">
@@ -384,6 +408,7 @@ ol.how .btn{margin-top:6px}
               <li><b>Déployer</b> → <b>Nouveau déploiement</b> → roue ⚙ → <b>Application Web</b>. Exécuter en tant que : <b>Moi</b>. Qui a accès : <b>Tout le monde</b>. Puis <b>Déployer</b>.</li>
               <li><b>Autoriser l'accès</b> → ton compte → <b>Paramètres avancés</b> → <b>Accéder au projet</b> → <b>Autoriser</b>.</li>
               <li>Copie l'<b>URL de l'application Web</b>, colle-la plus haut, puis « Tester et enregistrer ».</li>
+              <li>Pour qu'un chauffeur ouvre lui-même le dossier dans Drive : dans Drive, partage le dossier <b>Livraison</b> avec son adresse Gmail, en <b>Lecteur</b>.</li>
             </ol>
           </details>
         </div>
@@ -513,7 +538,15 @@ const SB_KEY = "sb_publishable_s6F8C6S_gDlh68L5BfJ47Q_coFMjWKI";
 const MAIL_URL = "https://script.google.com/macros/s/AKfycbzGi4LjA5yAaXE4wVzr_592ZJOtTTdcD4m6o8IGtiYW9TPbWuKcbeWpRhYygMLUIjtE6A/exec";
 const FLOOR = {w:20, h:20};          // 10 m × 10 m en cases de 50 cm
 const UNK = "À classer";
-const DEF_AISLES = [{gx:5,gy:0,gw:3,gh:20},{gx:12,gy:0,gw:3,gh:20}];   // 2 couloirs de 1,5 m
+// Plan de base (dessin) : 4 rangées de zones, 3 couloirs, un passage en bas et le tapis roulant en bas à droite
+const DEF_AISLES = [
+  {name:"Couloir 1", kind:"aisle", gx:3,  gy:0,  gw:2, gh:16},
+  {name:"Couloir 2", kind:"aisle", gx:8,  gy:0,  gw:3, gh:16},
+  {name:"Couloir 3", kind:"aisle", gx:13, gy:0,  gw:3, gh:16},
+  {name:"Passage",   kind:"aisle", gx:0,  gy:16, gw:20, gh:4},
+  {name:"Tapis roulant", kind:"machine", gx:14, gy:18, gw:6, gh:2}];
+const SIZE_FACTOR = {1:0.5, 2:1, 3:2};            // taille de zone : petite, normale, grande
+const SIZE_NAMES = {1:"Petite", 2:"Normale", 3:"Grande"};
 
 /* ================= Outils ================= */
 const $ = id => document.getElementById(id);
@@ -554,9 +587,12 @@ const cred = () => ({p_user:me.user, p_pass:me.pass});
 const acred = () => ({a_user:me.user, a_pass:me.pass});
 
 /* ================= Données ================= */
-let me=null, S={tours:[],clients:[],orders:[],aisles:[],settings:{}}, synced=false, drvTour=lsGet("pr_drv_tour"), adminTab="cli", lastHash="", syncing=false, admPending=false;
+let me=null, S={tours:[],clients:[],orders:[],aisles:[],settings:{},me:null}, synced=false, drvTour=lsGet("pr_drv_tour"), adminTab="cli", lastHash="", syncing=false, admPending=false;
 let cur=null, dt=null, ce=null, planSel=null, planDraft=null;
 const photoCache={};
+const myRole = () => S.me || (me && me.role==="admin" ? "admin" : (me && me.prole) || "driver");
+const canPrep = () => ["admin","preparer"].includes(myRole());
+const isAdmin = () => myRole()==="admin";
 const activeTours = () => S.tours.filter(t=>t.active!==false);
 const tourOf = n => S.tours.find(t=>t.name===n) || {name:n||UNK, color:"#607D8B", gx:0, gy:0, gw:4, gh:2, active:true};
 const ordersOfTour = n => S.orders.filter(o=>o.tour===n);
@@ -571,12 +607,13 @@ function fixOrder(o){
 const inRect = (r,c) => c[0]>=r.gx && c[0]<r.gx+r.gw && c[1]>=r.gy && c[1]<r.gy+r.gh;
 const rectDist = (r,x,y) => Math.max(r.gx-x, x-(r.gx+r.gw-1), 0)+Math.max(r.gy-y, y-(r.gy+r.gh-1), 0);
 const inAisle = (x,y) => S.aisles.some(a=>inRect(a,[x,y]));
-const aisleDist = (x,y) => S.aisles.length ? Math.min(...S.aisles.map(a=>rectDist(a,x,y))) : 0;
+const walkways = () => S.aisles.filter(a=>a.kind!=="machine");
+const aisleDist = (x,y) => { const w=walkways(); return w.length ? Math.min(...w.map(a=>rectDist(a,x,y))) : 0; };
 const zoneAt = c => activeTours().find(t=>inRect(t,c)) || null;
 // Ordre des places dans une zone : rangée par rangée (du haut vers le bas), du fond (loin du couloir) vers le couloir
 let zcache={}, zkey="";
 function zoneCells(t){
-  const ak=JSON.stringify(S.aisles.map(a=>[a.gx,a.gy,a.gw,a.gh])); if(ak!==zkey){ zcache={}; zkey=ak; }
+  const ak=JSON.stringify(S.aisles.map(a=>[a.gx,a.gy,a.gw,a.gh,a.kind])); if(ak!==zkey){ zcache={}; zkey=ak; }
   const k=[t.gx,t.gy,t.gw,t.gh].join(",");
   if(zcache[k]) return zcache[k];
   const list=[];
@@ -624,9 +661,11 @@ async function sync(){
   if(!me || syncing) return; syncing=true;
   try{
     const j=await rpc("pr_sync",cred());
-    S={tours:j.tours||[], clients:j.clients||[], orders:(j.orders||[]).map(fixOrder), aisles:j.aisles||[], settings:j.settings||{}};
+    const before=myRole();
+    S={tours:j.tours||[], clients:j.clients||[], orders:(j.orders||[]).map(fixOrder), aisles:j.aisles||[], settings:j.settings||{}, me:j.me||null};
+    if(me && S.me && me.prole!==S.me){ me.prole=S.me; lsSet("pr_session",me); }
     const first=!synced; synced=true;
-    setNet(true); renderAll();
+    setNet(true); if(before!==myRole()) applyRole(); renderAll();
     if(first){ pump(); migrateLegacy(); }
   }catch(e){
     if(e.server && /Accès refusé/i.test(e.message)){ logout(); toast("Session expirée : reconnecte-toi."); }
@@ -634,7 +673,8 @@ async function sync(){
   }
   syncing=false;
 }
-function setNet(ok){ $("st").innerHTML=`<span class="dot${ok?"":" off"}"></span>${ok?"À jour · "+hm(new Date().toISOString()):"Pas de réseau"}${me&&me.role==="admin"?' <span class="tag">ADMIN</span>':""}`; }
+const ROLE_TAG = {admin:"ADMIN", preparer:"PRÉPARATEUR", driver:"CHAUFFEUR"};
+function setNet(ok){ $("st").innerHTML=`<span class="dot${ok?"":" off"}"></span>${ok?"À jour · "+hm(new Date().toISOString()):"Pas de réseau"}${me?` <span class="tag">${ROLE_TAG[myRole()]||""}</span>`:""}`; }
 
 /* ================= Dessin du plan (avec le X) ================= */
 let mapN=0;
@@ -646,21 +686,26 @@ function mapSvg(o){
   s+=`<rect x="0" y="0" width="${W}" height="${H}" rx=".4" fill="var(--floor)" stroke="var(--ink-2)" stroke-opacity=".5" stroke-width=".1"/>`;
   for(let i=2;i<W;i+=2) s+=`<line x1="${i}" y1="0" x2="${i}" y2="${H}" stroke="var(--floor-line)" stroke-width=".04"/>`;
   for(let i=2;i<H;i+=2) s+=`<line x1="0" y1="${i}" x2="${W}" y2="${i}" stroke="var(--floor-line)" stroke-width=".04"/>`;
-  // couloirs : toujours libres
+  // couloirs, passage, tapis roulant : toujours libres
   S.aisles.forEach((a,i)=>{
-    const sel=o.sel && o.sel.kind==="aisle" && o.sel.i===i;
-    s+=`<rect${o.click?` data-a="${i}" style="cursor:pointer"`:""} x="${a.gx}" y="${a.gy}" width="${a.gw}" height="${a.gh}" fill="url(#${pid})" stroke="${sel?"var(--ink)":"var(--line)"}" stroke-width="${sel?.16:.06}"${sel?' stroke-dasharray=".5 .3"':""}/>`;
-    const vert=a.gh>=a.gw, cx=a.gx+a.gw/2, cy=a.gy+a.gh/2, thick=vert?a.gw:a.gh, len=vert?a.gh:a.gw;
-    const label=(a.name||"Couloir "+(i+1)).toUpperCase(), fs=Math.min(.72, thick*.38), tl=label.length*fs*.62;
-    if(len>tl+3.2){
-      const e1=(len-tl)/2-.6, ar=Math.min(.32, thick*.2);
-      const seg=(p1,p2)=> vert ? `M${cx} ${p1}L${cx} ${p2}` : `M${p1} ${cy}L${p2} ${cy}`;
-      const a0=vert?a.gy:a.gx;
-      s+=`<path d="${seg(a0+.6,a0+e1)} ${seg(a0+len-e1,a0+len-.6)}" stroke="var(--ink-2)" stroke-opacity=".55" stroke-width=".08" stroke-dasharray=".3 .22" fill="none" pointer-events="none"/>`;
-      s+= vert ? `<path d="M${cx-ar} ${a.gy+.6+ar*1.3}L${cx} ${a.gy+.6}L${cx+ar} ${a.gy+.6+ar*1.3}M${cx-ar} ${a.gy+a.gh-.6-ar*1.3}L${cx} ${a.gy+a.gh-.6}L${cx+ar} ${a.gy+a.gh-.6-ar*1.3}" stroke="var(--ink-2)" stroke-opacity=".7" stroke-width=".09" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`
-               : `<path d="M${a.gx+.6+ar*1.3} ${cy-ar}L${a.gx+.6} ${cy}L${a.gx+.6+ar*1.3} ${cy+ar}M${a.gx+a.gw-.6-ar*1.3} ${cy-ar}L${a.gx+a.gw-.6} ${cy}L${a.gx+a.gw-.6-ar*1.3} ${cy+ar}" stroke="var(--ink-2)" stroke-opacity=".7" stroke-width=".09" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`;
+    const sel=o.sel && o.sel.kind==="aisle" && o.sel.i===i, mach=a.kind==="machine";
+    const vert=a.gh>a.gw, cx=a.gx+a.gw/2, cy=a.gy+a.gh/2, thick=vert?a.gw:a.gh, len=vert?a.gh:a.gw;
+    const label=(a.name||(mach?"Machine":"Couloir "+(i+1))).toUpperCase();
+    s+=`<rect${o.click?` data-a="${i}" style="cursor:pointer"`:""} x="${a.gx}" y="${a.gy}" width="${a.gw}" height="${a.gh}" rx="${mach?.25:0}" fill="${mach?"var(--machine)":`url(#${pid})`}" fill-opacity="${mach?.22:1}" stroke="${sel?"var(--ink)":mach?"var(--machine)":"var(--line)"}" stroke-width="${sel?.16:mach?.1:.06}"${sel?' stroke-dasharray=".5 .3"':""}/>`;
+    if(mach){   // rouleaux du tapis
+      for(let k=1;k<len*2;k++){ const p=(vert?a.gy:a.gx)+k/2; s+= vert ? `<line x1="${a.gx+.25}" y1="${p}" x2="${a.gx+a.gw-.25}" y2="${p}" stroke="var(--machine)" stroke-opacity=".35" stroke-width=".05" pointer-events="none"/>`
+                                                              : `<line x1="${p}" y1="${a.gy+.25}" x2="${p}" y2="${a.gy+a.gh-.25}" stroke="var(--machine)" stroke-opacity=".35" stroke-width=".05" pointer-events="none"/>`; }
     }
-    s+=`<text transform="translate(${cx} ${cy})${vert?" rotate(-90)":""}" y="${(fs*.36).toFixed(2)}" text-anchor="middle" font-size="${fs.toFixed(2)}" font-weight="800" letter-spacing=".08" fill="var(--ink-2)" pointer-events="none" style="${FONT}">${esc(label)}</text>`;
+    const ls=mach?.03:.08, fs=Math.max(.3, Math.min(mach?.62:.72, thick*.38, ((len-.9)/label.length-ls)/.64)), tl=label.length*(fs*.64+ls);
+    if(!mach && len>tl+3.2){
+      const e1=(len-tl)/2-.6, ar=Math.min(.32, thick*.2), a0=vert?a.gy:a.gx;
+      const seg=(p1,p2)=> vert ? `M${cx} ${p1}L${cx} ${p2}` : `M${p1} ${cy}L${p2} ${cy}`;
+      s+=`<path d="${seg(a0+.6,a0+e1)} ${seg(a0+len-e1,a0+len-.6)}" stroke="var(--ink-2)" stroke-opacity=".5" stroke-width=".08" stroke-dasharray=".3 .22" fill="none" pointer-events="none"/>`;
+      s+= vert ? `<path d="M${cx-ar} ${a.gy+.6+ar*1.3}L${cx} ${a.gy+.6}L${cx+ar} ${a.gy+.6+ar*1.3}M${cx-ar} ${a.gy+a.gh-.6-ar*1.3}L${cx} ${a.gy+a.gh-.6}L${cx+ar} ${a.gy+a.gh-.6-ar*1.3}" stroke="var(--ink-2)" stroke-opacity=".65" stroke-width=".09" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`
+               : `<path d="M${a.gx+.6+ar*1.3} ${cy-ar}L${a.gx+.6} ${cy}L${a.gx+.6+ar*1.3} ${cy+ar}M${a.gx+a.gw-.6-ar*1.3} ${cy-ar}L${a.gx+a.gw-.6} ${cy}L${a.gx+a.gw-.6-ar*1.3} ${cy+ar}" stroke="var(--ink-2)" stroke-opacity=".65" stroke-width=".09" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`;
+    }
+    const ty = (!vert && !mach && a.gh>=3) ? a.gy+Math.min(1.2,a.gh/2) : cy;    // passage : nom en haut, près des couloirs
+    s+=`<text transform="translate(${cx} ${ty})${vert?" rotate(-90)":""}" y="${(fs*.36).toFixed(2)}" text-anchor="middle" font-size="${fs.toFixed(2)}" font-weight="800" letter-spacing="${ls}" fill="${mach?"var(--machine)":"var(--ink-2)"}" pointer-events="none" style="${FONT}">${esc(label)}</text>`;
   });
   // zones des tours
   for(const t of act){
@@ -679,8 +724,10 @@ function mapSvg(o){
   // noms des zones
   for(const t of act){
     if(target && t.name===target.name && tc.length) continue;
-    const fs=Math.min(.95, t.gh*.6, (t.gw-.4)/Math.max(3,t.name.length*.5)), dim=target && t.name!==target.name;
-    s+=`<text x="${t.gx+t.gw/2}" y="${t.gy+t.gh/2+fs*.36}" text-anchor="middle" font-size="${fs.toFixed(2)}" font-weight="800" fill="${t.color}" fill-opacity="${dim?.5:1}" stroke="var(--surface)" stroke-width="${(fs*.22).toFixed(2)}" stroke-opacity=".85" paint-order="stroke" pointer-events="none" style="${FONT};font-stretch:72%">${esc(t.name)}</text>`;
+    // zone étroite et haute : le nom est écrit à la verticale, plus grand
+    const cw=Math.max(3,t.name.length*.5), fh=Math.min(.95, t.gh*.6, (t.gw-.4)/cw), fv=Math.min(.95, t.gw*.6, (t.gh-.4)/cw);
+    const vert=fv>fh*1.25, fs=vert?fv:fh, dim=target && t.name!==target.name, cx=t.gx+t.gw/2, cy=t.gy+t.gh/2;
+    s+=`<text transform="translate(${cx} ${cy})${vert?" rotate(-90)":""}" y="${(fs*.36).toFixed(2)}" text-anchor="middle" font-size="${fs.toFixed(2)}" font-weight="800" fill="${t.color}" fill-opacity="${dim?.5:1}" stroke="var(--surface)" stroke-width="${(fs*.22).toFixed(2)}" stroke-opacity=".85" paint-order="stroke" pointer-events="none" style="${FONT};font-stretch:72%">${esc(t.name)}</text>`;
   }
   // le X : là où poser la commande
   if(target){
@@ -894,10 +941,23 @@ async function gsPost(url, body){
 }
 function drive(body){ const u=driveUrl(); if(!u){ const x=new Error("Google Drive n'est pas encore relié."); x.nodrive=true; return Promise.reject(x); } return gsPost(u,body); }
 function fmtFull(d){ return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+// Nom et description du fichier dans Drive (le dossier du tour est déjà dans le chemin)
+function driveMeta(o){
+  const pi=placeInfo(o.tour,o.cells), d=new Date(o.at||Date.now());
+  const name=`${pad(d.getHours())}h${pad(d.getMinutes())} ${o.client_name} (place ${pi.text})`;
+  const info=[`Client : ${o.client_name}`, o.code?`N° client : ${o.code}`:"", `Tour : ${o.tour}`, `Emplacement : ${pi.text}`, o.by?`Préparé par : ${o.by}`:"", `Scanné le : ${fmtFull(d)}`].filter(Boolean).join("\n");
+  return {name, info};
+}
+// La commande a changé de tour : sa photo va dans le dossier du nouveau tour
+function driveRefile(o){
+  if(!o || !o.photo_id || !driveUrl()) return;
+  const m=driveMeta(o);
+  drive({action:"move", fileId:o.photo_id, day:o.day||todayIso(), tour:o.tour, name:m.name, info:m.info}).catch(()=>{});
+}
 let pumping=false, pumpAgain=false;
 async function pump(){
   if(pumping){ pumpAgain=true; return; }
-  if(!me || !synced){ updateQueueUI(); return; }
+  if(!me || !synced || !canPrep()){ updateQueueUI(); return; }
   pumping=true; pumpAgain=false; let changed=false;
   try{
     const jobs=(await qAll()).sort((a,b)=>String(a.at).localeCompare(String(b.at)));
@@ -907,10 +967,8 @@ async function pump(){
       const o=S.orders.find(x=>x.id===j.id);
       const tour=o?o.tour:j.tour, cells=o?o.cells:j.cells, client=o?o.client_name:j.client, code=o?o.code:j.code;
       try{
-        const pi=placeInfo(tour,cells), d=new Date(j.at||Date.now());
-        const name=`${pad(d.getHours())}h${pad(d.getMinutes())} ${client} (${tour} ${pi.own?pi.text:"→ "+pi.text})`;
-        const info=[`Client : ${client}`, code?`N° client : ${code}`:"", `Tour : ${tour}`, `Emplacement : ${pi.text}`, j.by?`Préparé par : ${j.by}`:"", `Scanné le : ${fmtFull(d)}`].filter(Boolean).join("\n");
-        const r=await drive({action:"save", id:j.id, day:j.day, name, info, b64:j.b64});
+        const {name, info}=driveMeta({tour, cells, client_name:client, code, by:j.by, at:j.at});
+        const r=await drive({action:"save", id:j.id, day:j.day, tour, name, info, b64:j.b64});
         const st=await rpc("pr_set_photo",{...cred(), p_id:j.id, p_photo_id:r.fileId});
         if(st!=="ok") drive({action:"trash", fileId:r.fileId}).catch(()=>{});   // commande supprimée entre-temps, ou photo déjà envoyée
         await qDel(j.id); changed=true;
@@ -929,7 +987,7 @@ async function pump(){
 // Anciennes photos gardées dans Supabase (avant Drive) : envoyées une fois vers Drive, puis effacées de Supabase
 let legacyDone=false, legacyAt=0;
 async function migrateLegacy(){
-  if(!me || legacyDone || !driveUrl() || !navigator.onLine || Date.now()-legacyAt<20000) return;
+  if(!me || !canPrep() || legacyDone || !driveUrl() || !navigator.onLine || Date.now()-legacyAt<20000) return;
   legacyAt=Date.now();
   try{
     const rows=await rpc("pr_legacy_claim",cred());
@@ -1006,7 +1064,7 @@ function renderDetail(){
   // photo du bon
   const pb=$("dtPhotoBox"), img=$("dtPhoto"), pm=$("dtPhotoMsg"), dl=$("dtDrive");
   const has=o && (o.photo_id || o.legacy || o.pending || photoCache[o.id]);
-  pb.hidden=!has; dl.hidden=!(o && o.photo_id && me && me.role==="admin");
+  pb.hidden=!has; dl.hidden=!(o && o.photo_id && isAdmin());
   if(o && o.photo_id) dl.href="https://drive.google.com/file/d/"+encodeURIComponent(o.photo_id)+"/view";
   if(has && !(img.dataset.for===o.id && img.getAttribute("src"))){
     const id=o.id; img.hidden=true; img.removeAttribute("src"); img.dataset.for=""; pm.textContent="Chargement de la photo…";
@@ -1017,12 +1075,12 @@ function renderDetail(){
         pm.textContent=e.nodrive?"Google Drive n'est pas encore relié : photo pas disponible.":e.net?"Pas de réseau : photo pas chargée.":"Photo impossible à charger ("+e.message+")."; });
   }
   const a=$("dtActs"); a.innerHTML="";
-  if(o){
+  if(o && canPrep()){
     const mv=document.createElement("button"); mv.className="btn"; mv.innerHTML=`${ico("i-swap")}Changer de tour`;
     mv.onclick=()=>openTourPick("Déplacer la commande", "Elle recevra une nouvelle place dans ce tour. Pense à la déplacer pour de vrai.", o.tour, async n=>{
       if(n===o.tour) return;
       try{ const r=fixOrder(await rpc("pr_move_order",{...cred(), p_id:o.id, p_tour:n})); Object.assign(o,{tour:r.tour, slot:r.slot, cells:r.cells});
-        toast(`Déplacée : ${r.tour} ${orderLabel(o)}`,4000); renderDetail(); renderAll(true); }catch(e){ toast(errMsg(e)); } });
+        driveRefile(o); toast(`Déplacée : ${r.tour} ${orderLabel(o)}`,4000); renderDetail(); renderAll(true); }catch(e){ toast(errMsg(e)); } });
     const del=document.createElement("button"); del.className="btn bad"; del.innerHTML=`${ico("i-trash")}Supprimer cette commande`;
     del.onclick=async()=>{ if(!confirm(`Supprimer la commande de ${o.client_name} ?`+(o.photo_id?"\n\nLa photo du bon ira dans la corbeille du Google Drive.":""))) return;
       try{ await rpc("pr_delete_order",{...cred(), p_id:o.id});
@@ -1102,12 +1160,12 @@ function unknownGroups(){
   return [...m.values()];
 }
 function renderAdm(){
-  if(!me || me.role!=="admin") return;
+  if(!me || !isAdmin()) return;
   const nU=unknownGroups().length; $("unkN").hidden=!nU; $("unkN").textContent=nU; $("admN").hidden=!nU; $("admN").textContent=nU;
   if(isEditing($("v-adm"))){ admPending=true; return; }
   document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.a===adminTab));
-  ["cli","unk","plan","drive"].forEach(k=>$("a-"+k).hidden=adminTab!==k);
-  if(adminTab==="cli") renderAdmClients(); else if(adminTab==="unk") renderAdmUnknown(); else if(adminTab==="plan") renderAdmPlan(); else renderAdmDrive();
+  ["cli","unk","plan","set"].forEach(k=>$("a-"+k).hidden=adminTab!==k);
+  if(adminTab==="cli") renderAdmClients(); else if(adminTab==="unk") renderAdmUnknown(); else if(adminTab==="plan") renderAdmPlan(); else renderAdmSet();
 }
 $("v-adm").addEventListener("focusout",()=>setTimeout(()=>{ if(admPending && !isEditing($("v-adm"))){ admPending=false; renderAdm(); } },60));
 document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{ adminTab=b.dataset.a; planSel=null; planDraft=null; renderAdm(); });
@@ -1178,7 +1236,7 @@ function renderAdmUnknown(){
       const tour=sel.value;
       try{ const n=await rpc("pr_assign_unknown",{...acred(), p_name:g.name, p_code:g.code||"", p_tour:tour}); sel.blur();
         await sync();
-        if(n){ const moved=S.orders.filter(o=>norm(o.client_name)===norm(g.name) && o.tour===tour).map(orderLabel);
+        if(n){ const mv=S.orders.filter(o=>norm(o.client_name)===norm(g.name) && o.tour===tour); mv.forEach(driveRefile); const moved=mv.map(orderLabel);
           toast(`${g.name} enregistré dans ${tour}. À déplacer de « À classer » vers ${tour} ${moved.join(", ")}.`,7000); }
         else toast(`${g.name} enregistré dans ${tour}.`); }catch(e){ toast(errMsg(e)); } };
     const ctl=document.createElement("div"); ctl.style.cssText="display:flex;gap:8px;width:100%;padding-left:16px"; sel.style.maxWidth="none"; sel.style.flex="1"; ctl.append(sel,ok);
@@ -1187,13 +1245,6 @@ function renderAdmUnknown(){
 }
 
 /* --- Plan : zones entre les couloirs --- */
-function blocksFrom(aisles){   // bandes libres entre les couloirs
-  const used=new Array(FLOOR.w).fill(false);
-  aisles.forEach(a=>{ for(let x=a.gx;x<a.gx+a.gw;x++) if(x>=0 && x<FLOOR.w) used[x]=true; });
-  const bl=[]; let x=0;
-  while(x<FLOOR.w){ if(used[x]){ x++; continue; } const s=x; while(x<FLOOR.w && !used[x]) x++; bl.push({x:s, w:x-s}); }
-  return bl;
-}
 function splitInt(total, weights, min){   // découpe « total » en parts proportionnelles aux poids, chacune ≥ min
   const n=weights.length; if(!n) return [];
   min=Math.min(min, Math.floor(total/n));
@@ -1203,30 +1254,51 @@ function splitInt(total, weights, min){   // découpe « total » en parts propo
   raw.map((r,i)=>[r-Math.floor(r),i]).sort((a,b)=>(b[0]-a[0])||(a[1]-b[1])).forEach(([,i])=>{ if(left>0){ parts[i]++; left--; } });
   return parts.map(p=>p+min);
 }
-// Plus un tour a de clients (et de places par client), plus sa zone est grande
+// Rangées de zones : les bandes entre les couloirs verticaux, sur la hauteur libre (sans passage ni machine)
+function blocksFrom(obst){
+  const blocked=(x,y)=>obst.some(a=>inRect(a,[x,y]));
+  const vert=obst.filter(a=>a.kind!=="machine" && a.gh>a.gw);
+  const used=new Array(FLOOR.w).fill(false);
+  vert.forEach(a=>{ for(let x=a.gx;x<a.gx+a.gw;x++) if(x>=0 && x<FLOOR.w) used[x]=true; });
+  const bl=[]; let x=0;
+  while(x<FLOOR.w){
+    if(used[x]){ x++; continue; }
+    const s0=x; while(x<FLOOR.w && !used[x]) x++;
+    const w=x-s0; let best={y:0,h:0}, run=null;
+    for(let y=0;y<=FLOOR.h;y++){
+      let free=y<FLOOR.h; if(free) for(let k=s0;k<s0+w;k++) if(blocked(k,y)){ free=false; break; }
+      if(free){ if(!run) run={y,h:0}; run.h++; } else if(run){ if(run.h>best.h) best=run; run=null; }
+    }
+    if(best.h) bl.push({x:s0, w, y:best.y, h:best.h});
+  }
+  return bl;
+}
+// Zones dans l'ordre des tours : de haut en bas dans chaque rangée, rangées de gauche à droite.
+// Plus un tour a de clients (et selon sa taille petite/normale/grande), plus sa zone est grande.
 function autoLayout(){
-  const aisles=S.aisles.length ? S.aisles.map(a=>({gx:a.gx,gy:a.gy,gw:a.gw,gh:a.gh})) : DEF_AISLES.map(a=>({...a}));
-  const blocks=blocksFrom(aisles);
-  const act=activeTours().slice().sort((a,b)=>(a.sort-b.sort)||a.name.localeCompare(b.name,"fr"));
-  const list=[...act.filter(t=>t.name!==UNK), ...act.filter(t=>t.name===UNK)];
-  const out=[]; if(!blocks.length || !list.length) return {tours:out, aisles};
-  const weight=t=> t.name===UNK ? 2 : Math.max(2, S.clients.filter(c=>c.tour===t.name).reduce((s,c)=>s+(+c.places||1),0));
-  const counts=splitInt(list.length, blocks.map(b=>b.w), 0);
+  const obst=S.aisles.length ? S.aisles.map(a=>({name:a.name, kind:a.kind, gx:a.gx,gy:a.gy,gw:a.gw,gh:a.gh})) : DEF_AISLES.map(a=>({...a}));
+  const blocks=blocksFrom(obst);
+  const list=activeTours().slice().sort((a,b)=>(a.sort-b.sort)||a.name.localeCompare(b.name,"fr"));
+  const out=[]; if(!blocks.length || !list.length) return {tours:out, aisles:obst};
+  const weight=t=>{ const base=t.name===UNK ? 2 : Math.max(2, S.clients.filter(c=>c.tour===t.name).reduce((s,c)=>s+(+c.places||1),0));
+    return base*(SIZE_FACTOR[t.size]||1); };
+  const counts=splitInt(list.length, blocks.map(b=>b.w*b.h), 0);
   let k=0;
   blocks.forEach((b,bi)=>{
     const col=list.slice(k,k+counts[bi]); k+=counts[bi]; if(!col.length) return;
-    const hs=splitInt(FLOOR.h, col.map(weight), 2);
-    let y=0; col.forEach((t,i)=>{ out.push({name:t.name, color:t.color, gx:b.x, gy:y, gw:b.w, gh:hs[i]}); y+=hs[i]; });
+    const hs=splitInt(b.h, col.map(weight), 2);
+    let y=b.y; col.forEach((t,i)=>{ out.push({name:t.name, color:t.color, gx:b.x, gy:y, gw:b.w, gh:hs[i]}); y+=hs[i]; });
   });
-  return {tours:out, aisles};
+  return {tours:out, aisles:obst};
 }
 $("autoBtn").onclick=async()=>{
   const n=S.orders.length, noA=!S.aisles.length;
-  if(!confirm(`Répartir les zones entre les couloirs, selon le nombre de clients de chaque tour ?${noA?"\n\nLe plan aura 2 couloirs.":""}${n?`\n\nLes ${plural(n,"commande")} déjà posée${n>1?"s":""} aujourd'hui ne bougent pas.`:""}`)) return;
+  if(!confirm(`Répartir les zones entre les couloirs, dans l'ordre des tours, selon leur taille et leur nombre de clients ?${noA?"\n\nLe plan aura 3 couloirs, le passage et le tapis roulant.":""}${n?`\n\nLes ${plural(n,"commande")} déjà posée${n>1?"s":""} aujourd'hui ne bougent pas.`:""}`)) return;
   const L=autoLayout();
   try{ await rpc("pr_layout_save",{...acred(), p_tours:L.tours, p_aisles:L.aisles});
     planSel=null; planDraft=null; await sync(); renderAll(true); toast("Zones réparties"); }catch(e){ toast(errMsg(e)); }
 };
+const obstRows = fn => S.aisles.map((a,i)=>fn(a,i)).filter(Boolean).map(a=>({name:a.name, kind:a.kind, gx:a.gx,gy:a.gy,gw:a.gw,gh:a.gh}));
 function renderAdmPlan(){
   const savedT=S.tours, savedA=S.aisles;
   if(planDraft && planSel && planSel.kind==="zone") S.tours=S.tours.map(t=>t.name===planDraft.name?planDraft:t);
@@ -1237,61 +1309,107 @@ function renderAdmPlan(){
   $("planMap").querySelectorAll("[data-a]").forEach(g=>g.onclick=()=>{ const i=+g.getAttribute("data-a"); planSel={kind:"aisle", i}; planDraft={...S.aisles[i]}; renderAdmPlan(); });
   const ed=$("planEd");
   if(!planSel || !planDraft){
-    ed.innerHTML=`<p class="note" style="margin:10px 2px">Touche une zone ou un couloir sur le plan pour le modifier.</p><button class="btn full" id="addAisle">${ico("i-plus")}Ajouter un couloir</button>`;
-    $("addAisle").onclick=async()=>{ const rows=[...S.aisles.map(a=>({gx:a.gx,gy:a.gy,gw:a.gw,gh:a.gh})), {gx:9,gy:0,gw:2,gh:20}];
+    ed.innerHTML=`<p class="note" style="margin:10px 2px">Touche une zone, un couloir ou le tapis roulant sur le plan pour le modifier.</p><button class="btn full" id="addAisle">${ico("i-plus")}Ajouter un couloir</button>`;
+    $("addAisle").onclick=async()=>{ const rows=[...obstRows(a=>a), {name:"Couloir "+(walkways().length+1), kind:"aisle", gx:9, gy:0, gw:2, gh:16}];
       try{ await rpc("pr_layout_save",{...acred(), p_tours:null, p_aisles:rows}); await sync(); planSel={kind:"aisle", i:rows.length-1}; planDraft={...S.aisles[rows.length-1]}; renderAll(true); toast("Couloir ajouté : place-le avec les boutons + et −"); }catch(e){ toast(errMsg(e)); } };
   } else {
-    const d=planDraft, isZ=planSel.kind==="zone";
+    const d=planDraft, isZ=planSel.kind==="zone", mach=!isZ && d.kind==="machine";
     const overZ=activeTours().filter(t=>(!isZ || t.name!==d.name) && t.gx<d.gx+d.gw && d.gx<t.gx+t.gw && t.gy<d.gy+d.gh && d.gy<t.gy+t.gh).map(t=>t.name);
     const overA=isZ ? S.aisles.filter(a=>a.gx<d.gx+d.gw && d.gx<a.gx+a.gw && a.gy<d.gy+d.gh && d.gy<a.gy+a.gh).length : 0;
     const nCells=isZ ? zoneCells(d).list.length : d.gw*d.gh;
-    const warn = isZ ? [overZ.length?"Chevauche : "+overZ.join(", ")+".":"", overA?"Passe sur un couloir : ces cases ne seront pas utilisées.":""].filter(Boolean).join(" ")
+    const warn = isZ ? [overZ.length?"Chevauche : "+overZ.join(", ")+".":"", overA?"Passe sur un couloir ou le tapis : ces cases ne seront pas utilisées.":""].filter(Boolean).join(" ")
                      : overZ.length ? "Passe sur : "+overZ.join(", ")+". Ces cases ne seront plus utilisées." : "";
-    ed.innerHTML=`<div class="form"><div style="display:flex;align-items:center;gap:12px">${isZ?`<input type="color" id="pdCol" value="${esc(d.color)}" aria-label="Couleur">`:""}<h3 style="flex:1;font-size:1.2rem">${esc(isZ?d.name:(d.name||"Couloir"))}</h3><span class="note">${isZ?plural(nCells,"place"):(d.gw/2).toLocaleString("fr-BE")+" m de large"}</span></div>
+    const title=isZ?d.name:(d.name||(mach?"Machine":"Couloir"));
+    const info=isZ?plural(nCells,"place"):mach?`${(d.gw/2).toLocaleString("fr-BE")} m × ${(d.gh/2).toLocaleString("fr-BE")} m`:`${(Math.min(d.gw,d.gh)/2).toLocaleString("fr-BE")} m de large`;
+    ed.innerHTML=`<div class="form"><div style="display:flex;align-items:center;gap:12px">${isZ?`<input type="color" id="pdCol" value="${esc(d.color)}" aria-label="Couleur">`:""}<h3 style="flex:1;font-size:1.2rem">${esc(title)}</h3><span class="note">${info}</span></div>
       <div class="steps">${[["gx","Gauche ↔",0,FLOOR.w-d.gw],["gy","Haut ↕",0,FLOOR.h-d.gh],["gw","Largeur",1,FLOOR.w-d.gx],["gh","Hauteur",1,FLOOR.h-d.gy]].map(([k,l,mn,mx])=>
         `<div class="step"><div class="lbl">${l}</div><div class="ctl"><button data-k="${k}" data-d="-1" data-mn="${mn}" data-mx="${mx}" aria-label="${l} moins">−</button><output>${d[k]}</output><button data-k="${k}" data-d="1" data-mn="${mn}" data-mx="${mx}" aria-label="${l} plus">+</button></div><small>${(d[k]/2).toLocaleString("fr-BE")} m</small></div>`).join("")}</div>
       ${warn?`<div class="warn bad">${ico("i-alert")}<div>${esc(warn)}</div></div>`:""}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn" id="pdCancel">Annuler</button><button class="btn pri" id="pdSave">Enregistrer</button></div>
-      ${isZ?"":`<button class="btn bad" id="pdDel">${ico("i-trash")}Supprimer ce couloir</button>`}</div>`;
+      ${isZ?"":`<button class="btn bad" id="pdDel">${ico("i-trash")}Supprimer ${mach?"cette machine":"ce couloir"}</button>`}</div>`;
     ed.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ const k=b.dataset.k; d[k]=Math.max(+b.dataset.mn, Math.min(+b.dataset.mx, d[k]+(+b.dataset.d))); renderAdmPlan(); });
     if(isZ){ $("pdCol").oninput=e=>{ d.color=e.target.value; }; $("pdCol").onchange=e=>{ d.color=e.target.value; e.target.blur(); renderAdmPlan(); }; }
     $("pdCancel").onclick=()=>{ planSel=null; planDraft=null; renderAdmPlan(); };
-    const aislesWith=fn=>S.aisles.map((a,i)=>fn(a,i)).filter(Boolean).map(a=>({gx:a.gx,gy:a.gy,gw:a.gw,gh:a.gh}));
     $("pdSave").onclick=async()=>{ try{
         if(isZ) await rpc("pr_layout_save",{...acred(), p_tours:[{name:d.name, color:d.color, gx:d.gx, gy:d.gy, gw:d.gw, gh:d.gh}], p_aisles:null});
-        else await rpc("pr_layout_save",{...acred(), p_tours:null, p_aisles:aislesWith((a,i)=>i===planSel.i?d:a)});
-        const label=isZ?"Zone "+d.name:"Couloir"; planSel=null; planDraft=null; await sync(); renderAll(true); toast(`${label} enregistré`); }catch(e){ toast(errMsg(e)); } };
-    if(!isZ) $("pdDel").onclick=async()=>{ if(!confirm("Supprimer ce couloir ?")) return; try{
-        await rpc("pr_layout_save",{...acred(), p_tours:null, p_aisles:aislesWith((a,i)=>i===planSel.i?null:a)});
-        planSel=null; planDraft=null; await sync(); renderAll(true); toast("Couloir supprimé"); }catch(e){ toast(errMsg(e)); } };
+        else await rpc("pr_layout_save",{...acred(), p_tours:null, p_aisles:obstRows((a,i)=>i===planSel.i?d:a)});
+        planSel=null; planDraft=null; await sync(); renderAll(true); toast(`${title} : enregistré`); }catch(e){ toast(errMsg(e)); } };
+    if(!isZ) $("pdDel").onclick=async()=>{ if(!confirm(`Supprimer « ${title} » du plan ?`)) return; try{
+        await rpc("pr_layout_save",{...acred(), p_tours:null, p_aisles:obstRows((a,i)=>i===planSel.i?null:a)});
+        planSel=null; planDraft=null; await sync(); renderAll(true); toast("Supprimé du plan"); }catch(e){ toast(errMsg(e)); } };
   }
+  renderTourList();
+}
+// Liste des tours : ordre (↑ ↓), taille de la zone, activer / désactiver
+function renderTourList(){
   const tl=$("tourList"); tl.innerHTML=""; $("nTours").textContent=plural(activeTours().filter(t=>t.name!==UNK).length,"tour");
-  S.tours.slice().sort((a,b)=>(a.active===false)-(b.active===false) || a.sort-b.sort).forEach(t=>{
-    const nc=S.clients.filter(c=>c.tour===t.name).length, no=ordersOfTour(t.name).length, on=t.active!==false;
-    const row=document.createElement("div"); row.className="arow";
-    row.innerHTML=`<span class="bar" style="background:${esc(t.color)};opacity:${on?1:.3}"></span><div class="tx" style="cursor:default"><div class="n">${esc(t.name)}${on?"":" (désactivé)"}</div><div class="s">${esc(plural(nc,"client")+" · "+plural(no,"commande")+" aujourd'hui")}</div></div>`;
+  const act=activeTours().slice().sort((a,b)=>(a.sort-b.sort)||a.name.localeCompare(b.name,"fr"));
+  const off=S.tours.filter(t=>t.active===false);
+  const move=async(i,dir)=>{ const arr=act.map(t=>t.name), j=i+dir; if(j<0||j>=arr.length) return; [arr[i],arr[j]]=[arr[j],arr[i]];
+    try{ await rpc("pr_tour_order",{...acred(), p_names:[...arr, ...off.map(t=>t.name)]}); await sync(); renderAll(true); }catch(e){ toast(errMsg(e)); } };
+  [...act, ...off].forEach(t=>{
+    const on=t.active!==false, i=act.indexOf(t), nc=S.clients.filter(c=>c.tour===t.name).length, no=ordersOfTour(t.name).length;
+    const row=document.createElement("div"); row.className="trow";
+    row.innerHTML=`<div class="top"><span class="bar" style="background:${esc(t.color)};opacity:${on?1:.3};min-height:36px"></span><div class="tx" style="flex:1"><div class="n">${on?(i+1)+". ":""}${esc(t.name)}${on?"":" (désactivé)"}</div><div class="s">${esc(plural(nc,"client")+" · "+plural(no,"commande")+" aujourd'hui")}</div></div></div>`;
+    const top=row.querySelector(".top");
+    if(on){ const ud=document.createElement("div"); ud.className="updn";
+      const up=document.createElement("button"); up.textContent="↑"; up.disabled=i===0; up.setAttribute("aria-label",`Monter ${t.name}`); up.onclick=()=>move(i,-1);
+      const dn=document.createElement("button"); dn.textContent="↓"; dn.disabled=i===act.length-1; dn.setAttribute("aria-label",`Descendre ${t.name}`); dn.onclick=()=>move(i,1);
+      ud.append(up,dn); top.appendChild(ud); }
+    const bot=document.createElement("div"); bot.className="bot";
+    if(on){ const sg=document.createElement("div"); sg.className="seg";
+      [1,2,3].forEach(z=>{ const b=document.createElement("button"); b.textContent=SIZE_NAMES[z]; b.className=(t.size||2)===z?"on":"";
+        b.onclick=async()=>{ if((t.size||2)===z) return; try{ await rpc("pr_tour_size",{...acred(), p_name:t.name, p_size:z}); t.size=z; renderTourList(); toast(`${t.name} : zone ${SIZE_NAMES[z].toLowerCase()}. Touche « Répartir les zones » pour l'appliquer.`,4500); }catch(e){ toast(errMsg(e)); } };
+        sg.appendChild(b); });
+      bot.appendChild(sg); }
     if(t.name!==UNK){ const b=document.createElement("button"); b.className="btn sm"+(on?" bad":""); b.textContent=on?"Désactiver":"Réactiver";
       b.onclick=async()=>{
         if(on && !confirm(`Désactiver le tour ${t.name} ?`+(nc?`\n\nSes ${plural(nc,"client")} passeront dans « À classer ».`:""))) return;
-        try{ await rpc("pr_tour_set_active",{...acred(), p_name:t.name, p_active:!on}); toast(on?`${t.name} désactivé`:`${t.name} réactivé. Pense à « Répartir » le plan.`,4000); await sync(); renderAll(true); }catch(e){ toast(errMsg(e),4000); } };
-      row.append(b); }
+        try{ await rpc("pr_tour_set_active",{...acred(), p_name:t.name, p_active:!on}); toast(on?`${t.name} désactivé`:`${t.name} réactivé. Pense à « Répartir les zones ».`,4000); await sync(); renderAll(true); }catch(e){ toast(errMsg(e),4000); } };
+      bot.appendChild(b); }
+    if(bot.childNodes.length) row.appendChild(bot);
     tl.appendChild(row);
   });
 }
 $("ntAdd").onclick=async()=>{
   const n=$("ntName").value.trim(); if(!n){ toast("Écris le nom du tour."); $("ntName").focus(); return; }
   try{ await rpc("pr_tour_add",{...acred(), p_name:n, p_color:$("ntCol").value}); $("ntName").value=""; if(document.activeElement) document.activeElement.blur();
-    await sync(); renderAll(true); toast(`Tour ${n} ajouté. Touche « Répartir les zones » pour lui faire de la place.`,5000); }catch(e){ toast(errMsg(e)); }
+    await sync(); renderAll(true); toast(`Tour ${n} ajouté à la fin. Touche « Répartir les zones » pour lui faire de la place.`,5000); }catch(e){ toast(errMsg(e)); }
 };
 
-/* --- Drive --- */
+/* --- Réglages : équipe + Google Drive --- */
+let accounts=null, accBusy=false;
+async function loadAccounts(){ if(accBusy) return; accBusy=true; try{ accounts=await rpc("pr_accounts",acred()); }catch(e){ accounts=accounts||[]; } accBusy=false; renderAccounts(); }
+function renderAccounts(){
+  const box=$("accList"); box.innerHTML="";
+  if(!accounts){ box.innerHTML=`<div class="empty">Chargement…</div>`; return; }
+  $("nAcc").textContent=plural(accounts.length,"compte");
+  accounts.forEach(a=>{
+    const row=document.createElement("div"); row.className="arow";
+    row.innerHTML=`<div class="av" style="width:30px;height:30px;font-size:.8rem">${esc((a.user||"?").charAt(0))}</div><div class="tx" style="cursor:default"><div class="n">${esc(a.user)}</div><div class="s">${a.role==="admin"?"Admin : tout":a.role==="preparer"?"Prépare et voit les bons":"Voit les bons (lecture seule)"}</div></div>`;
+    if(a.role!=="admin"){ const sg=document.createElement("div"); sg.className="seg";
+      [["preparer","Préparateur"],["driver","Chauffeur"]].forEach(([r,l])=>{ const b=document.createElement("button"); b.textContent=l; b.className=a.role===r?"on":"";
+        b.onclick=async()=>{ if(a.role===r) return; try{ await rpc("pr_role_set",{...acred(), p_username:a.user, p_role:r}); a.role=r; renderAccounts(); toast(`${a.user} : ${l.toLowerCase()}`); }catch(e){ toast(errMsg(e)); } };
+        sg.appendChild(b); });
+      row.appendChild(sg); }
+    box.appendChild(row);
+  });
+}
+let naRole="preparer";
+document.querySelectorAll("#naRole button").forEach(b=>b.onclick=()=>{ naRole=b.dataset.r; document.querySelectorAll("#naRole button").forEach(x=>x.classList.toggle("on",x===b)); });
+$("naAdd").onclick=async()=>{
+  const u=$("naUser").value.trim(), p=$("naPass").value;
+  if(!u || !p){ toast("Écris le nom et le mot de passe."); return; }
+  try{ await rpc("pr_account_add",{...acred(), p_username:u, p_password:p, p_role:naRole}); $("naUser").value=""; $("naPass").value=""; if(document.activeElement) document.activeElement.blur();
+    toast(`Compte ${u} ajouté`); loadAccounts(); }catch(e){ toast(errMsg(e)); }
+};
 let gsCode=null;
 function loadGsCode(){ if(gsCode) return; fetch("drive-script.gs",{cache:"no-store"}).then(r=>r.ok?r.text():null).then(t=>{ if(t && /function doPost/.test(t)) gsCode=t; }).catch(()=>{}); }
-function renderAdmDrive(){
-  loadGsCode();
+function renderAdmSet(){
+  loadGsCode(); if(!accounts) loadAccounts(); else renderAccounts();
   const u=driveUrl(), f=S.settings.drive_folder;
   $("dState").innerHTML = u
-    ? `<div class="okline">${ico("i-check")}<div>Google Drive relié. Chaque photo de bon va dans le dossier <b>« Bons de livraison - Préparation »</b>, rangée dans un dossier par jour (aujourd'hui : <b>${esc(todayIso())}</b>).</div></div>${f?`<a class="btn" href="${esc(f)}" target="_blank" rel="noopener">${ico("i-folder")}Ouvrir le dossier dans Drive</a>`:""}`
+    ? `<div class="okline">${ico("i-check")}<div>Google Drive relié. Chaque photo de bon va dans <b>Livraison</b> → un dossier par jour (aujourd'hui : <b>${esc(todayIso())}</b>) → un dossier par tour.</div></div>${f?`<a class="btn" href="${esc(f)}" target="_blank" rel="noopener">${ico("i-folder")}Ouvrir le dossier Livraison</a>`:""}`
     : `<div class="warn" style="margin-top:0">${ico("i-alert")}<div>Google Drive pas encore relié. En attendant, les photos restent sur les téléphones qui les ont prises ; elles partiront toutes seules dès que Drive sera relié.</div></div>`;
   if(document.activeElement!==$("dUrl")) $("dUrl").value=u;
   if(!u) $("dHow").open=true;
@@ -1340,8 +1458,18 @@ function renderAll(force){
   if(!$("place").hidden && cur) renderPlace();
   updateQueueUI();
 }
+// Écrans selon le rôle : admin (tout), préparateur (Préparer + Chauffeur), chauffeur (Chauffeur seulement, lecture seule)
+function applyRole(){
+  if(!me) return;
+  $("tabAdm").hidden=!isAdmin();
+  document.querySelector('#tabs button[data-v="prep"]').hidden=!canPrep();
+  document.body.classList.toggle("notabs", !canPrep() && !isAdmin());
+  setNet(true);
+  const cur=lsGet("pr_view")||"prep"; setView(cur);
+}
 function setView(v){
-  if(v==="adm" && (!me || me.role!=="admin")) v="prep";
+  if(v==="adm" && !isAdmin()) v="prep";
+  if(v==="prep" && !canPrep()) v="drv";
   lsSet("pr_view",v);
   ["prep","drv","adm"].forEach(k=>$("v-"+k).hidden=k!==v);
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
@@ -1358,7 +1486,8 @@ $("btnLogin").onclick=async()=>{
   $("btnLogin").disabled=true; $("lerr").textContent="";
   try{ const role=await rpc("pl_login",{p_user:u, p_pass:p});
     if(!role) $("lerr").textContent="Nom ou mot de passe incorrect.";
-    else { me={user:u, pass:p, role}; lsSet("pr_session",me); startApp(); }
+    else { let prole=null; try{ prole=await rpc("pr_whoami",{p_user:u, p_pass:p}); }catch(e){}
+      me={user:u, pass:p, role, prole}; lsSet("pr_session",me); startApp(); }
   }catch(e){ $("lerr").textContent=e.net?"Pas de réseau. Réessaie.":"Erreur du serveur : "+e.message; }
   $("btnLogin").disabled=false;
 };
@@ -1366,10 +1495,10 @@ $("lp").addEventListener("keydown",e=>{ if(e.key==="Enter") $("btnLogin").click(
 function startApp(){
   $("login").hidden=true; $("app").hidden=false;
   $("av").textContent=(me.user||"?").trim().charAt(0); $("nm").textContent=me.user;
-  $("tabAdm").hidden=me.role!=="admin"; setNet(true); synced=false; legacyDone=false; legacyAt=0;
-  setView(lsGet("pr_view")||"prep"); lastHash=""; renderAll(true); sync();
+  synced=false; legacyDone=false; legacyAt=0; accounts=null; S.me=null;
+  applyRole(); lastHash=""; renderAll(true); sync();
 }
-function logout(){ me=null; synced=false; lsDel("pr_session"); S={tours:[],clients:[],orders:[],aisles:[],settings:{}}; $("app").hidden=true; $("login").hidden=false; $("lp").value=""; }
+function logout(){ me=null; synced=false; accounts=null; lsDel("pr_session"); S={tours:[],clients:[],orders:[],aisles:[],settings:{},me:null}; document.body.classList.remove("notabs"); $("app").hidden=true; $("login").hidden=false; $("lp").value=""; }
 setInterval(()=>{ if(me && !document.hidden) sync(); },10000);
 setInterval(()=>{ if(me){ pump(); migrateLegacy(); } },30000);
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden && me){ sync(); pump(); } });
